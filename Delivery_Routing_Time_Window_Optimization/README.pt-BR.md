@@ -4,7 +4,7 @@
 
 Este projeto estuda a alocação de clientes a veículos e o sequenciamento de entregas sob restrições de capacidade e janelas de atendimento, minimizando primeiro a frota e depois a distância total. Trata-se de uma análise prescritiva cujo produto é um plano de rotas verificável de forma independente e comparável a soluções de referência publicadas. O código reutilizável reside no pacote `delivery_routing_vrptw` (`src/`), enquanto a análise é documentada em notebooks bilíngues (português e inglês) que compartilham o mesmo código executável.
 
-Os dados pertencem ao benchmark acadêmico sintético de Solomon (1987). No portfólio, o trabalho dá continuidade temática ao projeto Olist no domínio de entregas, utilizando exclusivamente os dados do benchmark, já que a base do marketplace não possui registros de frota, capacidade, janelas ou rotas. Como o método foi validado apenas no benchmark (`production_eligible = false`), uma operação real exigiria distâncias viárias, frota real, tempos de serviço medidos e reotimização ao longo do dia.
+Os dados pertencem ao benchmark acadêmico sintético de Solomon (Solomon, 1987). No portfólio, o trabalho dá continuidade temática ao projeto Olist no domínio de entregas, utilizando exclusivamente os dados do benchmark, já que a base do marketplace não possui registros de frota, capacidade, janelas ou rotas. Como o método foi validado apenas no benchmark (`production_eligible = false`), uma operação real exigiria distâncias viárias, frota real, tempos de serviço medidos e reotimização ao longo do dia.
 
 ## Pergunta
 
@@ -12,7 +12,7 @@ Como alocar clientes a veículos e ordenar as entregas minimizando a frota e dep
 
 ## Dados
 
-Foram utilizadas as 56 instâncias de Solomon com 100 clientes (famílias C1, C2, R1, R2, RC1 e RC2), obtidas do SINTEF TOP (`data/raw/sintef/solomon-100.zip`, baixado manualmente porque o site bloqueia clientes automatizados) e do CVRPLIB (`data/raw/cvrplib_solomon_100/Solomon.7z`). As duas fontes são numericamente idênticas, e sua proveniência e hashes SHA-256 estão registrados no `MANIFEST.md` de cada pasta. As soluções de referência vêm do SINTEF (SINTEF, 2008; `data/reference/sintef_bks_100.csv`, transcritas da página do SINTEF) e do CVRPLIB (CVRPLIB, s.d.; `data/reference/cvrplib_bks_100.csv`). Nenhuma licença explícita foi encontrada nos arquivos originais, devendo-se citar Solomon (1987), *Operations Research* 35(2), SINTEF TOP e CVRPLIB. As distâncias são euclidianas no plano e fazem parte do contrato de dados, sem uso de Google Maps, dados de trânsito ou APIs pagas.
+Foram utilizadas as 56 instâncias de Solomon com 100 clientes (famílias C1, C2, R1, R2, RC1 e RC2), obtidas do SINTEF TOP (`data/raw/sintef/solomon-100.zip`, baixado manualmente porque o site bloqueia clientes automatizados) e do CVRPLIB (`data/raw/cvrplib_solomon_100/Solomon.7z`). As duas fontes são numericamente idênticas, e sua proveniência e hashes SHA-256 estão registrados no `MANIFEST.md` de cada pasta. As soluções de referência vêm do SINTEF (SINTEF, 2008; `data/reference/sintef_bks_100.csv`, transcritas da página do SINTEF) e do CVRPLIB (CVRPLIB, s.d.; `data/reference/cvrplib_bks_100.csv`). Nenhuma licença explícita foi encontrada nos arquivos originais, devendo-se citar o artigo de Solomon na *Operations Research* 35(2) (Solomon, 1987), o SINTEF TOP e o CVRPLIB. As distâncias são euclidianas no plano e fazem parte do contrato de dados, sem uso de Google Maps, dados de trânsito ou APIs pagas.
 
 ### Obtenção dos dados (arquivos de terceiros não são redistribuídos)
 
@@ -72,7 +72,7 @@ Os parâmetros dos experimentos (tempo do solver, orçamentos, fatores dos cená
 | Fase C2: capacidade reduzida, frota limitada com prioridade, janelas flexíveis | `scripts/run_phase_c_solver.py` | 14 dev |
 | Fase C3: reotimização após remover ou inserir 10% dos clientes | `scripts/run_reoptimisation.py` | 14 dev |
 | Fase D: reavaliação v2 pós-hoc e comparação v1 × v2 | `scripts/run_evaluation.py --version v2 --confirm-eval --post-hoc`, `scripts/compare_eval_versions.py` | 42 eval (pós-hoc) |
-| Execução dos notebooks | `scripts/execute_notebooks.py` | — |
+| Execução dos notebooks | `scripts/execute_notebooks.py` | - |
 
 Os scripts que retomam uma pasta são protegidos por uma impressão digital da configuração (`delivery_routing_vrptw.runs`; pastas legadas exigem `--allow-legacy-resume`). Essa verificação cobre os parâmetros que determinam os resultados, incluindo o número de processos (visto que limites por tempo de relógio dependem da contenção de CPU; o bloco B4 compara 4 e 8 processos), mas ignora datas e caminhos. No C3, o agregado do protocolo é `aggregate_representative.csv` (réplica representativa), enquanto `aggregate.csv` reúne todas as réplicas para rastreabilidade; para as pastas C3 congeladas, o agregado do protocolo é derivado com `python scripts/derive_phase_c_corrections.py` sem executar o solver.
 
@@ -88,17 +88,17 @@ python scripts/anonymize_local_paths.py --check
 
 | Etapa | PT-BR | EN-US | O que apresenta |
 | :--- | :---: | :---: | :--- |
-| 01 — Apresentação e pré-análise | [PT-BR](notebooks/pt_br/01_apresentacao_e_pre_analise.ipynb) | [EN-US](notebooks/en_us/01_presentation_and_pre_analysis.ipynb) | problema, proveniência, contrato de dados, convenções de objetivo |
-| 02 — Análise exploratória das instâncias | [PT-BR](notebooks/pt_br/02_eda_instancias.ipynb) | [EN-US](notebooks/en_us/02_instance_eda.ipynb) | geografia, janelas, frota limitada por capacidade × por janelas |
-| 03 — Verificador e baselines | [PT-BR](notebooks/pt_br/03_verificador_e_baselines.ipynb) | [EN-US](notebooks/en_us/03_verifier_and_baselines.ipynb) | verificador independente, heurísticas construtivas |
-| 04 — Torneio de desenvolvimento | [PT-BR](notebooks/pt_br/04_torneio_desenvolvimento.ipynb) | [EN-US](notebooks/en_us/04_development_tournament.ipynb) | torneio pré-registrado, configuração congelada, orçamento de tempo, diagnósticos v2 (fase B) |
-| 05 — Avaliação final | [PT-BR](notebooks/pt_br/05_avaliacao_final.ipynb) | [EN-US](notebooks/en_us/05_final_evaluation.ipynb) | avaliação final nas 42 instâncias inéditas; reavaliação v2 pós-hoc ao lado |
-| 06 — Cenários de negócio | [PT-BR](notebooks/pt_br/06_cenarios_de_negocio.ipynb) | [EN-US](notebooks/en_us/06_business_scenarios.ipynb) | janelas alargadas, entrega antecipada, realocação, partida a quente entre níveis (B5) |
-| 07 — Robustez e cenários operacionais | [PT-BR](notebooks/pt_br/07_robustez_e_cenarios_operacionais.ipynb) | [EN-US](notebooks/en_us/07_robustness_and_operational_scenarios.ipynb) | camada B: robustez de planos fixos sob atrasos, capacidade reduzida, frota limitada com prioridade, janelas flexíveis, reotimização |
+| 01. Apresentação e pré-análise | [PT-BR](notebooks/pt_br/01_apresentacao_e_pre_analise.ipynb) | [EN-US](notebooks/en_us/01_presentation_and_pre_analysis.ipynb) | problema, proveniência, contrato de dados, convenções de objetivo |
+| 02. Análise exploratória das instâncias | [PT-BR](notebooks/pt_br/02_eda_instancias.ipynb) | [EN-US](notebooks/en_us/02_instance_eda.ipynb) | geografia, janelas, frota limitada por capacidade × por janelas |
+| 03. Verificador e baselines | [PT-BR](notebooks/pt_br/03_verificador_e_baselines.ipynb) | [EN-US](notebooks/en_us/03_verifier_and_baselines.ipynb) | verificador independente, heurísticas construtivas |
+| 04. Torneio de desenvolvimento | [PT-BR](notebooks/pt_br/04_torneio_desenvolvimento.ipynb) | [EN-US](notebooks/en_us/04_development_tournament.ipynb) | torneio pré-registrado, configuração congelada, orçamento de tempo, diagnósticos v2 (fase B) |
+| 05. Avaliação final | [PT-BR](notebooks/pt_br/05_avaliacao_final.ipynb) | [EN-US](notebooks/en_us/05_final_evaluation.ipynb) | avaliação final nas 42 instâncias inéditas; reavaliação v2 pós-hoc ao lado |
+| 06. Cenários de negócio | [PT-BR](notebooks/pt_br/06_cenarios_de_negocio.ipynb) | [EN-US](notebooks/en_us/06_business_scenarios.ipynb) | janelas alargadas, entrega antecipada, realocação, partida a quente entre níveis (B5) |
+| 07. Robustez e cenários operacionais | [PT-BR](notebooks/pt_br/07_robustez_e_cenarios_operacionais.ipynb) | [EN-US](notebooks/en_us/07_robustness_and_operational_scenarios.ipynb) | camada B: robustez de planos fixos sob atrasos, capacidade reduzida, frota limitada com prioridade, janelas flexíveis, reotimização |
 
 ## Método
 
-Cada plano gerado é conferido por um verificador independente em precisão dupla quanto a capacidade, visita única, janelas de atendimento, retorno ao depósito e limite de frota; todas as métricas reportadas provêm desse verificador, e nunca do valor objetivo interno do solver. As baselines compreendem uma heurística gulosa por prazo (regra do prazo mais cedo de Jackson, 1955, com alocação *first-fit* de Johnson, 1974) e o algoritmo do vizinho mais próximo orientado ao tempo de Solomon (1987).
+Cada plano gerado é conferido por um verificador independente em precisão dupla quanto a capacidade, visita única, janelas de atendimento, retorno ao depósito e limite de frota; todas as métricas reportadas provêm desse verificador, e nunca do valor objetivo interno do solver. As baselines compreendem uma heurística gulosa por prazo, com a regra do prazo mais cedo (Jackson, 1955) e alocação *first-fit* (Johnson, 1974), e o algoritmo do vizinho mais próximo orientado ao tempo (Solomon, 1987).
 
 Para a otimização principal utilizou-se o roteamento do OR-Tools (Perron & Furnon, 2026) com custo fixo por veículo, implementando o objetivo hierárquico de frota seguido de distância (Bräysy & Gendreau, 2005a), com custos inteiros e tempos de viagem arredondados para cima de modo que toda solução factível no solver seja factível em precisão dupla. Como medida contra vazamento de dados, sorteou-se a divisão estratificada 14/42 antes de qualquer execução; a configuração foi escolhida apenas nas 14 instâncias de desenvolvimento por regra registrada previamente, e o protocolo da avaliação final (orçamento, réplicas e critério do resultado principal) foi fixado antes da abertura das 42 instâncias de avaliação.
 
@@ -113,7 +113,7 @@ A configuração congelada combina custo fixo por veículo, a heurística constr
 | C2 | 0,00 | 6 / 6 | 0,00% |
 | R1 | 0,89 | 1 / 9 | 0,52% |
 | R2 | 0,25 | 6 / 8 | 5,02% |
-| RC1 | 1,50 | 0 / 6 | — |
+| RC1 | 1,50 | 0 / 6 | - |
 | RC2 | 0,33 | 4 / 6 | 4,63% |
 
 A frota do OR-Tools nunca ficou abaixo da referência, registrando +1 veículo em 15 instâncias e +2 veículos em 3 instâncias (todas de RC1), com resultado de frota idêntico entre as 5 réplicas em todas as 42 instâncias. Nas famílias C, a frota de referência foi atingida nas 13 instâncias e 10 delas reproduziram a distância do SINTEF ao centésimo; já R1 e RC1, onde as janelas são a restrição ativa, marcaram o limite da abordagem. As baselines terminaram atrás: o vizinho mais próximo registrou +1,36 veículo em média (12/42 com frota igual) e a gulosa por prazo +3,98 (2/42).
@@ -148,4 +148,15 @@ A pasta `reports/` reúne a pré-análise de viabilidade, a avaliação da propo
 
 ## Referências
 
-As obras citadas neste documento e nos notebooks, no formato autor-ano, constam na lista curada em [`docs/referencias.md`](docs/referencias.md), além da seção de referências ao fim de cada notebook.
+As obras citadas neste documento e nos notebooks, no formato autor-ano, constam na lista curada em [`docs/referencias.md`](docs/referencias.md), além da seção de referências ao fim de cada notebook. As obras citadas neste documento são as seguintes.
+
+- Bräysy, O., & Gendreau, M. (2005a). Vehicle routing problem with time windows, Part I: Route construction and local search algorithms. *Transportation Science, 39*(1), 104–118.
+- Clarke, G., & Wright, J. W. (1964). Scheduling of vehicles from a central depot to a number of delivery points. *Operations Research, 12*(4), 568–581.
+- CVRPLIB. (s.d.). *VRPTW instances - Solomon set*. PUC-Rio. https://galgos.inf.puc-rio.br/cvrplib/
+- Jackson, J. R. (1955). *Scheduling a production line to minimize maximum tardiness* (Research Report 43). Management Science Research Project, University of California, Los Angeles.
+- Johnson, D. S. (1974). Fast algorithms for bin packing. *Journal of Computer and System Sciences, 8*(3), 272–314.
+- Perron, L., & Furnon, V. (2026). *OR-Tools* (Version 9.15) [Computer software]. Google. https://developers.google.com/optimization/
+- Savelsbergh, M. W. P. (1992). The vehicle routing problem with time windows: Minimizing route duration. *ORSA Journal on Computing, 4*(2), 146–154.
+- SINTEF. (2008). *VRPTW - 100 customers: Solomon benchmark, best known solutions*. SINTEF TOP. https://www.sintef.no/projectweb/top/vrptw/100-customers/
+- Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research, 35*(2), 254–265.
+- Voudouris, C., & Tsang, E. (1999). Guided local search and its application to the traveling salesman problem. *European Journal of Operational Research, 113*(2), 469–499.
