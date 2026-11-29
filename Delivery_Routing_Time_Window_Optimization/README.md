@@ -4,7 +4,7 @@
 
 This project studies how to assign customers to vehicles and sequence deliveries under vehicle capacity and customer time windows, minimising the fleet first and total distance second. It is a prescriptive analysis whose output is an independently verifiable route plan comparable against published reference solutions. Reusable code resides in the `delivery_routing_vrptw` package (`src/`), while the analysis is reported in bilingual Portuguese and English notebooks that share the same executable code.
 
-The data come from the synthetic Solomon benchmark (1987). Within the portfolio, the project provides thematic continuity to the Olist marketplace study in the delivery domain, relying exclusively on benchmark data because Olist contains no fleet, capacity, time-window or route records. Because the method is validated only on synthetic instances (`production_eligible = false`), real operations would require road distances, an actual fleet, measured service times and intraday re-optimisation.
+The data come from the synthetic Solomon benchmark (Solomon, 1987). Within the portfolio, the project provides thematic continuity to the Olist marketplace study in the delivery domain, relying exclusively on benchmark data because Olist contains no fleet, capacity, time-window or route records. Because the method is validated only on synthetic instances (`production_eligible = false`), real operations would require road distances, an actual fleet, measured service times and intraday re-optimisation.
 
 ## Question
 
@@ -12,7 +12,7 @@ How should customers be allocated to vehicles and deliveries ordered so that fle
 
 ## Data
 
-The study uses the 56 Solomon instances with 100 customers (families C1, C2, R1, R2, RC1 and RC2), obtained from SINTEF TOP (`data/raw/sintef/solomon-100.zip`, downloaded manually because the site blocks automated clients) and from CVRPLIB (`data/raw/cvrplib_solomon_100/Solomon.7z`). Both sources are numerically identical, with provenance and SHA-256 hashes recorded in each folder's `MANIFEST.md`. Reference solutions come from SINTEF (SINTEF, 2008; `data/reference/sintef_bks_100.csv`, transcribed from the SINTEF page) and CVRPLIB (CVRPLIB, s.d.; `data/reference/cvrplib_bks_100.csv`). No explicit license was found in the source files; citations should credit Solomon (1987), *Operations Research* 35(2), SINTEF TOP and CVRPLIB. Distances are planar Euclidean as defined in the data contract, without Google Maps, traffic feeds or paid APIs.
+The study uses the 56 Solomon instances with 100 customers (families C1, C2, R1, R2, RC1 and RC2), obtained from SINTEF TOP (`data/raw/sintef/solomon-100.zip`, downloaded manually because the site blocks automated clients) and from CVRPLIB (`data/raw/cvrplib_solomon_100/Solomon.7z`). Both sources are numerically identical, with provenance and SHA-256 hashes recorded in each folder's `MANIFEST.md`. Reference solutions come from SINTEF (SINTEF, 2008; `data/reference/sintef_bks_100.csv`, transcribed from the SINTEF page) and CVRPLIB (CVRPLIB, s.d.; `data/reference/cvrplib_bks_100.csv`). No explicit license was found in the source files; citations should credit Solomon's article in *Operations Research* 35(2) (Solomon, 1987), SINTEF TOP and CVRPLIB. Distances are planar Euclidean as defined in the data contract, without Google Maps, traffic feeds or paid APIs.
 
 ### Obtaining the data (third-party files are not redistributed)
 
@@ -72,7 +72,7 @@ Experiment parameters (solver time limit, budgets, scenario factors and replicat
 | Phase C2: reduced capacity, limited fleet with priority, soft windows | `scripts/run_phase_c_solver.py` | 14 dev |
 | Phase C3: reoptimisation after removing or inserting 10% of the customers | `scripts/run_reoptimisation.py` | 14 dev |
 | Phase D: post-hoc v2 re-evaluation and v1-versus-v2 comparison | `scripts/run_evaluation.py --version v2 --confirm-eval --post-hoc`, `scripts/compare_eval_versions.py` | 42 eval (post hoc) |
-| Notebook execution | `scripts/execute_notebooks.py` | — |
+| Notebook execution | `scripts/execute_notebooks.py` | - |
 
 Runners that resume a folder are protected by a configuration fingerprint (`delivery_routing_vrptw.runs`; legacy folders require `--allow-legacy-resume`). That fingerprint covers all result-determining settings, including the number of worker processes (since wall-clock limits make runs sensitive to CPU contention; block B4 compares 4 versus 8 processes), while ignoring timestamps and file paths. For C3, the protocol aggregate is `aggregate_representative.csv` (representative replicate), whereas `aggregate.csv` pools all replicates for traceability; for the frozen C3 folders, the protocol aggregate is derived with `python scripts/derive_phase_c_corrections.py` without invoking the solver.
 
@@ -88,17 +88,17 @@ python scripts/anonymize_local_paths.py --check
 
 | Stage | PT-BR | EN-US | What it covers |
 | :--- | :---: | :---: | :--- |
-| 01 — Presentation and pre-analysis | [PT-BR](notebooks/pt_br/01_apresentacao_e_pre_analise.ipynb) | [EN-US](notebooks/en_us/01_presentation_and_pre_analysis.ipynb) | problem, provenance, data contract, objective conventions |
-| 02 — Exploratory analysis of instances | [PT-BR](notebooks/pt_br/02_eda_instancias.ipynb) | [EN-US](notebooks/en_us/02_instance_eda.ipynb) | geography, time windows, capacity vs. time-window-bound fleets |
-| 03 — Verifier and baselines | [PT-BR](notebooks/pt_br/03_verificador_e_baselines.ipynb) | [EN-US](notebooks/en_us/03_verifier_and_baselines.ipynb) | independent verifier, constructive baselines |
-| 04 — Development tournament | [PT-BR](notebooks/pt_br/04_torneio_desenvolvimento.ipynb) | [EN-US](notebooks/en_us/04_development_tournament.ipynb) | pre-registered tournament, frozen configuration, time budget, v2 diagnostics (phase B) |
-| 05 — Final evaluation | [PT-BR](notebooks/pt_br/05_avaliacao_final.ipynb) | [EN-US](notebooks/en_us/05_final_evaluation.ipynb) | final evaluation on 42 unseen instances; post-hoc v2 re-evaluation beside it |
-| 06 — Business scenarios | [PT-BR](notebooks/pt_br/06_cenarios_de_negocio.ipynb) | [EN-US](notebooks/en_us/06_business_scenarios.ipynb) | wider windows, early delivery, reallocation, warm start between levels (B5) |
-| 07 — Robustness and operational scenarios | [PT-BR](notebooks/pt_br/07_robustez_e_cenarios_operacionais.ipynb) | [EN-US](notebooks/en_us/07_robustness_and_operational_scenarios.ipynb) | layer B: robustness of fixed plans under delays, reduced capacity, limited fleet with priority, soft windows, reoptimisation |
+| 01. Presentation and pre-analysis | [PT-BR](notebooks/pt_br/01_apresentacao_e_pre_analise.ipynb) | [EN-US](notebooks/en_us/01_presentation_and_pre_analysis.ipynb) | problem, provenance, data contract, objective conventions |
+| 02. Exploratory analysis of instances | [PT-BR](notebooks/pt_br/02_eda_instancias.ipynb) | [EN-US](notebooks/en_us/02_instance_eda.ipynb) | geography, time windows, capacity vs. time-window-bound fleets |
+| 03. Verifier and baselines | [PT-BR](notebooks/pt_br/03_verificador_e_baselines.ipynb) | [EN-US](notebooks/en_us/03_verifier_and_baselines.ipynb) | independent verifier, constructive baselines |
+| 04. Development tournament | [PT-BR](notebooks/pt_br/04_torneio_desenvolvimento.ipynb) | [EN-US](notebooks/en_us/04_development_tournament.ipynb) | pre-registered tournament, frozen configuration, time budget, v2 diagnostics (phase B) |
+| 05. Final evaluation | [PT-BR](notebooks/pt_br/05_avaliacao_final.ipynb) | [EN-US](notebooks/en_us/05_final_evaluation.ipynb) | final evaluation on 42 unseen instances; post-hoc v2 re-evaluation beside it |
+| 06. Business scenarios | [PT-BR](notebooks/pt_br/06_cenarios_de_negocio.ipynb) | [EN-US](notebooks/en_us/06_business_scenarios.ipynb) | wider windows, early delivery, reallocation, warm start between levels (B5) |
+| 07. Robustness and operational scenarios | [PT-BR](notebooks/pt_br/07_robustez_e_cenarios_operacionais.ipynb) | [EN-US](notebooks/en_us/07_robustness_and_operational_scenarios.ipynb) | layer B: robustness of fixed plans under delays, reduced capacity, limited fleet with priority, soft windows, reoptimisation |
 
 ## Method
 
-Every plan is checked in double precision by an independent verifier covering vehicle capacity, single customer visits, time windows, depot return and fleet limits; reported metrics always come from the verifier rather than the solver objective. The constructive baselines comprise a deadline-ordered greedy heuristic (earliest-deadline rule of Jackson, 1955, with first-fit allocation of Johnson, 1974) and Solomon's time-oriented nearest-neighbour heuristic (Solomon, 1987).
+Every plan is checked in double precision by an independent verifier covering vehicle capacity, single customer visits, time windows, depot return and fleet limits; reported metrics always come from the verifier rather than the solver objective. The constructive baselines comprise a deadline-ordered greedy heuristic, with the earliest-deadline rule (Jackson, 1955) and first-fit allocation (Johnson, 1974), and the time-oriented nearest-neighbour heuristic (Solomon, 1987).
 
 Main optimisation uses OR-Tools routing (Perron & Furnon, 2026) with a fixed cost per vehicle to enforce the hierarchical fleet-then-distance objective (Bräysy & Gendreau, 2005a), using integer costs and travel times rounded up so that every solver-feasible schedule remains feasible in double precision. To prevent data leakage, a stratified 14/42 split was drawn before any solver execution, the solver configuration was selected exclusively on the 14 development instances under a pre-registered rule, and the evaluation protocol (time budget, replicates and main-result definition) was fixed before opening the 42 evaluation instances.
 
@@ -113,7 +113,7 @@ The frozen configuration pairs fixed vehicle cost with `SAVINGS` (Clarke & Wrigh
 | C2 | 0.00 | 6 / 6 | 0.00% |
 | R1 | 0.89 | 1 / 9 | 0.52% |
 | R2 | 0.25 | 6 / 8 | 5.02% |
-| RC1 | 1.50 | 0 / 6 | — |
+| RC1 | 1.50 | 0 / 6 | - |
 | RC2 | 0.33 | 4 / 6 | 4.63% |
 
 The OR-Tools fleet never fell below the reference, requiring +1 vehicle on 15 instances and +2 vehicles on 3 instances (all in RC1), with identical fleet counts across all 5 replicates in every instance. On the C families, the reference fleet was matched in all 13 instances and 10 reproduced the reference distance to two decimal places; R1 and RC1, where time windows are binding, defined the limit of the approach. Both baselines trailed behind: nearest neighbour added +1.36 vehicles on average (12/42 equal fleet) and deadline-first greedy added +3.98 (2/42).
@@ -148,4 +148,15 @@ The `reports/` folder contains the feasibility pre-analysis, the proposal assess
 
 ## References
 
-Works cited in this README and the notebooks follow author-year format and are compiled in [`docs/referencias.md`](docs/referencias.md), alongside the closing References section in each notebook.
+Works cited in this README and the notebooks follow author-year format and are compiled in [`docs/referencias.md`](docs/referencias.md), alongside the closing References section in each notebook. The works cited in this README are listed below.
+
+- Bräysy, O., & Gendreau, M. (2005a). Vehicle routing problem with time windows, Part I: Route construction and local search algorithms. *Transportation Science, 39*(1), 104–118.
+- Clarke, G., & Wright, J. W. (1964). Scheduling of vehicles from a central depot to a number of delivery points. *Operations Research, 12*(4), 568–581.
+- CVRPLIB. (s.d.). *VRPTW instances - Solomon set*. PUC-Rio. https://galgos.inf.puc-rio.br/cvrplib/
+- Jackson, J. R. (1955). *Scheduling a production line to minimize maximum tardiness* (Research Report 43). Management Science Research Project, University of California, Los Angeles.
+- Johnson, D. S. (1974). Fast algorithms for bin packing. *Journal of Computer and System Sciences, 8*(3), 272–314.
+- Perron, L., & Furnon, V. (2026). *OR-Tools* (Version 9.15) [Computer software]. Google. https://developers.google.com/optimization/
+- Savelsbergh, M. W. P. (1992). The vehicle routing problem with time windows: Minimizing route duration. *ORSA Journal on Computing, 4*(2), 146–154.
+- SINTEF. (2008). *VRPTW - 100 customers: Solomon benchmark, best known solutions*. SINTEF TOP. https://www.sintef.no/projectweb/top/vrptw/100-customers/
+- Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research, 35*(2), 254–265.
+- Voudouris, C., & Tsang, E. (1999). Guided local search and its application to the traveling salesman problem. *European Journal of Operational Research, 113*(2), 469–499.
