@@ -117,10 +117,10 @@ def test_methodological_citations_appear_in_text_and_references():
     markdown = "\n".join(
         _source(cell) for cell in _notebook()["cells"] if cell["cell_type"] == "markdown"
     )
-    assert "Gibbs e Candès (2021)" in markdown
-    assert "Gneiting e Raftery (2007)" in markdown
-    assert "Gibbs, I.; Candès, E. J. (2021)" in markdown
-    assert "Gneiting, T.; Raftery, A. E. (2007)" in markdown
+    assert "(Gibbs & Candès, 2021)" in markdown
+    assert "(Gneiting & Raftery, 2007)" in markdown
+    assert "Gibbs, I., & Candès, E. J. (2021)" in markdown
+    assert "Gneiting, T., & Raftery, A. E. (2007)" in markdown
 
 
 def test_notebook_has_no_mojibake():
