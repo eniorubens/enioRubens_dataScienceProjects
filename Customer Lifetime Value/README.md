@@ -249,7 +249,8 @@ Models are serialised via `idata.to_netcdf()` / `az.from_netcdf()` (ArviZ).
 1. **Revenue, not margin** — CLTV figures are revenue-based; profitability depends
    on product mix and fulfilment costs not available in this dataset.
 2. **Permanent churn assumption** — BG/NBD does not model reactivation.
-   The Pareto/NBD model *(Schmittlein, Morrison & Colombo, 1987)* relaxes this.
+   The Pareto/NBD model *(Schmittlein, Morrison & Colombo, 1987)* also treats dropout as permanent;
+   it differs only in when dropout can occur *(Fader, Hardie & Lee, 2005)*.
 3. **No covariates** — no demographics, acquisition channel, or product category.
 4. **Independence assumption** — Gamma-Gamma requires frequency ⊥ monetary_value.
    Always verify with a Pearson test before applying to a new dataset.

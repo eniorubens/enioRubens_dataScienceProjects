@@ -249,7 +249,8 @@ Os modelos são serializados por meio de `idata.to_netcdf()` / `az.from_netcdf()
 1. **Receita, não margem** — os valores de CLTV são baseados em receita; a lucratividade depende
    do mix de produtos e dos custos de atendimento não disponíveis neste conjunto de dados.
 2. **Premissa de churn permanente** — BG/NBD não modela reativação.
-   O modelo Pareto/NBD *(Schmittlein, Morrison & Colombo, 1987)* relaxa essa premissa.
+   O Pareto/NBD *(Schmittlein, Morrison & Colombo, 1987)* também trata o abandono como permanente;
+   ele difere só no momento em que o abandono pode ocorrer *(Fader, Hardie & Lee, 2005)*.
 3. **Sem covariáveis** — não há dados demográficos, canal de aquisição ou categoria de produto.
 4. **Premissa de independência** — Gamma-Gamma exige frequência ⊥ monetary_value.
    Verifique sempre com um teste de Pearson antes de aplicar a um novo conjunto de dados.

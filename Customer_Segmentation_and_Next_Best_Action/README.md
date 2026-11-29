@@ -21,7 +21,7 @@
 
 ## Observed Outputs and Simulation Status
 
-The project applies segmentation, a repurchase model and a prescriptive simulation to the UCI Online Retail dataset. The values below are the materialized outputs of the Portuguese notebook; they are not causal business outcomes.
+The project applies segmentation, a repurchase model and a prescriptive simulation to the UCI Online Retail dataset (Chen, 2015). The values below are the materialized outputs of the Portuguese notebook; they are not causal business outcomes.
 
 | Segment | Customers | Revenue Share | Recommended Action |
 |---|---:|---:|---|
@@ -57,7 +57,7 @@ Transactions → RFM Features → Segments (K-Means)
                             Budget-Constrained Allocation → CRM Export
 ```
 
-Inspired by *From Predictive to Prescriptive Analytics* (Bertsimas & Kallus, 2019).
+Inspired by *From Predictive to Prescriptive Analytics* (Bertsimas & Kallus, 2020).
 
 ---
 
@@ -210,9 +210,8 @@ Marketing Analytics · Decision Science · Temporal Validation · Modular ML Eng
 
 ## References
 
-- Bertsimas, D., and Kallus, N. (2019). *From Predictive to Prescriptive Analytics*. Management Science. https://doi.org/10.1287/mnsc.2018.3253
-- Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
-- Fader, P. S., Hardie, B. G. S., and Lee, K. L. (2005). *RFM and CLV: Using Iso-Value Curves for Customer Base Analysis*. Journal of Marketing Research, 42(4), 415–430.
+- Bertsimas, D., & Kallus, N. (2020). From predictive to prescriptive analytics. *Management Science*, 66(3), 1025–1044. https://doi.org/10.1287/mnsc.2018.3253
+- Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33
 
 ---
 
