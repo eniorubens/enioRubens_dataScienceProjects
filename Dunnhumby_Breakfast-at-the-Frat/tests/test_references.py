@@ -29,7 +29,7 @@ def doc_table() -> dict[str, tuple[str, str]]:
 
 def test_every_key_of_the_doc_is_present_and_nothing_else():
     assert set(doc_table()) == set(REFERENCES)
-    assert len(REFERENCES) == 28
+    assert len(REFERENCES) == 29
 
 
 def test_entries_match_the_doc_exactly():
