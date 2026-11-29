@@ -85,6 +85,15 @@ REFERENCES: dict[str, dict[str, str]] = {
         ),
         "status": "doi",
     },
+    "favero2017": {
+        "cite_pt": "Fávero & Belfiore, 2017",
+        "cite_en": "Fávero & Belfiore, 2017",
+        "entry": (
+            "Fávero, L. P., & Belfiore, P. (2017). *Manual de análise de dados: Estatística e modelagem "
+            "multivariada com Excel, SPSS e Stata*. Elsevier. ISBN 978-85-352-7087-7."
+        ),
+        "status": "page",
+    },
     "gelman2007": {
         "cite_pt": "Gelman & Hill, 2007",
         "cite_en": "Gelman & Hill, 2007",

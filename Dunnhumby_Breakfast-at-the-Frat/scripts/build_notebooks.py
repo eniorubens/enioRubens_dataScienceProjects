@@ -731,7 +731,7 @@ def null_model_cells() -> list[Cell]:
             pt="""
 # 02 · Modelo nulo: decomposição da variância
 
-Na seleção por etapas (*step-up*) de modelos multinível, o modelo nulo contém apenas o intercepto na parte fixa e reparte a variância da resposta entre os componentes do modelo (Raudenbush & Bryk, 2002). As observações semanais estão aninhadas nos pares loja × produto, e os pares pertencem a dois agrupamentos cruzados, loja e produto (Baayen et al., 2008). O ajuste foi feito com as 104 semanas iniciais de treino (D11 revisada).
+Na seleção por etapas (*step-up*) de modelos multinível, o modelo nulo contém apenas o intercepto na parte fixa e reparte a variância da resposta entre os componentes do modelo (Raudenbush & Bryk, 2002; Fávero & Belfiore, 2017, cap. 16). As observações semanais estão aninhadas nos pares loja × produto, e os pares pertencem a dois agrupamentos cruzados, loja e produto (Baayen et al., 2008). O ajuste foi feito com as 104 semanas iniciais de treino (D11 revisada).
 
 As duas versões do notebook leem a mesma execução, gravada por `scripts/fit_null_models.py` em `outputs/runs/null_models`.
 
@@ -740,7 +740,7 @@ As duas versões do notebook leem a mesma execução, gravada por `scripts/fit_n
             en="""
 # 02 · Null model: variance decomposition
 
-In step-up selection for multilevel models, the null model has only an intercept in the fixed part and partitions the response variance into model components (Raudenbush & Bryk, 2002). Weekly observations are nested within store × product pairs, and the pairs belong to two crossed groupings, store and product (Baayen et al., 2008). The models were fitted on the first 104 weeks of training data (D11, revised).
+In step-up selection for multilevel models, the null model has only an intercept in the fixed part and partitions the response variance into model components (Raudenbush & Bryk, 2002; Fávero & Belfiore, 2017, ch. 16). Weekly observations are nested within store × product pairs, and the pairs belong to two crossed groupings, store and product (Baayen et al., 2008). The models were fitted on the first 104 weeks of training data (D11, revised).
 
 Both language versions of the notebook read the same run, saved by `scripts/fit_null_models.py` in `outputs/runs/null_models`.
 
@@ -838,12 +838,12 @@ The statistics range from 23,545 (M0 versus M1) to 322,868 (M1 versus M3), with 
             pt="""
 ## 4. Correlação intraclasse (ICC)
 
-O gráfico mostra os componentes da variância de log(unidades) em cada modelo de M1 a M4 (Raudenbush & Bryk, 2002). Em cada modelo, as participações somam 1.
+O gráfico mostra os componentes da variância de log(unidades) em cada modelo de M1 a M4. Em cada modelo, as participações somam 1.
 """,
             en="""
 ## 4. Intraclass correlation (ICC)
 
-The chart shows the log(units) variance components for each model from M1 to M4 (Raudenbush & Bryk, 2002). The shares sum to 1 within each model.
+The chart shows the log(units) variance components for each model from M1 to M4. The shares sum to 1 within each model.
 """,
         ),
         code("""
@@ -1004,7 +1004,7 @@ def fixed_effects_cells() -> list[Cell]:
             pt="""
 # 03 · Efeitos fixos de preço e promoção
 
-No segundo passo da seleção por etapas (*step-up*), os preditores da observação semanal entram na parte fixa (Raudenbush & Bryk, 2002). São mantidos os interceptos aleatórios de loja, produto e par loja × produto do modelo nulo M4. Os modelos foram ajustados nas 104 semanas iniciais de treino (D11 revisada). As 52 semanas finais formam a janela de avaliação temporal retrospectiva com exposição exploratória prévia.
+No segundo passo da seleção por etapas (*step-up*), os preditores da observação semanal entram na parte fixa (Raudenbush & Bryk, 2002; Fávero & Belfiore, 2017, cap. 16). São mantidos os interceptos aleatórios de loja, produto e par loja × produto do modelo nulo M4. Os modelos foram ajustados nas 104 semanas iniciais de treino (D11 revisada). As 52 semanas finais formam a janela de avaliação temporal retrospectiva com exposição exploratória prévia.
 
 As duas versões do notebook leem as execuções gravadas em `outputs/runs` por `scripts/fit_fixed_effects.py` e pelos scripts de sensibilidade. Os coeficientes representam associações condicionais em semanas com transações registradas.
 
@@ -1013,7 +1013,7 @@ As duas versões do notebook leem as execuções gravadas em `outputs/runs` por 
             en="""
 # 03 · Fixed effects of price and promotion
 
-In the second step of model selection, predictors at the weekly observation level enter the fixed part (Raudenbush & Bryk, 2002). The random intercepts for store, product and store × product pair are carried over from the M4 null model. The models were fitted on the first 104 weeks of training data (D11, revised). The final 52 weeks form the retrospective temporal evaluation window with prior exploratory exposure.
+In the second step of model selection, predictors at the weekly observation level enter the fixed part (Raudenbush & Bryk, 2002; Fávero & Belfiore, 2017, ch. 16). The random intercepts for store, product and store × product pair are carried over from the M4 null model. The models were fitted on the first 104 weeks of training data (D11, revised). The final 52 weeks form the retrospective temporal evaluation window with prior exploratory exposure.
 
 Both language versions of the notebook read the runs saved in `outputs/runs` by `scripts/fit_fixed_effects.py` and the sensitivity scripts. The coefficients represent conditional associations in weeks with recorded transactions.
 
@@ -2499,14 +2499,14 @@ Todos os níveis têm variação de desconto dentro do par. A proporção de par
 
 ## 3. Os testes globais e a correção de Holm
 
-Para cada moderador, a hipótese nula conjunta é que todas as diferenças de inclinação em relação à referência são zero. A estatística é um Wald conjunto das q interações, calculado com a matriz completa de covariância agrupada em duas vias, por par e por semana (Cameron et al., 2011). Como há 104 semanas, número menor que o de pares, a referência é uma F(q, 103), isto é, com `min(G_par, G_semana) − 1` graus de liberdade no denominador, uma convenção aproximada para o número de clusters da dimensão menor (Cameron & Miller, 2015). A estatística F é a de Wald dividida por q. A tabela mostra a estatística, o número de restrições, os graus de liberdade, a contagem de clusters e o valor-p bruto.
+Para cada moderador, a hipótese nula conjunta é que todas as diferenças de inclinação em relação à referência são zero. A estatística é um Wald conjunto das q interações, calculado com a matriz completa de covariância agrupada em duas vias, por par e por semana (Cameron et al., 2011). Como há 104 semanas, número menor que o de pares, a referência é uma F(q, 103), isto é, com `min(G_par, G_semana) − 1` graus de liberdade no denominador, uma convenção aproximada para o número de clusters da dimensão menor (Cameron et al., 2011). A estatística F é a de Wald dividida por q. A tabela mostra a estatística, o número de restrições, os graus de liberdade, a contagem de clusters e o valor-p bruto.
 """,
             en="""
 Every level has discount variation within the pair. The share of pairs with `LOG_DISC` variation ranges from 96.3% (VALUE, with 887 of 921 pairs) to 100% (COLD CEREAL, with 1,155 of 1,155 pairs), and the within-pair standard deviation of the discount ranges from 0.101 (BAG SNACKS) to 0.175 (ORAL HYGIENE PRODUCTS). There is, therefore, variation from which to extract each slope, although the distribution of discounts differs across levels.
 
 ## 3. The global tests and the Holm correction
 
-For each moderator, the joint null hypothesis is that all slope differences relative to the reference are zero. The statistic is a joint Wald test of the q interactions, computed with the full covariance matrix clustered two ways, by pair and by week (Cameron et al., 2011). Because there are 104 weeks, fewer than the number of pairs, the reference is an F(q, 103), that is, with `min(G_pair, G_week) − 1` denominator degrees of freedom, an approximate convention for the number of clusters in the smaller dimension (Cameron & Miller, 2015). The F statistic is the Wald statistic divided by q. The table shows the statistic, the number of restrictions, the degrees of freedom, the cluster counts and the raw p-value.
+For each moderator, the joint null hypothesis is that all slope differences relative to the reference are zero. The statistic is a joint Wald test of the q interactions, computed with the full covariance matrix clustered two ways, by pair and by week (Cameron et al., 2011). Because there are 104 weeks, fewer than the number of pairs, the reference is an F(q, 103), that is, with `min(G_pair, G_week) − 1` denominator degrees of freedom, an approximate convention for the number of clusters in the smaller dimension (Cameron et al., 2011). The F statistic is the Wald statistic divided by q. The table shows the statistic, the number of restrictions, the degrees of freedom, the cluster counts and the raw p-value.
 """,
         ),
         code("""
@@ -2872,7 +2872,7 @@ fig = viz.plot_scenario_effects(scenarios, LANG)
             pt="""
 A semana regular tem contraste zero, como deve ser. Uma TPR com 10% de desconto está associada a uma variação modelada de +14,6% nas vendas (intervalo de 13,9% a 15,3%), e com 20% de desconto, de +39,8% (de 39,0% a 40,5%). O encarte sem desconto tem +64,4% (de 63,0% a 65,8%), e com 20% de desconto, +139,5% (de 137,8% a 141,2%). O display sem desconto tem +50,5% (de 49,4% a 51,5%), e com 20% de desconto, +119,2% (de 117,7% a 120,7%). O encarte com display e 25% de desconto tem +301,8% (de 298,7% a 304,9%).
 
-Esses valores dependem da forma funcional: a elasticidade é constante em log(1 − d), o desconto e as modalidades são aditivos na escala logarítmica, e não há interação estimada entre encarte e display. O valor do cenário combinado, por exemplo, é o produto dos efeitos estimados em separado. Os intervalos são estreitos porque refletem apenas a variabilidade condicional ao modelo. O notebook 03 mostrou que os erros-padrão agrupados por par e por semana da sensibilidade intrapar ficam de 4,1 a 7,4 vezes os do F3 (Cameron et al., 2011), e portanto os intervalos acima não representam a incerteza completa. Eles também não incorporam o viés possível da seleção de quando e onde cada promoção é aplicada (Villas-Boas & Winer, 1999), que é uma questão de identificação, e não de variabilidade amostral.
+Esses valores dependem da forma funcional: a elasticidade é constante em log(1 − d), o desconto e as modalidades são aditivos na escala logarítmica, e não há interação estimada entre encarte e display. O valor do cenário combinado, por exemplo, é o produto dos efeitos estimados em separado. Os intervalos são estreitos porque refletem apenas a variabilidade condicional ao modelo. O notebook 03 mostrou que os erros-padrão agrupados por par e por semana (Cameron et al., 2011) da sensibilidade intrapar ficam de 4,1 a 7,4 vezes os do F3, e portanto os intervalos acima não representam a incerteza completa. Eles também não incorporam o viés possível da seleção de quando e onde cada promoção é aplicada (Villas-Boas & Winer, 1999), que é uma questão de identificação, e não de variabilidade amostral.
 
 ## 4. A leitura executiva: TPR com 20% contra display com 20%
 
@@ -2881,7 +2881,7 @@ A comparação executiva coloca lado a lado os dois cenários de 20% de desconto
             en="""
 The regular week has zero contrast, as it should. A TPR with a 10% discount is associated with a modelled change of +14.6% in sales (interval from 13.9% to 15.3%), and with a 20% discount, of +39.8% (from 39.0% to 40.5%). Feature without discount has +64.4% (from 63.0% to 65.8%), and with a 20% discount, +139.5% (from 137.8% to 141.2%). Display without discount has +50.5% (from 49.4% to 51.5%), and with a 20% discount, +119.2% (from 117.7% to 120.7%). Feature with display and a 25% discount has +301.8% (from 298.7% to 304.9%).
 
-These values depend on the functional form: the elasticity is constant in log(1 − d), the discount and the modalities are additive on the logarithmic scale, and no interaction between feature and display is estimated. The value of the combined scenario, for instance, is the product of the separately estimated effects. The intervals are narrow because they reflect only the variability conditional on the model. Notebook 03 showed that the standard errors clustered by pair and by week of the within-pair sensitivity analysis are 4.1 to 7.4 times those of the F3 (Cameron et al., 2011), so the intervals above do not represent the full uncertainty. They also do not incorporate the possible bias from the selection of when and where each promotion is applied (Villas-Boas & Winer, 1999), which is a matter of identification rather than of sampling variability.
+These values depend on the functional form: the elasticity is constant in log(1 − d), the discount and the modalities are additive on the logarithmic scale, and no interaction between feature and display is estimated. The value of the combined scenario, for instance, is the product of the separately estimated effects. The intervals are narrow because they reflect only the variability conditional on the model. Notebook 03 showed that the standard errors clustered by pair and by week (Cameron et al., 2011) of the within-pair sensitivity analysis are 4.1 to 7.4 times those of the F3, so the intervals above do not represent the full uncertainty. They also do not incorporate the possible bias from the selection of when and where each promotion is applied (Villas-Boas & Winer, 1999), which is a matter of identification rather than of sampling variability.
 
 ## 4. The executive reading: TPR at 20% against display at 20%
 
