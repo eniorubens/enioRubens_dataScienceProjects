@@ -141,12 +141,13 @@ def test_methodological_references_are_present(notebook):
         if cell["cell_type"] == "markdown"
     )
     for citation in (
-        "Gibbs e Candès (2021)",
-        "Barber et al. (2023)",
-        "Romano, Patterson e Candès (2019)",
-        "Gibbs, I.; Candès, E. J. (2021)",
-        "Barber, R. F.; Candès, E. J.; Ramdas, A.; Tibshirani, R. J. (2023)",
-        "Romano, Y.; Patterson, E.; Candès, E. J. (2019)",
+        "(Gibbs & Candès, 2021)",
+        "(Barber et al., 2023)",
+        "(Romano et al., 2019)",
+        "(Gneiting & Raftery, 2007)",
+        "Gibbs, I., & Candès, E. J. (2021)",
+        "Barber, R. F., Candès, E. J., Ramdas, A., & Tibshirani, R. J. (2023)",
+        "Romano, Y., Patterson, E., & Candès, E. J. (2019)",
     ):
         assert citation in markdown
 

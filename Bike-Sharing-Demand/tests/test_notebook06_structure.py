@@ -150,14 +150,13 @@ def test_methodological_references_are_present(notebook):
         "".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "markdown"
     )
     for token in (
-        "Prokhorenkova et al. (2018)",
-        "Malinin, Prokhorenkova e Ustimenko (2021)",
-        "Duan et al. (2020)",
-        "Engle (1982)",
-        "Gneiting, Balabdaoui e Raftery (2007)",
-        "Gneiting e Raftery (2007)",
-        "Bergmeir, Hyndman e Koo (2018)",
-        "Prokhorenkova, L.; Gusev, G.; Vorobev, A.; Dorogush, A. V.; Gulin, A.",
+        "(Prokhorenkova et al., 2018)",
+        "(Malinin et al., 2021)",
+        "(Duan et al., 2020)",
+        "(Engle, 1982)",
+        "(Gneiting et al., 2007; Gneiting & Raftery, 2007)",
+        "(Bergmeir et al., 2018)",
+        "Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A.",
         "### Referência metodológica",
     ):
         assert token in markdown

@@ -96,14 +96,14 @@ def test_translated_notebooks_have_english_markdown_and_coherent_execution_state
             "# Seoul Bike Sharing, 2015–2024 — Exploratory Data Analysis"
         ),
         "02_Seoul_Bike_Multivariate_Analysis.ipynb": (
-            "# Seoul Bike Sharing, 2015–2024 — Multivariate Analysis"
+            "# Seoul Bike Sharing, 2015–2024: Multivariate Analysis"
         ),
         "03_Feature_Engineering_EDA.ipynb": ("# Feature Engineering and EDA of Derived Features"),
         "04_Seoul_Bike_Model_Selection.ipynb": (
             "# Model Selection — Seoul Bike Sharing 2015–2024 (Notebook 04)"
         ),
         "05_Seoul_Bike_Final_Validation.ipynb": (
-            "# Final Validation \u2014 Seoul Bike Sharing 2015\u20132024"
+            "# Final Validation: Seoul Bike Sharing 2015\u20132024"
         ),
         "06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb": (
             "# Residual Structure and Uncertainty Experiments"
