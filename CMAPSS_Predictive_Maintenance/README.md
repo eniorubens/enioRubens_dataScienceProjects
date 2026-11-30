@@ -1,10 +1,10 @@
-# NASA C-MAPSS — remaining useful life prediction — FD001
+# NASA C-MAPSS: remaining useful life prediction (FD001)
 
 [Português](README.pt-BR.md) · [English HTML report](site/en.html) · [Technical summary](notebooks/en-US/27_conclusion_delivery_fd001.ipynb)
 
 This portfolio project estimates the remaining useful life (RUL) of simulated turbofan engines in operating cycles. The FD001 stage uses Extra Trees and temporal features built exclusively from current and past measurements. The delivery supports reproducible analysis and local point predictions.
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** exploratory RUL estimation on simulated FD001 trajectories and auditable maintenance hypotheses.
 
@@ -18,7 +18,7 @@ This portfolio project estimates the remaining useful life (RUL) of simulated tu
 
 The project uses the **Turbofan Engine Degradation Simulation Data Set**, provided by the Prognostics Center of Excellence (PCoE) at NASA Ames Research Center (Saxena and Goebel, 2008). NASA stands for **National Aeronautics and Space Administration**, the United States agency for space and aeronautics. In this project's title, it identifies the data source; the analysis and model are independent portfolio work. [Official NASA repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
 
-The time series were generated with **C-MAPSS — Commercial Modular Aero-Propulsion System Simulation**, which models the operation and degradation of commercial aircraft turbofan engines. These are simulated data: training trajectories continue until failure, while test histories stop earlier and the true RUL at the last cycle is supplied separately. [Official dataset catalog](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
+The time series were generated with **C-MAPSS (Commercial Modular Aero-Propulsion System Simulation)**, which models the operation and degradation of commercial aircraft turbofan engines. These are simulated data: training trajectories continue until failure, while test histories stop earlier and the true RUL at the last cycle is supplied separately. [Official dataset catalog](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
 
 This project uses **FD001**, with 100 training engines and 100 test engines, one operating condition and one failure mode: high-pressure compressor (HPC) degradation. This controlled setting supports remaining-life prediction research; it does not demonstrate performance on a real fleet.
 
@@ -40,7 +40,7 @@ Positive signed error indicates overestimation of remaining life. The point pred
 
 ## Reading path
 
-Start with [notebook 27 — conclusion and delivery](notebooks/en-US/27_conclusion_delivery_fd001.ipynb) or the [English HTML report](site/en.html). The principal evidence is preserved in the canonical Portuguese notebooks: [16 — temporal ablation](notebooks/pt-BR/16_ablation_atributos_temporais_rul_fd001.ipynb), [18 — model screening](notebooks/pt-BR/18_triagem_modelos_atributos_temporais_rul_fd001.ipynb), [19 — optimization](notebooks/pt-BR/19_otimizacao_optuna_atributos_temporais_rul_fd001.ipynb), [21 — benchmark](notebooks/pt-BR/21_benchmark_oficial_finalistas_atributos_temporais_rul_fd001.ipynb), [22 — selection and errors](notebooks/pt-BR/22_decisao_final_analise_erro_extra_trees_fd001.ipynb), [24 — feature importance](notebooks/pt-BR/24_importancia_features_extra_trees_fd001.ipynb), [25 — alerts and costs](notebooks/pt-BR/25_alertas_modelo_final_extra_trees_fd001.ipynb), and [26 — uncertainty](notebooks/pt-BR/26_incerteza_extra_trees_final_fd001.ipynb).
+Start with [notebook 27: conclusion and delivery](notebooks/en-US/27_conclusion_delivery_fd001.ipynb) or the [English HTML report](site/en.html). The principal evidence is preserved in the canonical Portuguese notebooks: [16: temporal ablation](notebooks/pt-BR/16_ablation_atributos_temporais_rul_fd001.ipynb), [18: model screening](notebooks/pt-BR/18_triagem_modelos_atributos_temporais_rul_fd001.ipynb), [19: optimization](notebooks/pt-BR/19_otimizacao_optuna_atributos_temporais_rul_fd001.ipynb), [21: benchmark](notebooks/pt-BR/21_benchmark_oficial_finalistas_atributos_temporais_rul_fd001.ipynb), [22: selection and errors](notebooks/pt-BR/22_decisao_final_analise_erro_extra_trees_fd001.ipynb), [24: feature importance](notebooks/pt-BR/24_importancia_features_extra_trees_fd001.ipynb), [25: alerts and costs](notebooks/pt-BR/25_alertas_modelo_final_extra_trees_fd001.ipynb), and [26: uncertainty](notebooks/pt-BR/26_incerteza_extra_trees_final_fd001.ipynb).
 
 The remaining notebooks preserve experiment history. Running all notebooks is unnecessary for inference; some launch lengthy searches or reproduce experiments preceding the final configuration. English coverage intentionally focuses on the README, HTML report and summary notebook.
 
