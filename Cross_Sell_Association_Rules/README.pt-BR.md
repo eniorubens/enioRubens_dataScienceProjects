@@ -121,3 +121,9 @@ Ambos os notebooks usam o mesmo caminho relativo para o dataset a partir do
 diretório `notebooks/` e os mesmos thresholds analíticos. Os outputs salvos foram
 verificados quanto à consistência numérica; uma nova execução ainda exige um
 ambiente funcional com NumPy, pandas, mlxtend, SciPy, Matplotlib e Seaborn. Os notebooks importam `cross_sell_rules` (instale com `pip install -e .` na pasta do projeto; sem instalar, eles usam `../src`). A ordem das regras é determinística: o mlxtend as devolve numa ordem que muda entre execuções, então o pacote as ordena por antecedente e consequente.
+
+## Autoria e responsabilidade
+
+Autor: Enio Rubens, Ciência de Dados e Analytics.
+
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
