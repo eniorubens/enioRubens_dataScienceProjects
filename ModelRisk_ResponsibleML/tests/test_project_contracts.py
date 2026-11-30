@@ -36,7 +36,7 @@ class ProjectContractTests(unittest.TestCase):
         raw_dir = ROOT / "data" / "raw" / "adult_uci"
         if not (raw_dir / "adult.data").exists():
             raise unittest.SkipTest(
-                "UCI Adult is not versioned; download it into data/raw/adult_uci/ (see README, seção Reprodução)"
+                "UCI Adult is not versioned; download it into data/raw/adult_uci/ (see the Reproduction section of README.md)"
             )
         cls.frame = load_adult(raw_dir)
 

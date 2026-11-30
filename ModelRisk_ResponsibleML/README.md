@@ -1,8 +1,8 @@
 # Model Risk & Responsible ML: UCI Adult
 
-Auditoria reproduzível de risco, calibração e fairness aplicada ao conjunto [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult). O projeto organiza dados, modelos, probabilidades, thresholds e diferenças entre grupos em um protocolo único, rastreável e orientado a risco.
+Reproducible audit of risk, calibration and fairness applied to the [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) dataset. The project organizes data, models, probabilities, thresholds and group differences into a single, traceable, risk-oriented protocol.
 
-O objetivo não é produzir um modelo para decisões reais. O objetivo é mostrar como uma avaliação responsável separa desenvolvimento e teste, comunica incerteza e limita honestamente o que os dados permitem concluir.
+The goal is not to produce a model for real decisions. The goal is to show how a responsible evaluation separates development from testing, communicates uncertainty and honestly limits what the data allow one to conclude.
 
 ## Scope and evidence
 
@@ -14,49 +14,49 @@ O objetivo não é produzir um modelo para decisões reais. O objetivo é mostra
 
 **Governance layer:** [Executive report](https://eniorubens.github.io/enioRubens_dataScienceProjects/ModelRisk_ResponsibleML/) documents calibration, fairness, uncertainty and the final-test boundary.
 
-## Resultado resumido
+## Summary of results
 
-O protocolo selecionou um `HistGradientBoosting` com calibrador Platt e threshold `0,31`. No teste oficial congelado:
+The protocol selected a `HistGradientBoosting` model with a Platt calibrator and threshold `0.31`. On the frozen official test set:
 
-| Métrica | Resultado |
+| Metric | Result |
 |---|---:|
-| ROC-AUC | 0,9233 |
-| PR-AUC | 0,8170 |
-| Brier | 0,0903 |
-| Precisão | 0,6330 |
-| Recall / TPR | 0,8138 |
-| F1 | 0,7121 |
+| ROC-AUC | 0.9233 |
+| PR-AUC | 0.8170 |
+| Brier | 0.0903 |
+| Precision | 0.6330 |
+| Recall / TPR | 0.8138 |
+| F1 | 0.7121 |
 
-O resultado é exploratório, `production_eligible=false` e não deve ser usado para crédito, emprego, benefícios ou triagem.
+The result is exploratory, `production_eligible=false`, and must not be used for credit, employment, benefits or screening.
 
-## Como ler o projeto
+## How to read the project
 
-- [Relatório executivo PT-BR](site/index.html)
 - [Executive report EN-US](site/en.html)
-- [Notebook 07: aplicação prática PT-BR](pt-BR/07_aplicacao_pratica_modelo.ipynb)
+- [Executive report PT-BR](site/index.html)
 - [Notebook 07: practical application EN-US](en-US/07_practical_model_application.ipynb)
-- [Nota técnica sobre Wilson](docs/wilson_interval_reference.md)
-- [Protocolo de seleção de threshold](docs/threshold_selection_protocol.md)
-- [Model card PT-BR](docs/model_card_pt-BR.md)
+- [Notebook 07: practical application PT-BR](pt-BR/07_aplicacao_pratica_modelo.ipynb)
+- [Technical note on the Wilson interval](docs/wilson_interval_reference.md)
+- [Threshold selection protocol](docs/threshold_selection_protocol.md)
 - [Model card EN-US](docs/model_card_en-US.md)
+- [Model card PT-BR](docs/model_card_pt-BR.md)
 
-## Estrutura
+## Structure
 
 ```text
-pt-BR/                 narrativa canônica dos notebooks
-en-US/                 espelho em inglês
-src/                   lógica reutilizável e geração de artefatos
-tests/                 suíte de contratos e invariantes
-data/processed/        contratos, métricas, auditorias e figuras agregadas
-docs/                   notas metodológicas e model cards
-site/                   relatório executivo estático para GitHub Pages
+pt-BR/                 canonical notebook narrative
+en-US/                 English mirror
+src/                   reusable logic and artifact generation
+tests/                 contract and invariant test suite
+data/processed/        contracts, metrics, audits and aggregated figures
+docs/                   methodological notes and model cards
+site/                   static executive report for GitHub Pages
 ```
 
-O Notebook 07 demonstra a aplicação do estimator a uma linha do teste oficial. O intervalo de Wilson não é aplicado à linha; ele é usado para a proporção binária observada no grupo `sex = Female`, comparada à média das probabilidades calibradas do grupo.
+Notebook 07 demonstrates applying the estimator to one row of the official test set. The Wilson interval is not applied to that row; it is used for the observed binary proportion in the `sex = Female` group, compared with the group's mean calibrated probability.
 
-## Reprodução
+## Reproduction
 
-O ambiente está declarado em `environment.yml`.
+The environment is declared in `environment.yml`.
 
 ```powershell
 conda env create -f environment.yml
@@ -64,19 +64,19 @@ conda activate modelrisk-responsibleml
 python -m unittest -v tests/test_project_contracts.py
 ```
 
-Para reproduzir os dados, faça o download do UCI Adult a partir da fonte oficial e extraia os arquivos em `data/raw/adult_uci/`. O arquivo bruto não é versionado pelo repositório; o contrato registra a proveniência e o fingerprint esperado.
+To reproduce the data, download UCI Adult from the official source and extract the files into `data/raw/adult_uci/`. The raw file is not versioned in the repository; the contract records its provenance and the expected fingerprint.
 
-## Protocolo e limitações
+## Protocol and limitations
 
-- O teste oficial tem 16.281 linhas e é reservado para a avaliação final.
-- `sex` e `race` não entram como preditores diretos, mas proxies permanecem documentados.
-- A política de duplicatas usa assinatura exata dos preditores, mantém as linhas da fonte e registra 26 assinaturas repetidas entre treino e teste, com 3 chaves de alvo discordante.
-- O UCI Adult é histórico e deriva do censo norte-americano de 1994.
-- O intervalo de Wilson descreve a incerteza de uma proporção binomial observada; não é um intervalo de confiança individual e não incorpora toda a variação do protocolo.
+- The official test set has 16,281 rows and is reserved for the final evaluation.
+- `sex` and `race` are not used as direct predictors, but proxies remain documented.
+- The duplicate policy uses an exact signature of the predictors, keeps the source rows and records 26 signatures repeated between training and test, with 3 keys whose target disagrees.
+- UCI Adult is historical and derives from the 1994 United States census.
+- The Wilson interval describes the uncertainty of an observed binomial proportion; it is not an individual confidence interval and does not incorporate all of the protocol's variation.
 
-## Status de publicação
+## Publication status
 
-O projeto está publicado em [eniorubens/enioRubens_dataScienceProjects](https://github.com/eniorubens/enioRubens_dataScienceProjects), sob licença [MIT](LICENSE). O relatório executivo está preparado para publicação via GitHub Pages a partir da pasta `site/`.
+The project is published in [eniorubens/enioRubens_dataScienceProjects](https://github.com/eniorubens/enioRubens_dataScienceProjects) under the [MIT](LICENSE) license. The executive report is prepared for publication through GitHub Pages from the `site/` folder.
 
 ## Author and responsibility
 
