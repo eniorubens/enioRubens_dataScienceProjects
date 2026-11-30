@@ -84,6 +84,26 @@ def test_load_run_returns_latest_and_ignores_incomplete(tmp_path, inputs, pkg):
         load_run("other", root=root)
 
 
+def test_load_run_latest_survives_identical_clock(tmp_path, inputs, pkg, monkeypatch):
+    """Back-to-back runs can read the same clock value; the newer one must still be latest."""
+    from datetime import datetime
+
+    import retail_multilevel.runs as runs_mod
+
+    class FrozenClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 1, 1, 12, 0, 0)
+
+    monkeypatch.setattr(runs_mod, "datetime", FrozenClock)
+    root, calls = tmp_path / "runs", []
+    kw = dict(inputs=[inputs], root=root, package_dir=pkg)
+    runs = [get_or_fit("exp", {"v": v}, _fitter(calls), **kw) for v in range(5)]
+    assert load_run("exp", root=root).run_id == runs[-1].run_id
+    finished = [r.metadata["finished_at"] for r in runs]
+    assert finished == sorted(finished) and len(set(finished)) == len(finished)
+
+
 def test_code_files_limit_refits_to_declared_modules(tmp_path, inputs, pkg):
     (pkg / "plots.py").write_text("y = 1\n")
     root, calls = tmp_path / "runs", []
