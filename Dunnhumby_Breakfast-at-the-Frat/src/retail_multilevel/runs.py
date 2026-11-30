@@ -22,7 +22,7 @@ import json
 import platform
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from importlib import metadata as importlib_metadata
 from pathlib import Path
 
@@ -228,6 +228,14 @@ def get_or_fit(
     run.path.mkdir(parents=True, exist_ok=False)
     metrics = fit(run) or {}
     finished = datetime.now()
+    # "latest" is chosen by finished_at; the clock can repeat a value for runs that finish
+    # back to back (coarse on Windows), so keep it strictly after the last completed run.
+    previous = [datetime.fromisoformat(r.metadata["finished_at"])
+                for r in _complete_runs(experiment, root) if "finished_at" in r.metadata]
+    if previous:
+        last = max(previous)
+        if finished <= last:
+            finished = last + timedelta(microseconds=1)
     run.metadata = {
         "experiment": experiment,
         "run_id": run.run_id,
