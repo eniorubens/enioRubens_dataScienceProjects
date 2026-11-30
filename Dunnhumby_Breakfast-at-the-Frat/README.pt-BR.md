@@ -82,3 +82,9 @@ Ficaram por executar a checagem de robustez com GLMM binomial negativa e três a
 ## Licença
 
 O código está sob a licença MIT. Os dados seguem os termos da dunnhumby e não são redistribuídos neste repositório.
+
+## Autoria e responsabilidade
+
+Autor: Enio Rubens, Ciência de Dados e Analytics.
+
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
