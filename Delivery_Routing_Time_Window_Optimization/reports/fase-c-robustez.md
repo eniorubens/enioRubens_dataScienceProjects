@@ -1,10 +1,10 @@
-# Fase C — robustez e cenários operacionais (resultados)
+# Fase C: robustez e cenários operacionais (resultados)
 
 Data: 2026-11-18 · Protocolo: `reports/protocolo-fase-c.md` (registrado e esclarecido antes da execução) ·
 Camada B: **sem comparação com o SINTEF** · Solver v2 (escala 10 000), 30 s, 3 réplicas · dados em
 `outputs/frozen/phase_c/`. Todos os blocos rodaram em sequência, com a máquina sem outra carga.
 
-## C1 — Robustez do plano fixo sob atrasos (sem replanejar)
+## C1. Robustez do plano fixo sob atrasos (sem replanejar)
 
 Planos da avaliação v1 (42 instâncias; OR-Tools na réplica mediana e as duas baselines), 1 000 sorteios por
 plano e cenário. "Atrasado" = início do serviço depois do fim da janela.
@@ -31,7 +31,7 @@ plano e cenário. "Atrasado" = início do serviço depois do fim da janela.
   −0,78 (todas negativas). Por família (OR-Tools, viagem +10%): R1 13,1% e RC1 11,1% de clientes atrasados
   (folga média 38–41) contra C1 1,0% (folga 168).
 
-## C2 — Cenários operacionais (14 instâncias dev)
+## C2. Cenários operacionais (14 instâncias dev)
 
 ### C2.1 Capacidade reduzida
 
@@ -58,17 +58,17 @@ cerca de 25. A prioridade **protege quase todos os prioritários** (de 23 para 0
 descartar um pouco mais de clientes comuns (+0,8 e +1,4 cliente por instância). "Clientes não atendidos"
 deixa de ser zero por construção e passa a ser uma decisão explícita de negócio.
 
-### C2.3 Janelas flexíveis com atraso penalizado — **pouco informativo**
+### C2.3 Janelas flexíveis com atraso penalizado: **pouco informativo**
 
 K = referência − 1. Resultado em só **3 de 14** instâncias (R110, R202, RC106): 4 são infactíveis por
 capacidade (famílias C, previsto no esclarecimento 2) e **7 falharam na construção inicial em < 2 s**
 (mesmo modo de falha do achado 4: o `SAVINGS` não monta um plano com um veículo a menos e a busca não
 começa). Nas 3 instâncias resolvidas, custo de atraso 1× → 8,7 clientes atrasados em média (atraso total
 111); 10× → 3,7 (atraso total 65). O bloco **não sustenta conclusão geral**; corrigi-lo exige partida a
-quente a partir do plano de referência com uma rota esvaziada (como em `minimize_fleet_v2`) — mudança não
+quente a partir do plano de referência com uma rota esvaziada (como em `minimize_fleet_v2`), mudança não
 pré-registrada, deixada como trabalho futuro.
 
-## C3 — Estabilidade da reotimização (14 instâncias dev, 3 réplicas)
+## C3. Estabilidade da reotimização (14 instâncias dev, 3 réplicas)
 
 | Evento | Variante | Clientes que mudam de veículo | Pares mantidos | Trechos mantidos | Δ veículos | Δ distância (mediana) |
 |---|---|---|---|---|---|---|
@@ -76,11 +76,11 @@ pré-registrada, deixada como trabalho futuro.
 | remover 10% | a frio | 40,0% | 52,7% | 41,6% | −0,52 | −2,6% |
 | inserir 10% | **a quente** | **30,0%** | 55,2% | 60,2% | +0,64 | +6,1% |
 | inserir 10% | a frio | 36,7% | 46,9% | 42,5% | +0,57 | +7,0% |
-| ruído (duas réplicas a frio) | — | 0% | 100% | 100% | — | — |
+| ruído (duas réplicas a frio) | - | 0% | 100% | 100% | - | - |
 
 **Leitura.** Partir do plano anterior **preserva mais o plano** (menos clientes realocados, mais trechos
 mantidos) e chega a distância igual ou melhor. Mesmo assim, um evento de 10% dos clientes realoca de 27% a
-30% dos demais — o replanejamento tem custo operacional relevante. O patamar de ruído foi zero nesta
+30% dos demais: o replanejamento tem custo operacional relevante. O patamar de ruído foi zero nesta
 rodada (máquina ociosa).
 
 ## Limitações
@@ -98,7 +98,7 @@ rodada (máquina ociosa).
 O texto acima **não foi reescrito**. Uma revisão externa, verificada, encontrou dois problemas na seção C3 e um
 na C2.2.
 
-**C3 — agregação.** A tabela C3 acima agregou as 42 réplicas por variante (3 réplicas × 14 instâncias, todas
+**C3: agregação.** A tabela C3 acima agregou as 42 réplicas por variante (3 réplicas × 14 instâncias, todas
 juntas) em vez da **réplica representativa por instância** do protocolo (posição ⌈R/2⌉ = 2ª de 3, ordenando por
 infactível, veículos e distância; empate pelo id da réplica). Recalculado com a regra
 (`phase_c.reopt_aggregate_representative`; arquivos novos `outputs/frozen/phase_c/C3/<bloco>/aggregate_representative.csv`),
@@ -114,13 +114,13 @@ as 14 instâncias pesam uma vez por variante:
 A conclusão não muda: partir do plano anterior preserva mais o plano (26,7% contra 40,6% dos clientes realocados
 na remoção; 30,0% contra 36,7% na inserção) e chega a distância igual ou melhor.
 
-**C3 — patamar de ruído.** A frase "O patamar de ruído foi zero nesta rodada" vale só para a **mediana**. Das 42
+**C3: patamar de ruído.** A frase "O patamar de ruído foi zero nesta rodada" vale só para a **mediana**. Das 42
 comparações entre réplicas a frio, na remoção 4 realocaram clientes (R111: 23,3% em 2 comparações; RC203: 3,3%
 em 2 comparações; máximo 23,3%); na inserção, 0 de 42. O patamar de ruído é uma distribuição (mediana 0%, 4/42
 acima de zero na remoção), e diferenças entre quente e frio do tamanho de 23% em uma única instância não são
 evidência.
 
-**C2.2 — dispersão entre réplicas.** A penalidade de descarte incentiva o atendimento, mas a heurística não
+**C2.2: dispersão entre réplicas.** A penalidade de descarte incentiva o atendimento, mas a heurística não
 garante o descarte mínimo: em RC108 com K − 2 e penalidade uniforme, as 3 réplicas descartaram 9, 7 e 7 clientes
 (prioritários: 2, 1 e 1). Dos 56 grupos (instância × limite de frota × variante), 1 tem número diferente de
 clientes descartados entre réplicas e 5 têm conjuntos diferentes (RC108, C106, R110 ×2 e RC106;
@@ -128,5 +128,5 @@ clientes descartados entre réplicas e 5 têm conjuntos diferentes (RC108, C106,
 comum por instância atribuídas à prioridade são menores que a maior dispersão entre réplicas numa instância (2
 clientes) e devem ser lidas como pequenas.
 
-**C2.3 — ressalva mantida.** O bloco de janelas flexíveis é **exploratório** (3 de 14 instâncias resolvidas) e
+**C2.3: ressalva mantida.** O bloco de janelas flexíveis é **exploratório** (3 de 14 instâncias resolvidas) e
 não deve ser citado sem essa ressalva.

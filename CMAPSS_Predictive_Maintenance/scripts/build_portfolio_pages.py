@@ -181,7 +181,7 @@ def main():
         document = f"""<!doctype html>
 <html lang="{t['lang']}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C-MAPSS FD001 — {html.escape(t['title'])}</title>
+<title>C-MAPSS FD001: {html.escape(t['title'])}</title>
 <meta name="description" content="{html.escape(t['intro'], quote=True)}">
 <link rel="alternate" hreflang="pt-BR" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
 <link rel="stylesheet" href="assets/report.css"><script src="assets/plotly.min.js"></script></head>

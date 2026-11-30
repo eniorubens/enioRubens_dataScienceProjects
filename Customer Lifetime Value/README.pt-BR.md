@@ -4,12 +4,12 @@
 
 **Leitura:** [Relatório executivo · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer%20Lifetime%20Value/) · [Relatório em inglês](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer%20Lifetime%20Value/en.html)
 
-> **Estimativa prospectiva de receita no nível individual do cliente —
+> **Estimativa prospectiva de receita no nível individual do cliente:
 > não médias históricas, mas previsões probabilísticas de valor futuro.**
 
 ---
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** estimativa exploratória de customer lifetime value em 180 dias e segmentação para priorização analítica.
 
@@ -24,7 +24,7 @@
 Este projeto constrói um pipeline reprodutível de CLTV (Customer Lifetime Value)
 usando modelos probabilísticos BTYD sobre dados transacionais de e-commerce. Ele estima,
 para cada cliente, com que frequência comprará, quanto gastará por
-transação e qual a probabilidade de ainda estar ativo — e então combina essas
+transação e qual a probabilidade de ainda estar ativo, e então combina essas
 estimativas em uma previsão de receita para 180 dias e uma ação de marketing
 priorizada por cliente.
 
@@ -51,8 +51,8 @@ de alto valor. O modelo responde a três perguntas que orientam decisões de alo
 | Métrica | Valor |
 |---|---|
 | Receita total esperada (180 dias) | GBP 99,751,217 |
-| 10% dos clientes no topo — participação na receita | 40.1% |
-| 20% dos clientes no topo — participação na receita | 54.2% |
+| 10% dos clientes no topo (participação na receita) | 40.1% |
+| 20% dos clientes no topo (participação na receita) | 54.2% |
 | Clientes na base de modelagem | 2,762 |
 
 **Distribuição por segmento:**
@@ -70,7 +70,7 @@ Reter e desenvolver + Prioridade de reativação = **80% da receita esperada de 
 
 ## Metodologia
 
-### 1 — Preparação dos dados
+### 1. Preparação dos dados
 
 O conjunto [Online Retail UCI](https://archive.ics.uci.edu/dataset/352/online+retail)
 contém 541.909 linhas brutas de itens de fatura de um varejista de e-commerce
@@ -79,31 +79,31 @@ registros problemáticos:
 
 | Etapa | Ação | Linhas removidas |
 |---|---|---|
-| CustomerID nulo | Sessões anônimas — sem atribuição individual | ~135.080 |
+| CustomerID nulo | Sessões anônimas (sem atribuição individual) | ~135.080 |
 | Cancelamentos | InvoiceNo iniciado por 'C' | ~8.905 |
 | Quantidade/preço inválidos | Quantity ou UnitPrice não positivos | ~40 |
 | Limite de outliers | TotalPrice limitado ao percentil 99,5 | ~1.923 |
 
 Resultado: ~4.309 clientes na matriz RFM; 2.762 na base de modelagem.
 
-### 2 — Matriz RFM
+### 2. Matriz RFM
 
 O histórico de compras de cada cliente é comprimido em quatro números que correspondem
 diretamente às premissas generativas dos modelos BTYD:
 
-- **frequency** — compras repetidas após a primeira transação
-- **recency** — dias entre a primeira e a compra mais recente
-- **T** — idade do cliente desde a primeira compra até o fim da janela de observação
-- **monetary_value** — receita média por transação repetida
+- **frequency:** compras repetidas após a primeira transação
+- **recency:** dias entre a primeira e a compra mais recente
+- **T:** idade do cliente desde a primeira compra até o fim da janela de observação
+- **monetary_value:** receita média por transação repetida
 
-### 3 — Validação dos modelos
+### 3. Validação dos modelos
 
 A validação usa uma **divisão temporal de calibração / holdout** (75% / 25%),
-e não validação cruzada k-fold. O k-fold embaralha o tempo — compras futuras
+e não validação cruzada k-fold. O k-fold embaralha o tempo: compras futuras
 vazam para o fold de treinamento, inflando todas as métricas de validação e
 produzindo um modelo que falha imediatamente em um deployment real.
 
-### 4 — Modelo BG/NBD *(Fader, Hardie & Lee, 2005)*
+### 4. Modelo BG/NBD *(Fader, Hardie & Lee, 2005)*
 
 Estima, para cada cliente:
 - Número esperado de transações futuras em uma determinada janela de tempo
@@ -117,12 +117,12 @@ Beta-Geometric (churn permanente com probabilidade distribuída como Beta entre 
 
 | Parâmetro | Valor | Interpretação |
 |---|---|---|
-| `r` | 1.5829 | Heterogeneidade da taxa de compra — cauda direita pronunciada |
-| `α` | 85.0371 | Escala da taxa — taxa média de compra ≈ 0.0186/dia (~1 a cada 54 dias) |
-| `a` | 0.0294 | Forma Beta α — probabilidade de churn |
-| `b` | 0.9707 | Forma Beta β — abandono médio ≈ 2,9% por transação |
+| `r` | 1.5829 | Heterogeneidade da taxa de compra: cauda direita pronunciada |
+| `α` | 85.0371 | Escala da taxa: taxa média de compra ≈ 0.0186/dia (~1 a cada 54 dias) |
+| `a` | 0.0294 | Forma Beta α: probabilidade de churn |
+| `b` | 0.9707 | Forma Beta β: abandono médio ≈ 2,9% por transação |
 
-### 5 — Modelo Gamma-Gamma *(Fader & Hardie, 2013)*
+### 5. Modelo Gamma-Gamma *(Fader & Hardie, 2013)*
 
 Estima o valor monetário esperado por transação futura usando shrinkage
 bayesiano: as estimativas de gasto individual são aproximadas da média
@@ -131,8 +131,8 @@ Um cliente com 2 transações é corrigido substancialmente; um com 50 é
 quase não ajustado.
 
 **Pré-requisito:** frequência de compra e valor monetário devem ser independentes
-entre os clientes. Testado empiricamente por meio da correlação de Pearson —
-`|r| = 0.134 < 0.3` ✓
+entre os clientes. Testado empiricamente por meio da correlação de Pearson
+(`|r| = 0.134 < 0.3`, atendido).
 
 **Parâmetros ajustados (MAP, Online Retail):**
 
@@ -140,9 +140,9 @@ entre os clientes. Testado empiricamente por meio da correlação de Pearson —
 |---|---|---|
 | `p` | 1.9806 | Forma da distribuição de gastos |
 | `q` | 4.1655 | Forma da escala no nível populacional |
-| `v` | 621.07 | Escala — gasto médio implícito ≈ p×v/q ≈ £295 |
+| `v` | 621.07 | Escala: gasto médio implícito ≈ p×v/q ≈ £295 |
 
-### 6 — CLTV e segmentação
+### 6. CLTV e segmentação
 
 ```
 CLTV(t) = E[transações em t dias | BG/NBD] × E[gasto por transação | Gamma-Gamma]
@@ -150,13 +150,13 @@ CLTV(t) = E[transações em t dias | BG/NBD] × E[gasto por transação | Gamma-
 
 Os clientes são segmentados em duas dimensões ortogonais:
 
-- **Quartil de CLTV** (Baixo / Médio / Alto / Topo de valor) — quanto vale este cliente?
-- **Limiar de P(alive)** (mediana da população modelada) — este cliente ainda pode ser alcançado?
+- **Quartil de CLTV** (Baixo / Médio / Alto / Topo de valor): quanto vale este cliente?
+- **Limiar de P(alive)** (mediana da população modelada): este cliente ainda pode ser alcançado?
 
 | CLTV | P(alive) | Segmento | Ação recomendada |
 |---|---|---|---|
 | Alto | Alto | Reter e desenvolver | Incentivos de lealdade, gestão de conta |
-| Alto | Baixo | Prioridade de reativação | Campanhas de recuperação — a janela está se fechando |
+| Alto | Baixo | Prioridade de reativação | Campanhas de recuperação (a janela está se fechando) |
 | Baixo | Alto | Nutrição de baixo custo | Fluxos automatizados, desenvolvimento de frequência |
 | Baixo | Baixo | Baixa prioridade | Apenas retenção passiva |
 
@@ -197,7 +197,7 @@ TOTAL                  91%   (43 aprovados, 0 avisos)
 ### Persistência dos modelos
 
 Os modelos são serializados por meio de `idata.to_netcdf()` / `az.from_netcdf()` (ArviZ).
-**joblib e pickle não são usados** — objetos PyMC não são seguros para pickle.
+**joblib e pickle não são usados**, pois objetos PyMC não são seguros para pickle.
 
 ---
 
@@ -246,13 +246,13 @@ Os modelos são serializados por meio de `idata.to_netcdf()` / `az.from_netcdf()
 
 ## Limitações conhecidas
 
-1. **Receita, não margem** — os valores de CLTV são baseados em receita; a lucratividade depende
+1. **Receita, não margem:** os valores de CLTV são baseados em receita; a lucratividade depende
    do mix de produtos e dos custos de atendimento não disponíveis neste conjunto de dados.
-2. **Premissa de churn permanente** — BG/NBD não modela reativação.
+2. **Premissa de churn permanente:** BG/NBD não modela reativação.
    O Pareto/NBD *(Schmittlein, Morrison & Colombo, 1987)* também trata o abandono como permanente;
    ele difere só no momento em que o abandono pode ocorrer *(Fader, Hardie & Lee, 2005)*.
-3. **Sem covariáveis** — não há dados demográficos, canal de aquisição ou categoria de produto.
-4. **Premissa de independência** — Gamma-Gamma exige frequência ⊥ monetary_value.
+3. **Sem covariáveis:** não há dados demográficos, canal de aquisição ou categoria de produto.
+4. **Premissa de independência:** Gamma-Gamma exige frequência ⊥ monetary_value.
    Verifique sempre com um teste de Pearson antes de aplicar a um novo conjunto de dados.
 
 ---
@@ -279,4 +279,4 @@ documentação e brainstorming analítico. Todas as decisões analíticas,
 interpretações de negócio, escolhas de modelagem, procedimentos de validação e
 integração final do projeto foram conduzidos e revisados pelo autor.
 
-**Autor:** Enio Rubens — Data Science & Analytics
+**Autor:** Enio Rubens, Data Science & Analytics

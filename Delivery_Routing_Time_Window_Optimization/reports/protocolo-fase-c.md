@@ -1,4 +1,4 @@
-# Protocolo pré-registrado — Fase C: robustez e cenários operacionais (Camada B)
+# Protocolo pré-registrado, Fase C: robustez e cenários operacionais (Camada B)
 
 Registrado em 2026-11-18, antes de implementar ou executar. Origem: achados 1 e 2 da auditoria
 (`reports/plano-sanidade-auditoria.md`) e seções 2 e 6 de `reports/pre-analise-proposta.md`.
@@ -9,7 +9,7 @@ Regras gerais: sementes fixas e registradas; verificador em precisão dupla; má
 experimentos com solver em sequência; configuração do solver = **v2** (`fixed_cost` + `SAVINGS` + GLS,
 escala 10 000, k = 10), 30 s por execução, 3 réplicas, réplica representativa lexicográfica (2ª de 3).
 
-## C1 — Robustez do plano fixo sob choques (sem solver)
+## C1. Robustez do plano fixo sob choques (sem solver)
 
 Pergunta: quão frágeis são planos já otimizados quando a execução real atrasa, **sem replanejar**?
 
@@ -27,7 +27,7 @@ Pergunta: quão frágeis são planos já otimizados quando a execução real atr
   e por método.
 - Explicação: folga temporal do plano nominal (`due − início` por cliente) contra a taxa de atraso.
 
-## C2 — Cenários operacionais com o solver (somente 14 instâncias dev)
+## C2. Cenários operacionais com o solver (somente 14 instâncias dev)
 
 1. **Capacidade reduzida:** Q × {1,0; 0,9; 0,8}; modelo rígido. Métrica: veículos adicionais, distância
    (separada por classe de frota).
@@ -42,7 +42,7 @@ Pergunta: quão frágeis são planos já otimizados quando a execução real atr
    ao custo por unidade de distância: 1× e 10×); retorno ao depósito continua rígido. Métricas: clientes
    atrasados, atraso total e máximo, distância.
 
-## C3 — Estabilidade da reotimização (somente 14 instâncias dev)
+## C3. Estabilidade da reotimização (somente 14 instâncias dev)
 
 - **Remoção:** sortear 10% dos clientes (semente fixa); reotimizar sem eles de duas formas: (i) partida a
   quente a partir do plano de referência sem esses clientes, (ii) a frio.
@@ -59,7 +59,7 @@ C1 alguns minutos (sem solver); C2 ≈ 25 min; C3 ≈ 11 min. Total ≈ 40 min d
 ## Saída esperada
 
 Relatório `reports/fase-c-robustez.md`, dados congelados em `outputs/frozen/phase_c/` e atualização dos
-notebooks (seção nova no NB06 ou NB07 dedicado — decidido na implementação, sem alterar os números).
+notebooks (seção nova no NB06 ou NB07 dedicado, decidido na implementação, sem alterar os números).
 
 ## Esclarecimentos (registrados antes da execução, 2026-11-18)
 
@@ -74,7 +74,7 @@ Pontos ambíguos ou com defeito identificados na implementação, fixados **ante
 2. **C2.3 nas famílias C.** Com K = referência − 1, a frota fica abaixo do limite por capacidade
    ⌈Σq/Q⌉ em C103, C106, C203 e C206 (frota de referência já no limite): o problema é infactível por
    capacidade, o que janela flexível não resolve. Essas células são mantidas, marcadas
-   `capacity_infeasible = True` e reportadas à parte — não como falha de busca. Em C2.2, nessas instâncias,
+   `capacity_infeasible = True` e reportadas à parte, não como falha de busca. Em C2.2, nessas instâncias,
    K − 1 e K − 2 só são atendíveis com descarte, o que é o objeto do bloco.
 3. **Penalidade de descarte (C2.2).** Base `P = F + escala·D_ub + 1` (F = custo fixo por veículo;
    `D_ub = Σ 2·d(0,i)`): atender um cliente a mais nunca custa mais que abrir um veículo e uma ida e volta,

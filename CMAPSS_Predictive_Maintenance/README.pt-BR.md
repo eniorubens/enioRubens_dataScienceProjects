@@ -1,4 +1,4 @@
-# NASA C-MAPSS — previsão de vida útil restante — FD001
+# NASA C-MAPSS: previsão de vida útil restante (FD001)
 
 [English](README.md) · [Relatório HTML em português](site/index.html) · [Síntese técnica](notebooks/pt-BR/27_conclusao_entrega_fd001.ipynb)
 
@@ -6,7 +6,7 @@
 
 O projeto foi desenvolvido para estimar a vida útil restante de motores simulados, expressa em ciclos de operação. A etapa FD001 foi concluída com um Extra Trees e uma representação temporal construída exclusivamente a partir do ciclo atual e dos anteriores. O objetivo desta entrega é permitir a reprodução da análise e a execução local da previsão pontual.
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** estimativa exploratória de RUL em trajetórias simuladas FD001 e hipóteses auditáveis de manutenção.
 
@@ -20,7 +20,7 @@ O projeto foi desenvolvido para estimar a vida útil restante de motores simulad
 
 O conjunto utilizado é o **Turbofan Engine Degradation Simulation Data Set**, disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena e Goebel, 2008). NASA é a sigla de **National Aeronautics and Space Administration**, a agência espacial e aeronáutica dos Estados Unidos. No título deste projeto, ela identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio. [Repositório oficial da NASA](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
 
-As séries foram geradas com o simulador **C-MAPSS — Commercial Modular Aero-Propulsion System Simulation**, que representa a operação e a degradação de motores aeronáuticos turbofan comerciais. São dados de simulação: no treinamento, cada trajetória acompanha um motor até a falha; no teste, o histórico termina antes da falha e o RUL verdadeiro do último ciclo é fornecido separadamente. [Catálogo oficial do dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
+As séries foram geradas com o simulador **C-MAPSS (Commercial Modular Aero-Propulsion System Simulation)**, que representa a operação e a degradação de motores aeronáuticos turbofan comerciais. São dados de simulação: no treinamento, cada trajetória acompanha um motor até a falha; no teste, o histórico termina antes da falha e o RUL verdadeiro do último ciclo é fornecido separadamente. [Catálogo oficial do dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
 
 Foi utilizado o subconjunto **FD001**, com 100 motores de treinamento e 100 de teste, uma condição operacional e um modo de falha: degradação do compressor de alta pressão (HPC). Essa configuração permite estudar previsão de vida restante sob condições controladas; não demonstra desempenho em uma frota real.
 
@@ -42,7 +42,7 @@ O erro positivo indica superestimação da vida restante. O modelo não deve ser
 
 ## Percurso de leitura
 
-A síntese está em [27 — conclusão e entrega](notebooks/pt-BR/27_conclusao_entrega_fd001.ipynb). A leitura técnica principal pode ser concentrada em [16 — ablação temporal](notebooks/pt-BR/16_ablation_atributos_temporais_rul_fd001.ipynb), [18 — triagem](notebooks/pt-BR/18_triagem_modelos_atributos_temporais_rul_fd001.ipynb), [19 — otimização](notebooks/pt-BR/19_otimizacao_optuna_atributos_temporais_rul_fd001.ipynb), [21 — benchmark](notebooks/pt-BR/21_benchmark_oficial_finalistas_atributos_temporais_rul_fd001.ipynb), [22 — decisão e erros](notebooks/pt-BR/22_decisao_final_analise_erro_extra_trees_fd001.ipynb), [24 — importância dos atributos](notebooks/pt-BR/24_importancia_features_extra_trees_fd001.ipynb), [25 — alertas e custos](notebooks/pt-BR/25_alertas_modelo_final_extra_trees_fd001.ipynb) e [26 — incerteza](notebooks/pt-BR/26_incerteza_extra_trees_final_fd001.ipynb).
+A síntese está em [27: conclusão e entrega](notebooks/pt-BR/27_conclusao_entrega_fd001.ipynb). A leitura técnica principal pode ser concentrada em [16: ablação temporal](notebooks/pt-BR/16_ablation_atributos_temporais_rul_fd001.ipynb), [18: triagem](notebooks/pt-BR/18_triagem_modelos_atributos_temporais_rul_fd001.ipynb), [19: otimização](notebooks/pt-BR/19_otimizacao_optuna_atributos_temporais_rul_fd001.ipynb), [21: benchmark](notebooks/pt-BR/21_benchmark_oficial_finalistas_atributos_temporais_rul_fd001.ipynb), [22: decisão e erros](notebooks/pt-BR/22_decisao_final_analise_erro_extra_trees_fd001.ipynb), [24: importância dos atributos](notebooks/pt-BR/24_importancia_features_extra_trees_fd001.ipynb), [25: alertas e custos](notebooks/pt-BR/25_alertas_modelo_final_extra_trees_fd001.ipynb) e [26: incerteza](notebooks/pt-BR/26_incerteza_extra_trees_final_fd001.ipynb).
 
 Os demais notebooks preservam o histórico de experimentos e podem ser consultados como apêndice. Reexecutar todos eles não é necessário para utilizar o modelo; alguns executam buscas longas ou experimentos anteriores à configuração final.
 
