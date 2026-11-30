@@ -1,4 +1,4 @@
-# Faixas empíricas de incerteza — Extra Trees final — FD001
+# Faixas empíricas de incerteza do Extra Trees final (FD001)
 
 Percentil 90 dos erros absolutos, com peso igual por motor. Metade dos motores de cada fold OOF para calibração e metade para avaliação (semente 42). Análise exploratória: folds usados na otimização; sem garantia de cobertura e sem validação de intervalo do modelo refitado.
 

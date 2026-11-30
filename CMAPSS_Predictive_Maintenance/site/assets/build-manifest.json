@@ -5,7 +5,7 @@
     "outputs\\reports\\extra-trees-alertas-custos-fd001.csv": "744072dbd3868955e05954185f4efc4f8366701cfc1db1c5d4cd888567c8e2c1",
     "outputs\\reports\\extra-trees-incerteza-faixas-fd001.csv": "662b08ae2abd7e5c74b14ba41c22ff5e164e6a80e861fe84833db4abe3f96251",
     "outputs\\reports\\extra-trees-incerteza-resumo-fd001.csv": "397d9067f6d868eecd5851449145214f58ceadcb3c6570d66aba768d0540b5bb",
-    "outputs\\reports\\decisao-final-extra-trees-fd001.md": "6ea2b4f900bfb62b7299531acdb79db38f97ac4d11ff3ea9dedb868cdc32ef18"
+    "outputs\\reports\\decisao-final-extra-trees-fd001.md": "71320cbbe21a73c8c5c89fb23f5dc2ffee8b1813923634ceb961e0c28e964c58"
   },
   "benchmark": "Frozen values from decisao-final-extra-trees-fd001.md; no new evaluation.",
   "languages": [

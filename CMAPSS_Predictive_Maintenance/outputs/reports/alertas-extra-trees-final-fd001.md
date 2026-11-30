@@ -1,4 +1,4 @@
-# Alertas do Extra Trees final — FD001
+# Alertas do Extra Trees final: FD001
 
 Análise exploratória sobre previsões OOF usadas no desenvolvimento. Janela útil de 5 a 30 ciclos, confirmação em 3 ciclos. Custos relativos ilustrativos; alertas tardios recebem o mesmo custo de falhas não detectadas.
 
