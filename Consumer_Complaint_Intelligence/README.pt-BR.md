@@ -2,7 +2,7 @@
 
 Idioma: [English](README.md) | Português (Brasil)
 
-[![CI](https://github.com/eniorubens/consumer-complaint-intelligence/actions/workflows/cci-ci.yml/badge.svg)](https://github.com/eniorubens/consumer-complaint-intelligence/actions/workflows/cci-ci.yml)
+[![Tests](https://github.com/eniorubens/enioRubens_dataScienceProjects/actions/workflows/tests.yml/badge.svg)](https://github.com/eniorubens/enioRubens_dataScienceProjects/actions/workflows/tests.yml)
 
 Este projeto roteia narrativas livres de reclamações de consumidores do CFPB
 Consumer Complaint Database para nove famílias de produto e estuda o que é
