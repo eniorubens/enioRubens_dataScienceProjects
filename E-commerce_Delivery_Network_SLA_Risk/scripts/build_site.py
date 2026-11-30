@@ -117,7 +117,7 @@ MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
            "October", "November", "December"],
 }
-DASH = "—"
+DASH = "-"
 
 
 def _is_missing(value: object) -> bool:
@@ -568,17 +568,19 @@ def check_narrative(raw: dict) -> None:
 CITATIONS = {
     "olist": ("Olist (2018)", "(Olist, 2018)", "(Olist, 2018)"),
     "nosek": ("Nosek, B. A.", "(Nosek et al., 2018)", "(Nosek et al., 2018)"),
-    "klein": ("Klein, J. P.", "(Klein e Moeschberger, 2003)", "(Klein and Moeschberger, 2003)"),
+    "klein": ("Klein, J. P.", "(Klein & Moeschberger, 2003)", "(Klein & Moeschberger, 2003)"),
     "wilson": ("Wilson, E. B.", "(Wilson, 1927)", "(Wilson, 1927)"),
-    "bergmeir": ("Bergmeir, C.", "(Bergmeir e Benítez, 2012)", "(Bergmeir and Benítez, 2012)"),
-    "davis": ("Davis, J.", "(Davis e Goadrich, 2006)", "(Davis and Goadrich, 2006)"),
+    "tashman": ("Tashman, L. J.", "(Tashman, 2000)", "(Tashman, 2000)"),
+    "bergmeir": ("Bergmeir, C.", "(Bergmeir & Benítez, 2012)", "(Bergmeir & Benítez, 2012)"),
+    "lopez": ("López de Prado, M.", "(López de Prado, 2018)", "(López de Prado, 2018)"),
+    "davis": ("Davis, J.", "(Davis & Goadrich, 2006)", "(Davis & Goadrich, 2006)"),
     "prok": ("Prokhorenkova, L.", "(Prokhorenkova et al., 2018)", "(Prokhorenkova et al., 2018)"),
     "kunsch": ("Künsch, H. R.", "(Künsch, 1989)", "(Künsch, 1989)"),
-    "degroot": ("DeGroot, M. H.", "(DeGroot e Fienberg, 1983)", "(DeGroot and Fienberg, 1983)"),
+    "degroot": ("DeGroot, M. H.", "(DeGroot & Fienberg, 1983)", "(DeGroot & Fienberg, 1983)"),
     "siddiqi": ("Siddiqi, N.", "(Siddiqi, 2006)", "(Siddiqi, 2006)"),
     "dwork": ("Dwork, C.", "(Dwork et al., 2015)", "(Dwork et al., 2015)"),
     "chapelle": ("Chapelle, O.", "(Chapelle, 2014)", "(Chapelle, 2014)"),
-    "kaplan": ("Kaplan, E. L.", "(Kaplan e Meier, 1958)", "(Kaplan and Meier, 1958)"),
+    "kaplan": ("Kaplan, E. L.", "(Kaplan & Meier, 1958)", "(Kaplan & Meier, 1958)"),
 }
 
 
@@ -790,7 +792,8 @@ TEXT = {
         "h_torneio": "O modelo supera regras simples?",
         "torneio_1": (
             "No desenvolvimento, {n_folds} janelas mensais ({first_val} a {last_val}) foram avaliadas em ordem temporal, "
-            "com treino acumulado e embargo de {embargo} dias entre treino e validação {c_bergmeir}. A métrica principal "
+            "com origem móvel, isto é, avaliação fora da amostra {c_tashman}, "
+            "com treino acumulado e embargo de {embargo} dias entre treino e validação {c_lopez}. A métrica principal "
             "é a precisão média (<em>average precision</em>, AP) {c_davis}, adequada a uma classe rara como o atraso. "
             "Cada modelo foi comparado com baselines obrigatórias: a prevalência, a regra do prazo prometido (quanto "
             "menor o prazo, maior o risco) e a regressão logística com prazo prometido e UF, que foi a melhor baseline."
@@ -1006,8 +1009,9 @@ TEXT = {
         ),
         "h_torneio": "Does the model beat simple rules?",
         "torneio_1": (
-            "In development, {n_folds} monthly windows ({first_val} to {last_val}) were evaluated in time order, with "
-            "accumulated training and a {embargo}-day embargo between training and validation {c_bergmeir}. The main "
+            "In development, {n_folds} monthly windows ({first_val} to {last_val}) were evaluated in time order "
+            "with a rolling origin, that is, out-of-sample evaluation {c_tashman}, using "
+            "accumulated training and a {embargo}-day embargo between training and validation {c_lopez}. The main "
             "metric is average precision (AP) {c_davis}, suited to a rare class such as the delay. Every model was "
             "compared with mandatory baselines: the prevalence, the promised lead time rule (the shorter the lead time, "
             "the higher the risk) and the logistic regression with promised lead time and state, which was the best "
