@@ -18,13 +18,11 @@ O projeto foi desenvolvido para estimar a vida útil restante de motores simulad
 
 ## Fonte dos dados
 
-O conjunto utilizado é o **Turbofan Engine Degradation Simulation Data Set**, disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena e Goebel, 2008). NASA é a sigla de **National Aeronautics and Space Administration**, a agência espacial e aeronáutica dos Estados Unidos. No título deste projeto, ela identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio. [Repositório oficial da NASA](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
+O conjunto utilizado é o **Turbofan Engine Degradation Simulation Data Set**, disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena & Goebel, 2008). NASA é a sigla de **National Aeronautics and Space Administration**, a agência espacial e aeronáutica dos Estados Unidos. No título deste projeto, ela identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio. [Repositório oficial da NASA](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
 
 As séries foram geradas com o simulador **C-MAPSS (Commercial Modular Aero-Propulsion System Simulation)**, que representa a operação e a degradação de motores aeronáuticos turbofan comerciais. São dados de simulação: no treinamento, cada trajetória acompanha um motor até a falha; no teste, o histórico termina antes da falha e o RUL verdadeiro do último ciclo é fornecido separadamente. [Catálogo oficial do dataset](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data).
 
 Foi utilizado o subconjunto **FD001**, com 100 motores de treinamento e 100 de teste, uma condição operacional e um modo de falha: degradação do compressor de alta pressão (HPC). Essa configuração permite estudar previsão de vida restante sob condições controladas; não demonstra desempenho em uma frota real.
-
-**Referência do dataset:** Saxena, A.; Goebel, K. (2008). *Turbofan Engine Degradation Simulation Data Set*. NASA Ames, Prognostics Data Repository. [Fonte e crédito original](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
 
 Os dados locais foram preservados em `data/raw/CMAPSSData.zip` e `data/raw/dataset`. A auditoria inicial e o endereço da distribuição utilizada estão em `docs/initial_data_audit.md`. Este arquivo registra a fase inicial e não descreve o estado final do projeto.
 
@@ -87,6 +85,10 @@ O escopo entregue é FD001, em dados simulados. O README, o relatório HTML e o 
 O relatório possui versões em [português](site/index.html) e [inglês](site/en.html), com gráficos interativos locais e sínteses para download. Para reconstruí-lo, execute `python scripts/build_portfolio_pages.py`. Nenhum modelo é treinado por esse comando.
 
 O conteúdo da página está isolado em `site/`; `docs/` é reservado a referências pessoais e não integra o repositório público. No portfólio, o projeto ocupa `CMAPSS_Predictive_Maintenance/`. O fluxo `Publicar portfólio FD001`, na raiz do repositório, publica somente o relatório estático e a página de entrada, sem treinar modelos. [Guia de publicação](site/PUBLICACAO_GITHUB_PAGES.md)
+
+## Referências
+
+Saxena, A., & Goebel, K. (2008). *Turbofan engine degradation simulation data set*. NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA. [Fonte e crédito original](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/).
 
 ## Autoria e responsabilidade
 

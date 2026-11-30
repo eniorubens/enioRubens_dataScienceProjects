@@ -16,7 +16,7 @@
   "dataset_provenance": {
     "repository": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
     "catalog": "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
-    "citation": "Saxena and Goebel (2008), Turbofan Engine Degradation Simulation Data Set",
+    "citation": "Saxena & Goebel (2008), Turbofan Engine Degradation Simulation Data Set",
     "local_readme_sha256": "4f5270554b775c67e73aff383c5436fd329d6e4cc3d3a116913276fae511269b"
   }
 }

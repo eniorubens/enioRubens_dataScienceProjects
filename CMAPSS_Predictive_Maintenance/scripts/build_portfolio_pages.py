@@ -20,7 +20,7 @@ TEXT = {
         "lang": "pt-BR", "other": "English", "other_file": "en.html",
         "title": "Quanto tempo resta ao motor?",
         "dataset_heading": "De onde vêm os dados?",
-        "dataset_origin": "O Turbofan Engine Degradation Simulation Data Set foi disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena e Goebel, 2008). NASA significa National Aeronautics and Space Administration, a agência espacial e aeronáutica dos Estados Unidos. No título, NASA identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio.",
+        "dataset_origin": "O Turbofan Engine Degradation Simulation Data Set foi disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena & Goebel, 2008). NASA significa National Aeronautics and Space Administration, a agência espacial e aeronáutica dos Estados Unidos. No título, NASA identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio.",
         "dataset_context": "C-MAPSS significa Commercial Modular Aero-Propulsion System Simulation e simula motores aeronáuticos turbofan comerciais. No FD001, há 100 motores de treino e 100 de teste, uma condição operacional e degradação do compressor de alta pressão (HPC). O treino acompanha os motores até a falha; os históricos de teste terminam antes dela, com RUL final fornecido separadamente. São dados simulados, e não evidência de desempenho em uma frota real.",
         "repository_label": "Repositório oficial da NASA",
         "catalog_label": "Catálogo oficial do dataset",
@@ -56,7 +56,7 @@ TEXT = {
         "lang": "en-US", "other": "Português", "other_file": "index.html",
         "title": "How much life does the engine have left?",
         "dataset_heading": "Where do the data come from?",
-        "dataset_origin": "The Turbofan Engine Degradation Simulation Data Set was provided by the Prognostics Center of Excellence (PCoE) at NASA Ames Research Center (Saxena and Goebel, 2008). NASA stands for National Aeronautics and Space Administration, the United States agency for space and aeronautics. In the title, NASA identifies the data source; the analysis and model are independent portfolio work.",
+        "dataset_origin": "The Turbofan Engine Degradation Simulation Data Set was provided by the Prognostics Center of Excellence (PCoE) at NASA Ames Research Center (Saxena & Goebel, 2008). NASA stands for National Aeronautics and Space Administration, the United States agency for space and aeronautics. In the title, NASA identifies the data source; the analysis and model are independent portfolio work.",
         "dataset_context": "C-MAPSS stands for Commercial Modular Aero-Propulsion System Simulation and simulates commercial aircraft turbofan engines. FD001 contains 100 training and 100 test engines, one operating condition and high-pressure compressor (HPC) degradation. Training trajectories continue until failure; test histories stop earlier, with the final RUL supplied separately. These are simulated data, not evidence of performance on a real fleet.",
         "repository_label": "Official NASA repository",
         "catalog_label": "Official dataset catalog",
@@ -190,7 +190,7 @@ def main():
 <main><div class="hero"><p class="eyebrow">{html.escape(t['tag'])}</p><h1>{html.escape(t['title'])}</h1><p class="lead">{html.escape(t['intro'])}</p><p class="scope">{html.escape(t['scope'])}</p>
 <div class="stats"><div><strong>{metric}</strong><span>{t['metric']} · {t['cycles'].lower()}</span></div><div><strong>93 / 205</strong><span>{t['selected']}</span></div><div><strong>100</strong><span>{t['engines']}</span></div></div></div>
 <nav aria-label="{t['contents']}">{navigation}</nav>
-<section id="dataset"><h2>{t['dataset_heading']}</h2><p>{html.escape(t['dataset_origin'])}</p><p>{html.escape(t['dataset_context'])}</p><p><a href="{DATASET_REPOSITORY}">{t['repository_label']}</a> · <a href="{DATASET_CATALOG}">{t['catalog_label']}</a></p><p class="insight">Saxena, A.; Goebel, K. (2008). <cite>Turbofan Engine Degradation Simulation Data Set</cite>. NASA Ames, Prognostics Data Repository.</p></section>
+<section id="dataset"><h2>{t['dataset_heading']}</h2><p>{html.escape(t['dataset_origin'])}</p><p>{html.escape(t['dataset_context'])}</p><p><a href="{DATASET_REPOSITORY}">{t['repository_label']}</a> · <a href="{DATASET_CATALOG}">{t['catalog_label']}</a></p><p class="insight">Saxena, A., &amp; Goebel, K. (2008). <cite>Turbofan engine degradation simulation data set</cite>. NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.</p></section>
 <noscript><p>JavaScript {'é necessário para os gráficos interativos. Os dados estão disponíveis abaixo.' if key=='pt' else 'is required for interactive charts. Data are available below.'}</p></noscript>
 {''.join(sections)}
 <section id="reproduction"><span class="section-no">06</span><h2>{t['names'][5]}</h2><p>{t['reproduction']}</p>
@@ -203,7 +203,7 @@ def main():
                 "benchmark": "Frozen values from decisao-final-extra-trees-fd001.md; no new evaluation.",
                 "languages": ["pt-BR", "en-US"], "training_performed": False,
                 "dataset_provenance": {"repository": DATASET_REPOSITORY, "catalog": DATASET_CATALOG,
-                                       "citation": "Saxena and Goebel (2008), Turbofan Engine Degradation Simulation Data Set",
+                                       "citation": "Saxena & Goebel (2008), Turbofan Engine Degradation Simulation Data Set",
                                        "local_readme_sha256": hashlib.sha256((ROOT / "data/raw/dataset/readme.txt").read_bytes()).hexdigest()}}
     (ASSETS / "build-manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     print("Relatório bilíngue gerado: site/index.html e site/en.html")
