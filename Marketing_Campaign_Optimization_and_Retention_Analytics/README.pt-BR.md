@@ -185,7 +185,8 @@ Applied Marketing Analytics, v. 7, n. 2, p. 144–153, 2021.
 
 ---
 
-## Autor
+## Autoria e responsabilidade
 
-Enio Rubens
-Data Scientist | Marketing Analytics | Machine Learning | Predictive Modeling
+Autor: Enio Rubens, Ciência de Dados e Analytics.
+
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
