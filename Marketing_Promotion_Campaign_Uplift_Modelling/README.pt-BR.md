@@ -160,12 +160,11 @@ Para revisão, o Notebook 05 e `artifacts/s6/` são tratados como evidência con
 - Athey, S., Tibshirani, J. e Wager, S. (2019), [Generalized Random Forests](https://doi.org/10.1214/18-AOS1709).
 - Zhao, Y., Fang, X. e Simchi-Levi, D. (2017), [Uplift Modeling with Multiple Treatments and General Response Types](https://doi.org/10.1137/1.9781611974973.66).
 
-## Autor e responsabilidade
+## Autoria e responsabilidade
 
-Autor: Enio Rubens<br>
-Papel: Data Science e Analytics
+Autor: Enio Rubens, Ciência de Dados e Analytics.
 
-Assistentes de programação com IA apoiaram modularização, tradução, scaffolding de testes, documentação e revisão. O framing de negócio, as decisões metodológicas, a interpretação dos resultados e a aprovação final permaneceram sob condução humana, sendo o autor responsável pelas conclusões publicadas.
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
 
 ---
 
