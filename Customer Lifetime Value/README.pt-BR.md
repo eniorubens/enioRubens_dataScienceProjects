@@ -257,6 +257,12 @@ Os modelos são serializados por meio de `idata.to_netcdf()` / `az.from_netcdf()
 
 ---
 
+## Autoria e responsabilidade
+
+Autor: Enio Rubens, Ciência de Dados e Analytics.
+
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
+
 ## Referências
 
 1. Fader, P. S., Hardie, B. G., & Lee, K. L. (2005). "Counting your customers" the easy
