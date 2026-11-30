@@ -98,7 +98,7 @@ def test_facts_record_only_the_citations_a_template_uses():
     facts = build_site.Facts({"n": "1"}, "pt")
     assert build_site.render("{n} {c_wilson}", facts) == "1 (Wilson, 1927)"
     assert facts.cited == {"wilson"}
-    assert build_site.render("{c_klein}", build_site.Facts({}, "en")) == "(Klein and Moeschberger, 2003)"
+    assert build_site.render("{c_klein}", build_site.Facts({}, "en")) == "(Klein & Moeschberger, 2003)"
     with pytest.raises(KeyError):
         build_site.render("{missing}", facts)
 

@@ -266,7 +266,7 @@ def citation_keys(text: str) -> set[tuple[str, int]]:
     for group in CITATION.findall(text):
         for item in group.split("; "):
             names, year = item.rsplit(", ", 1)
-            first = re.split(r" (?:e|and) ", names)[0].replace(" et al.", "").strip()
+            first = re.split(r" (?:e|and|&) ", names)[0].replace(" et al.", "").strip()
             keys.add((first, int(year)))
     return keys
 
@@ -288,8 +288,14 @@ def test_citation_regex_ignores_non_citations():
     assert citation_keys("(Sinnott, 1984)") == {("Sinnott", 1984)}
     assert citation_keys("(Breusch e Pagan, 1979)") == {("Breusch", 1979)}
     assert citation_keys("(Breusch and Pagan, 1979)") == {("Breusch", 1979)}
+    assert citation_keys("(Breusch & Pagan, 1979)") == {("Breusch", 1979)}
+    assert citation_keys("(López de Prado, 2018)") == {("López de Prado", 2018)}
     assert citation_keys("(Akiba et al., 2019)") == {("Akiba", 2019)}
     assert citation_keys("(Tashman, 2000; Bergmeir e Benítez, 2012)") == {
+        ("Tashman", 2000),
+        ("Bergmeir", 2012),
+    }
+    assert citation_keys("(Tashman, 2000; Bergmeir & Benítez, 2012)") == {
         ("Tashman", 2000),
         ("Bergmeir", 2012),
     }
