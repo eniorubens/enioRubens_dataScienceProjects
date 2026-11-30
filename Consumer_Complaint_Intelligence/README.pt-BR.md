@@ -498,14 +498,9 @@ explícita e documentada.
 
 ## Autoria e responsabilidade
 
-Autor: Enio Rubens
-Papel: Data Science e Analytics
+Autor: Enio Rubens, Ciência de Dados e Analytics.
 
-Assistentes de código com IA apoiaram modularização, andaimes de teste,
-documentação, tradução e revisão. Desenho de protocolo, escolha de gates,
-critérios de aceitação, interpretação de resultados e toda decisão de abrir uma
-partição selada permaneceram conduzidos por humano. Todas as afirmações
-publicadas são de responsabilidade do autor.
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
 
 ## Atribuição dos dados
 
