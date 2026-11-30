@@ -4,12 +4,12 @@
 
 **Read:** [Executive report · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer%20Lifetime%20Value/) · [English report](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer%20Lifetime%20Value/en.html)
 
-> **Forward-looking revenue estimation at the individual customer level —
+> **Forward-looking revenue estimation at the individual customer level:
 > not historical averages, but probabilistic forecasts of future value.**
 
 ---
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** exploratory 180-day customer-lifetime-value estimation and segmentation for analytical prioritization.
 
@@ -26,7 +26,7 @@
 This project builds a reproducible CLTV (Customer Lifetime Value) pipeline
 using probabilistic BTYD models on transactional e-commerce data. It estimates,
 for each customer, how often they will purchase, how much they will spend per
-transaction, and how likely they are to still be active — then combines these
+transaction, and how likely they are to still be active, then combines these
 into a 180-day revenue forecast and a prioritised marketing action per customer.
 
 The output is not a segment label. It is an auditable, individual-level
@@ -40,8 +40,8 @@ Not all customers have the same future value. Uniform budget allocation wastes
 spend on low-return customers and underinvests in high-value ones. The model
 answers three questions that drive allocation decisions:
 
-- **Marketing:** Where do I concentrate campaign spend to maximise expected return?
-- **Sales:** Which accounts should my team actively manage rather than leaving to self-serve?
+- **Marketing:** where should campaign spend be concentrated to maximise expected return?
+- **Sales:** which accounts should the team actively manage rather than leaving to self-serve?
 - **Finance:** What is the defensible revenue projection for the next two quarters,
   disaggregated by retention risk?
 
@@ -52,8 +52,8 @@ answers three questions that drive allocation decisions:
 | Metric | Value |
 |---|---|
 | Total expected revenue (180d) | GBP 99,751,217 |
-| Top 10% customers — revenue share | 40.1% |
-| Top 20% customers — revenue share | 54.2% |
+| Top 10% customers (revenue share) | 40.1% |
+| Top 20% customers (revenue share) | 54.2% |
 | Customers in modelling base | 2,762 |
 
 **Segment breakdown:**
@@ -71,7 +71,7 @@ Retain and Grow + Reactivation Priority = **80% of expected revenue from 56% of 
 
 ## Methodology
 
-### 1 — Data Preparation
+### 1. Data Preparation
 
 The [Online Retail UCI](https://archive.ics.uci.edu/dataset/352/online+retail) dataset
 contains 541,909 raw invoice line items from a UK-based e-commerce retailer
@@ -80,31 +80,31 @@ problematic records:
 
 | Step | Action | Rows removed |
 |---|---|---|
-| Null CustomerID | Anonymous sessions — no individual attribution | ~135,080 |
+| Null CustomerID | Anonymous sessions (no individual attribution) | ~135,080 |
 | Cancellations | InvoiceNo starting with 'C' | ~8,905 |
 | Invalid qty / price | Non-positive Quantity or UnitPrice | ~40 |
 | Outlier cap | TotalPrice capped at 99.5th percentile | ~1,923 |
 
 Result: ~4,309 customers in the RFM matrix; 2,762 in the modelling base.
 
-### 2 — RFM Matrix
+### 2. RFM Matrix
 
 Each customer's purchase history is compressed into four numbers that map
 directly to the generative assumptions of the BTYD models:
 
-- **frequency** — repeat purchases after the first transaction
-- **recency** — days between first and most recent purchase
-- **T** — customer age from first purchase to observation window end
-- **monetary_value** — average revenue per repeat transaction
+- **frequency:** repeat purchases after the first transaction
+- **recency:** days between first and most recent purchase
+- **T:** customer age from first purchase to observation window end
+- **monetary_value:** average revenue per repeat transaction
 
-### 3 — Model Validation
+### 3. Model Validation
 
 Validation uses a **temporal calibration / holdout split** (75% / 25%),
-not k-fold cross-validation. k-fold shuffles time — future purchases
+not k-fold cross-validation. k-fold shuffles time: future purchases
 leak into the training fold, inflating every validation metric and
 producing a model that fails immediately in real deployment.
 
-### 4 — BG/NBD Model *(Fader, Hardie & Lee, 2005)*
+### 4. BG/NBD Model *(Fader, Hardie & Lee, 2005)*
 
 Estimates, for each customer:
 - Expected number of future transactions over a given time window
@@ -118,12 +118,12 @@ heterogeneity across customers) and a Beta-Geometric dropout mechanism
 
 | Parameter | Value | Interpretation |
 |---|---|---|
-| `r` | 1.5829 | Purchase rate heterogeneity — pronounced right tail |
-| `α` | 85.0371 | Rate scale — mean purchase rate ≈ 0.0186/day (~1 per 54 days) |
-| `a` | 0.0294 | Beta shape α — churn probability |
-| `b` | 0.9707 | Beta shape β — mean dropout ≈ 2.9% per transaction |
+| `r` | 1.5829 | Purchase rate heterogeneity: pronounced right tail |
+| `α` | 85.0371 | Rate scale: mean purchase rate ≈ 0.0186/day (~1 per 54 days) |
+| `a` | 0.0294 | Beta shape α: churn probability |
+| `b` | 0.9707 | Beta shape β: mean dropout ≈ 2.9% per transaction |
 
-### 5 — Gamma-Gamma Model *(Fader & Hardie, 2013)*
+### 5. Gamma-Gamma Model *(Fader & Hardie, 2013)*
 
 Estimates the expected monetary value per future transaction using
 Bayesian shrinkage: individual spend estimates are pulled toward the
@@ -132,7 +132,7 @@ A customer with 2 transactions is corrected substantially; one with 50 is
 barely adjusted.
 
 **Prerequisite:** purchase frequency and monetary value must be independent
-across customers. Tested empirically via Pearson correlation — `|r| = 0.134 < 0.3` ✓
+across customers. Tested empirically via Pearson correlation (`|r| = 0.134 < 0.3`, satisfied).
 
 **Fitted parameters (MAP, Online Retail):**
 
@@ -140,9 +140,9 @@ across customers. Tested empirically via Pearson correlation — `|r| = 0.134 < 
 |---|---|---|
 | `p` | 1.9806 | Shape of spend distribution |
 | `q` | 4.1655 | Population-level scale shape |
-| `v` | 621.07 | Scale — implied mean spend ≈ p×v/q ≈ £295 |
+| `v` | 621.07 | Scale: implied mean spend ≈ p×v/q ≈ £295 |
 
-### 6 — CLTV & Segmentation
+### 6. CLTV & Segmentation
 
 ```
 CLTV(t) = E[transactions in t days | BG/NBD] × E[spend per transaction | Gamma-Gamma]
@@ -150,13 +150,13 @@ CLTV(t) = E[transactions in t days | BG/NBD] × E[spend per transaction | Gamma-
 
 Customers are segmented on two orthogonal dimensions:
 
-- **CLTV quartile** (Low / Mid / High / Top Value) — how much is this customer worth?
-- **P(alive) threshold** (median of modelled population) — is this customer still reachable?
+- **CLTV quartile** (Low / Mid / High / Top Value): how much is this customer worth?
+- **P(alive) threshold** (median of modelled population): is this customer still reachable?
 
 | CLTV | P(alive) | Segment | Recommended Action |
 |---|---|---|---|
 | High | High | Retain and Grow | Loyalty incentives, account management |
-| High | Low | Reactivation Priority | Win-back campaigns — window is narrowing |
+| High | Low | Reactivation Priority | Win-back campaigns (window is narrowing) |
 | Low | High | Low-Cost Nurture | Automated flows, frequency development |
 | Low | Low | Low Priority | Passive retention only |
 
@@ -197,7 +197,7 @@ TOTAL                  91%   (43 passed, 0 warnings)
 ### Model Persistence
 
 Models are serialised via `idata.to_netcdf()` / `az.from_netcdf()` (ArviZ).
-**joblib and pickle are not used** — PyMC objects are not safe to pickle.
+**joblib and pickle are not used**, because PyMC objects are not safe to pickle.
 
 ---
 
@@ -246,13 +246,13 @@ Models are serialised via `idata.to_netcdf()` / `az.from_netcdf()` (ArviZ).
 
 ## Known Limitations
 
-1. **Revenue, not margin** — CLTV figures are revenue-based; profitability depends
+1. **Revenue, not margin:** CLTV figures are revenue-based; profitability depends
    on product mix and fulfilment costs not available in this dataset.
-2. **Permanent churn assumption** — BG/NBD does not model reactivation.
+2. **Permanent churn assumption:** BG/NBD does not model reactivation.
    The Pareto/NBD model *(Schmittlein, Morrison & Colombo, 1987)* also treats dropout as permanent;
    it differs only in when dropout can occur *(Fader, Hardie & Lee, 2005)*.
-3. **No covariates** — no demographics, acquisition channel, or product category.
-4. **Independence assumption** — Gamma-Gamma requires frequency ⊥ monetary_value.
+3. **No covariates:** no demographics, acquisition channel, or product category.
+4. **Independence assumption:** Gamma-Gamma requires frequency ⊥ monetary_value.
    Always verify with a Pearson test before applying to a new dataset.
 
 ---
@@ -279,4 +279,4 @@ brainstorming. All analytical decisions, business interpretations, modelling
 choices, validation procedures, and final project integration were conducted
 and reviewed by the author.
 
-**Author:** Enio Rubens — Data Science & Analytics
+**Author:** Enio Rubens, Data Science & Analytics
