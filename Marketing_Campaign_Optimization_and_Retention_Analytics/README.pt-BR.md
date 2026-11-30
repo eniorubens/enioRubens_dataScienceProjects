@@ -10,7 +10,7 @@ e geração de recomendações operacionais.
 
 ---
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** exploração descritiva, inferencial, preditiva e prescritiva de decisões de campanha e retenção.
 

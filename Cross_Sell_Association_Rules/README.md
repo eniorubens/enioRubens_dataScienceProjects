@@ -2,7 +2,7 @@
 
 **Read:** [Relatório executivo · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Cross_Sell_Association_Rules/) · [English report](https://eniorubens.github.io/enioRubens_dataScienceProjects/Cross_Sell_Association_Rules/en.html)
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** exploratory market-basket analysis and candidate cross-sell hypotheses.
 

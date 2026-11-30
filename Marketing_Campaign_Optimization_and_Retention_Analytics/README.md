@@ -8,7 +8,7 @@ Complete Marketing Analytics pipeline with descriptive, inferential, predictive,
 
 ---
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** descriptive, inferential, predictive and prescriptive exploration of campaign and retention decisions.
 

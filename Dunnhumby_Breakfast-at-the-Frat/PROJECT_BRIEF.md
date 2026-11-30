@@ -1,4 +1,4 @@
-# PROJECT BRIEF — Retail Pricing & Promotion com Modelos Multinível
+# PROJECT BRIEF: Retail Pricing & Promotion com Modelos Multinível
 
 > Brief de handoff escrito em 2026-11-23 para uma nova sessão do Claude Code aberta nesta pasta.
 > Leia inteiro antes de agir. Fale com o usuário em **pt-BR**.

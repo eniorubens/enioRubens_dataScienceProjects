@@ -15,7 +15,7 @@ import churn_project      # top-level re-exports everything
 
 ## Modules
 
-### `data.py` — Data Loading and Splitting
+### `data.py`: Data Loading and Splitting
 
 ```python
 from churn_project.data import read_telecom_data, split_telecom_dataset, compute_class_ratio
@@ -40,7 +40,7 @@ from churn_project.data import read_telecom_data, split_telecom_dataset, compute
 
 ---
 
-### `features.py` — Feature Analysis and Selection
+### `features.py`: Feature Analysis and Selection
 
 ```python
 from churn_project.features import (
@@ -66,7 +66,7 @@ from churn_project.features import (
 
 ---
 
-### `evaluation.py` — Threshold Tuning and Metrics
+### `evaluation.py`: Threshold Tuning and Metrics
 
 ```python
 from churn_project.evaluation import (
@@ -83,8 +83,8 @@ from churn_project.evaluation import (
 | `find_intersection_point(df_metric)` | Finds the threshold where metric curves minimise variance (optimal balance point) |
 | `plot_metrics(df_metric, show_intersection)` | Line plot of all metrics vs threshold with annotated optimal point |
 | `save_threshold_metrics(df_metric, thresholds, metric_df, ...)` | Appends threshold-tuned rows to the experiment tracking CSV |
-| `highlight_greaterthan(s, threshold, column)` | Pandas Styler helper — highlights max value in a column |
-| `highlight_row(row)` | Pandas Styler helper — highlights rows at key threshold values |
+| `highlight_greaterthan(s, threshold, column)` | Pandas Styler helper that highlights max value in a column |
+| `highlight_row(row)` | Pandas Styler helper that highlights rows at key threshold values |
 
 **`save_threshold_metrics` key parameters:**
 
@@ -97,7 +97,7 @@ from churn_project.evaluation import (
 
 ---
 
-### `viz.py` — Corporate Visualisation Library
+### `viz.py`: Corporate Visualisation Library
 
 ```python
 from churn_project.viz import (
@@ -167,7 +167,7 @@ from churn_project.viz import (
 Permutation importance analysis on the winning **BalancedRandomForestClassifier** reveals:
 
 - **Test set**: `Contract` is the dominant feature, followed by `TotalCharges`, `InternetService`, `tenure`.
-- **Train set**: `Contract` and `TotalCharges` show nearly identical importance — both anchor the model's discriminative power during training.
+- **Train set**: `Contract` and `TotalCharges` show nearly identical importance; both anchor the model's discriminative power during training.
 
 The `Contract → TotalCharges` divergence between train and test is consistent with `Contract` being the stronger **generalizable** churn driver, while `TotalCharges` is heavily leveraged during fitting.
 
@@ -175,4 +175,4 @@ The `Contract → TotalCharges` divergence between train and test is consistent 
 
 ## Constant
 
-`viz.RANDOM_SEED = 738` — used for all permutation importance computations; matches the winning estimator's `random_state`.
+`viz.RANDOM_SEED = 738` is used for all permutation importance computations and matches the winning estimator's `random_state`.

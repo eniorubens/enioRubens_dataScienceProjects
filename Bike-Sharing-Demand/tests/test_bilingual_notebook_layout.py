@@ -93,14 +93,14 @@ def test_translated_pilot_preserves_cell_and_code_identity():
 def test_translated_notebooks_have_english_markdown_and_coherent_execution_state():
     expected_titles = {
         "01_Seoul_Bike_2015-2024_EDA.ipynb": (
-            "# Seoul Bike Sharing, 2015–2024 — Exploratory Data Analysis"
+            "# Seoul Bike Sharing, 2015–2024: Exploratory Data Analysis"
         ),
         "02_Seoul_Bike_Multivariate_Analysis.ipynb": (
             "# Seoul Bike Sharing, 2015–2024: Multivariate Analysis"
         ),
         "03_Feature_Engineering_EDA.ipynb": ("# Feature Engineering and EDA of Derived Features"),
         "04_Seoul_Bike_Model_Selection.ipynb": (
-            "# Model Selection — Seoul Bike Sharing 2015–2024 (Notebook 04)"
+            "# Model Selection: Seoul Bike Sharing 2015–2024 (Notebook 04)"
         ),
         "05_Seoul_Bike_Final_Validation.ipynb": (
             "# Final Validation: Seoul Bike Sharing 2015\u20132024"

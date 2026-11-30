@@ -44,14 +44,14 @@ temporal, pois isso alteraria o contrato de validação.
 
 ## Fontes primárias
 
-- [Seoul Open Data Plaza — Public Bike Usage](https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do)
-- [Korean Meteorological Administration — ASOS](https://data.kma.go.kr)
+- [Seoul Open Data Plaza: Public Bike Usage](https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do)
+- [Korean Meteorological Administration: ASOS](https://data.kma.go.kr)
 - [Cópia consolidada utilizada, publicada no Kaggle](https://www.kaggle.com/datasets/lnoahl/seoul-bike-sharing-dataset)
 
 ## Licença e atribuição
 
 Os dados governamentais são disponibilizados sob
-[KOGL Type 1 — atribuição obrigatória](https://www.kogl.or.kr/info/license.do).
+[KOGL Type 1: atribuição obrigatória](https://www.kogl.or.kr/info/license.do).
 Eles podem ser utilizados, redistribuídos e adaptados desde que a origem seja
 creditada adequadamente.
 

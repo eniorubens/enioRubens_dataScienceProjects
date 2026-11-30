@@ -1,10 +1,10 @@
-# Model Risk & Responsible ML — UCI Adult
+# Model Risk & Responsible ML: UCI Adult
 
 Auditoria reproduzível de risco, calibração e fairness aplicada ao conjunto [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult). O projeto organiza dados, modelos, probabilidades, thresholds e diferenças entre grupos em um protocolo único, rastreável e orientado a risco.
 
 O objetivo não é produzir um modelo para decisões reais. O objetivo é mostrar como uma avaliação responsável separa desenvolvimento e teste, comunica incerteza e limita honestamente o que os dados permitem concluir.
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** revisão responsável de risco de modelo e evidência reprodutível sobre calibração, grupos e incerteza.
 
@@ -33,8 +33,8 @@ O resultado é exploratório, `production_eligible=false` e não deve ser usado 
 
 - [Relatório executivo PT-BR](site/index.html)
 - [Executive report EN-US](site/en.html)
-- [Notebook 07 — aplicação prática PT-BR](pt-BR/07_aplicacao_pratica_modelo.ipynb)
-- [Notebook 07 — practical application EN-US](en-US/07_practical_model_application.ipynb)
+- [Notebook 07: aplicação prática PT-BR](pt-BR/07_aplicacao_pratica_modelo.ipynb)
+- [Notebook 07: practical application EN-US](en-US/07_practical_model_application.ipynb)
 - [Nota técnica sobre Wilson](docs/wilson_interval_reference.md)
 - [Protocolo de seleção de threshold](docs/threshold_selection_protocol.md)
 - [Model card PT-BR](docs/model_card_pt-BR.md)

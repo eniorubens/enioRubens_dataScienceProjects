@@ -17,7 +17,7 @@ remain in English, while visible notebook content is localized through the
 and execution-validated independently while preserving identical analytical
 code and numerical results.
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** hourly demand forecasting under temporal validation and exploratory conformal intervals.
 

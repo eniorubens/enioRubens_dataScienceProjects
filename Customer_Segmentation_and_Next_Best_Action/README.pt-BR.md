@@ -9,7 +9,7 @@
 
 **Leitura:** [Relatório executivo · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer_Segmentation_and_Next_Best_Action/) · [Relatório em inglês](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer_Segmentation_and_Next_Best_Action/en.html)
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** segmentação RFM/K-Means, score exploratório de recompra e simulações de ações sob premissas.
 
@@ -213,12 +213,12 @@ Analytics de marketing · Ciência da decisão · Validação temporal · Engenh
 
 ## Melhorias futuras
 
-- **Modelagem de uplift** — substituir uplifts heurísticos por uma abordagem de dois modelos ou meta-learner
-- **Inferência causal** — aplicar DID ou PSM quando houver dados de teste A/B
-- **Framework de teste A/B** — validar experimentalmente as recomendações de Next Best Action
-- **MLflow** — rastrear experimentos e registrar modelos
-- **Otimização dinâmica de orçamento** — formulação de programação inteira (PuLP / OR-Tools)
-- **Scoring em tempo real** — endpoint FastAPI consumindo o pipeline ajustado
+- **Modelagem de uplift:** substituir uplifts heurísticos por uma abordagem de dois modelos ou meta-learner
+- **Inferência causal:** aplicar DID ou PSM quando houver dados de teste A/B
+- **Framework de teste A/B:** validar experimentalmente as recomendações de Next Best Action
+- **MLflow:** rastrear experimentos e registrar modelos
+- **Otimização dinâmica de orçamento:** formulação de programação inteira (PuLP / OR-Tools)
+- **Scoring em tempo real:** endpoint FastAPI consumindo o pipeline ajustado
 
 ---
 
@@ -229,7 +229,7 @@ Analytics de marketing · Ciência da decisão · Validação temporal · Engenh
 
 ---
 
-**Autor:** Enio Rubens — Data Science & Analytics
+**Autor:** Enio Rubens, Data Science & Analytics
 
 > Partes deste projeto foram desenvolvidas com auxílio de ferramentas de
 > codificação e escrita baseadas em IA para refinamento de código, estruturação,
