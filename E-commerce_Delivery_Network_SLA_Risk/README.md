@@ -83,3 +83,9 @@ The Olist dataset covers one marketplace and a short period ending in 2018. Righ
 ## Documentation
 
 The internal working documents are retained in the source project and are not part of this public portfolio copy. Rebuilding the site from source requires those local documents.
+
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
