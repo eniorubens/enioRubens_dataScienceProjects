@@ -4,7 +4,7 @@ Data: 2026-11-17 · Somente as 14 instâncias de desenvolvimento · Configuraç�
 (`fixed_cost` + `SAVINGS` + `GUIDED_LOCAL_SEARCH`) · Parâmetros em `config/experiment.toml` ·
 Resultados em `outputs/frozen/time_sensitivity/` e `outputs/frozen/window_scenarios/`.
 
-## 1. Camada A — mais tempo de busca reduz a frota?
+## 1. Camada A: mais tempo de busca reduz a frota?
 
 70/70 soluções factíveis no verificador em double.
 
@@ -36,11 +36,11 @@ Gap de distância onde a frota é igual: R201 cai de 4,71% (10 s) para 1,16% (30
 0,00% em 300 s; RC203 e RC206 igualam a frota com gap de 7,2% e 10,6%.
 
 **Leitura.** Mais tempo ajuda até ~120 s e depois estabiliza (120 s e 300 s idênticos em frota).
-O ganho vem das famílias RC2 e RC1; **R1 e R2 não mudam de frota nem com 300 s** — o veículo extra
+O ganho vem das famílias RC2 e RC1; **R1 e R2 não mudam de frota nem com 300 s**: o veículo extra
 nessas famílias não é fechado por tempo de busca com esta configuração. Custo: 4× o tempo (30 → 120 s)
 reduz o Δ médio de 0,86 para 0,64.
 
-## 2. Camada B — janelas de atendimento mais largas (sem comparação com o SINTEF)
+## 2. Camada B: janelas de atendimento mais largas (sem comparação com o SINTEF)
 
 Rodada limpa, 56/56 soluções factíveis no verificador **contra a instância alargada**. Comparação com
 o próprio plano no fator 1,0.
@@ -51,13 +51,13 @@ o próprio plano no fator 1,0.
 | 1,50 | 0,57 | −5,8% |
 | 2,00 | 0,79 | −7,9% |
 
-- **Famílias C: nenhum veículo economizado em nenhum fator** — coerente com o notebook 02, em que a
+- **Famílias C: nenhum veículo economizado em nenhum fator**, coerente com o notebook 02, em que a
   frota das famílias C coincide com o limite por capacidade.
 - R e RC: com janelas 2× mais largas economiza-se 1 veículo em quase todas (R110 e RC106: 2–3).
 - Interpretação de negócio: flexibilizar janelas só reduz frota onde as janelas, e não a capacidade,
   são a restrição ativa.
 
-## 3. Achado metodológico — variabilidade por relógio
+## 3. Achado metodológico: variabilidade por relógio
 
 Execuções **idênticas** (mesma instância, configuração e 30 s) não produzem sempre a mesma solução:
 

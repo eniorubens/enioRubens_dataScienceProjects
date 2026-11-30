@@ -1,10 +1,10 @@
-# Pré-análise de viabilidade — Delivery Routing & Time-Window Optimization
+# Pré-análise de viabilidade: Delivery Routing & Time-Window Optimization
 
 Data: 2026-11-17 · Fase: auditoria de dados, contrato e ambiente (sem notebooks nem solver).
 
 ## 1. O que o benchmark mede (e o que não mede)
 
-**Mede:** a qualidade de soluções para o VRPTW em 56 instâncias **sintéticas** de Solomon (1987), com
+**Mede:** a qualidade de soluções para o VRPTW em 56 instâncias **sintéticas** de Solomon (Solomon, 1987), com
 100 clientes, um depósito, frota homogênea, distância euclidiana no plano e tempo de viagem igual à
 distância. Classes: C (clientes agrupados), R (aleatórios), RC (mistos). Séries: 1 (horizonte curto,
 poucos clientes por rota) e 2 (horizonte longo, rotas longas).
@@ -20,7 +20,7 @@ dinâmicos, janelas múltiplas ou violação tolerada com penalidade. Não é te
 | `CAPACITY` (Q) | unidades de demanda | 200 (C1, R1, RC1), 700 (C2), 1000 (R2, RC2) |
 | Nó 0 | depósito; demanda 0; `DUE DATE` = fim do horizonte | horizonte: C1 1236, C2 3390, R1 230, R2 1000, RC1 240, RC2 960 |
 | `XCOORD`, `YCOORD` | inteiros, plano euclidiano | distância = tempo de viagem (velocidade 1) |
-| `DEMAND` | inteiro ≥ 0 | — |
+| `DEMAND` | inteiro ≥ 0 | - |
 | `READY TIME` / `DUE DATE` | janela rígida para o **início** do serviço | chegada antecipada espera; chegada após `DUE DATE` é infactível |
 | `SERVICE TIME` | constante por família | 90 (C), 10 (R, RC) |
 | IDs | 0..100 contíguos | verificado |
@@ -38,11 +38,10 @@ Instâncias de 25 e 50 clientes, por convenção, são os primeiros 25/50 client
 | SINTEF TOP, página "100 customers" salva em PDF ([docs/Solomon-html descriptions.pdf](../docs/Solomon-html%20descriptions.pdf)) | tabela de BKS + convenção, publicada em 18/04/2008 | transcrita em [data/reference/sintef_bks_100.csv](../data/reference/sintef_bks_100.csv) |
 
 As instâncias das duas fontes são **numericamente idênticas** (diferenças só de espaçamento).
-Licença: nenhuma licença explícita encontrada; usar com citação de Solomon (1987, *Operations Research*
-35(2)), SINTEF TOP e CVRPLIB. O SINTEF bloqueia acesso automatizado (Cloudflare), portanto o CI não
+Licença: nenhuma licença explícita encontrada; usar com citação de Solomon (Solomon, 1987), SINTEF TOP e CVRPLIB. O SINTEF bloqueia acesso automatizado (Cloudflare), portanto o CI não
 pode baixar dados de lá: os arquivos brutos precisam ser versionados no repositório ou obtidos do CVRPLIB.
 
-## 4. Convenções de objetivo — risco central de comparabilidade
+## 4. Convenções de objetivo: risco central de comparabilidade
 
 | | SINTEF | CVRPLIB |
 |---|---|---|
@@ -60,7 +59,7 @@ Cruzamento SINTEF × CVRPLIB (56 instâncias):
 - em **37** instâncias o SINTEF usa **menos veículos** (até 5 a menos, ex.: R202 3 vs 8, RC201 4 vs 9),
   ao custo de distância maior (+7,9 em R101 até +270,0 em RC202); em **19** a frota coincide e em nenhuma o SINTEF usa mais;
 - nas 19 de frota igual (C1, C2, RC103, RC104), recalcular as rotas do CVRPLIB com distância exata
-  reproduz **exatamente** o valor do SINTEF (diferença 0,00) — validação cruzada do verificador;
+  reproduz **exatamente** o valor do SINTEF (diferença 0,00): validação cruzada do verificador;
 - portanto as famílias C são o único ponto em que as duas convenções coincidem; R e RC divergem quase sempre.
 
 Evidência medida com verificador independente ([scripts/audit_cvrplib_bks.py](../scripts/audit_cvrplib_bks.py)):
@@ -79,9 +78,9 @@ detalhe de arredondamento.
 
 | Item | Situação |
 |---|---|
-| CPU | i9-11900H, 16 threads — adequado |
-| RAM | 15,7 GB — folgada (matriz 101×101) |
-| GPU | RTX 3050 Laptop, 4 GB — irrelevante para OR-Tools (CPU) |
+| CPU | i9-11900H, 16 threads (adequado) |
+| RAM | 15,7 GB (folgada; matriz 101×101) |
+| GPU | RTX 3050 Laptop, 4 GB (irrelevante para OR-Tools em CPU) |
 | Python global | 3.15.1 |
 | OR-Tools | 9.15 publica wheels apenas até cp314 → não instala no 3.15 |
 | numpy / pandas / pytest | ausentes no Python global |
@@ -114,12 +113,12 @@ A estimativa de tempo por família (passo 7 do briefing) ainda não foi feita.
 
 | Critério | Status |
 |---|---|
-| Dados reproduzíveis | ✅ duas fontes, hash registrado, conteúdo idêntico |
-| Parser testado | ✅ `delivery_routing_vrptw.io` com testes sintéticos (64 testes, cobertura 99%, Ruff limpo) |
-| Solução factível validada | ✅ `verify` reproduz a auditoria (8 BKS CVRPLIB infactíveis em double; 19 valores SINTEF ao centésimo); 18/18 soluções do gate factíveis |
-| Comparação objetiva com o benchmark | ✅ possível: tabela SINTEF transcrita e convenção confirmada (hierárquica, double, 2 casas) |
+| Dados reproduzíveis | Sim: duas fontes, hash registrado, conteúdo idêntico |
+| Parser testado | Sim: `delivery_routing_vrptw.io` com testes sintéticos (64 testes, cobertura 99%, Ruff limpo) |
+| Solução factível validada | Sim: `verify` reproduz a auditoria (8 BKS CVRPLIB infactíveis em double; 19 valores SINTEF ao centésimo); 18/18 soluções do gate factíveis |
+| Comparação objetiva com o benchmark | Sim: possível, com tabela SINTEF transcrita e convenção confirmada (hierárquica, double, 2 casas) |
 
-**Gate executado (2026-11-17)** — `scripts/run_gate.py --time-limit 10`, uma instância de
+**Gate executado (2026-11-17):** `scripts/run_gate.py --time-limit 10`, uma instância de
 desenvolvimento por família (split com semente 20261117 sorteado antes de qualquer execução):
 
 | Instância | Gulosa (veíc. / dist.) | NN-TW (veíc. / dist.) | OR-Tools 10 s (veíc. / dist.) | SINTEF |
@@ -133,7 +132,7 @@ desenvolvimento por família (split com semente 20261117 sorteado antes de qualq
 
 Leitura: com 10 s o OR-Tools iguala a frota de referência em 3/6 (gap de distância 1,5–3,1%), e fica
 +1 veículo em R108 e RC203 e +3 em RC106. A distância menor em RC203 não é ganho: usa um veículo a mais.
-O gargalo é a **minimização de frota**, não a distância — confirma o risco previsto na pré-análise e
+O gargalo é a **minimização de frota**, não a distância, o que confirma o risco previsto na pré-análise e
 orienta a grade de desenvolvimento (custo fixo × laço de redução de frota).
 
 Limitação: as soluções detalhadas do SINTEF (links por instância) não foram baixadas; para R e RC a
@@ -141,10 +140,14 @@ comparação será por valor (veículos, distância), não por rota.
 
 ## 7. Pendências e decisões
 
-1. ~~Salvar a página do SINTEF~~ — feito (PDF em `docs/`, tabela em `data/reference/`).
-2. ~~Criar ambiente Python 3.13 com OR-Tools fixado~~ — feito (conda `delivery-routing-vrptw`, `environment.lock.yml`).
-3. Decidir a convenção pública: recomendo **SINTEF hierárquica com distância exata** como principal e
+1. ~~Salvar a página do SINTEF~~: feito (PDF em `docs/`, tabela em `data/reference/`).
+2. ~~Criar ambiente Python 3.13 com OR-Tools fixado~~: feito (conda `delivery-routing-vrptw`, `environment.lock.yml`).
+3. Decidir a convenção pública: recomenda-se **SINTEF hierárquica com distância exata** como principal e
    CVRPLIB truncada apenas como análise secundária, sempre em tabelas separadas.
 4. OR-Tools aceita apenas custos inteiros: será preciso escalar distâncias (ex.: ×1000) e documentar
    o erro de arredondamento resultante, verificando a solução final com distância em double.
 5. Definir o split desenvolvimento/avaliação (decisão aberta 1 do briefing) antes de qualquer ajuste.
+
+## Referências
+
+- Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. *Operations Research, 35*(2), 254–265.

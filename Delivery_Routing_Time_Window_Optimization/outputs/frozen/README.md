@@ -26,11 +26,11 @@ Protocolo pré-registrado: `reports/protocolo-grade-dev.md`.
 
 ## Sensibilidade ao tempo e cenários de janelas (2026-11-17)
 
-- `time_sensitivity/` — `scripts/run_time_sensitivity.py` (configuração congelada; orçamentos 10/30/60/120/300 s; 14 instâncias dev; 8 processos). Camada A: comparável ao SINTEF.
-- `window_scenarios/` — `scripts/run_window_scenarios.py --out outputs/window_scenarios_rerun` (fatores 1,0/1,25/1,5/2,0; modo simétrico; 30 s; 14 instâncias dev), rodado sem outra carga na máquina. Camada B: sem comparação com o SINTEF. **Versão oficial.**
-- `window_scenarios_run1_contended/` — primeira rodada do mesmo experimento, que coincidiu parcialmente com a execução de notebooks e testes. Mantida apenas como evidência da variabilidade por relógio; não usar como resultado.
-- `early_delivery/` — `scripts/run_early_delivery.py --out outputs/early_delivery` (antecipação de 0/25/50/100% da largura da janela + "full"; 3 réplicas; 30 s; 14 instâncias dev; máquina sem outra carga). Camada B: sem comparação com o SINTEF. Inclui `summary.csv`, `reallocation.csv` e `reallocation_summary.csv`.
-- `evaluation/` — **avaliação final pré-registrada** (`reports/protocolo-avaliacao.md`): `scripts/run_evaluation.py --confirm-eval --workers 8 --out outputs/evaluation`; 42 instâncias de avaliação; configuração congelada; 120 s × 5 réplicas + baselines; 294/294 factíveis; 54 min. Resultado principal = réplica mediana (`instance_table.csv`, `aggregate_table.csv`).
+- `time_sensitivity/`: `scripts/run_time_sensitivity.py` (configuração congelada; orçamentos 10/30/60/120/300 s; 14 instâncias dev; 8 processos). Camada A: comparável ao SINTEF.
+- `window_scenarios/`: `scripts/run_window_scenarios.py --out outputs/window_scenarios_rerun` (fatores 1,0/1,25/1,5/2,0; modo simétrico; 30 s; 14 instâncias dev), rodado sem outra carga na máquina. Camada B: sem comparação com o SINTEF. **Versão oficial.**
+- `window_scenarios_run1_contended/`: primeira rodada do mesmo experimento, que coincidiu parcialmente com a execução de notebooks e testes. Mantida apenas como evidência da variabilidade por relógio; não usar como resultado.
+- `early_delivery/`: `scripts/run_early_delivery.py --out outputs/early_delivery` (antecipação de 0/25/50/100% da largura da janela + "full"; 3 réplicas; 30 s; 14 instâncias dev; máquina sem outra carga). Camada B: sem comparação com o SINTEF. Inclui `summary.csv`, `reallocation.csv` e `reallocation_summary.csv`.
+- `evaluation/`: **avaliação final pré-registrada** (`reports/protocolo-avaliacao.md`): `scripts/run_evaluation.py --confirm-eval --workers 8 --out outputs/evaluation`; 42 instâncias de avaliação; configuração congelada; 120 s × 5 réplicas + baselines; 294/294 factíveis; 54 min. Resultado principal = réplica mediana (`instance_table.csv`, `aggregate_table.csv`).
 
 ## Arquivos derivados (2026-11-18, sem executar solver)
 
@@ -51,25 +51,25 @@ ele continua igual ao recalculado. As tabelas do notebook 06 separam frota igual
 de células não monotônicas é lexicográfica (6 em janelas, 14 em entrega antecipada).
 
 
-## Fase B — protocolo v2 (2026-11-18)
+## Fase B: protocolo v2 (2026-11-18)
 
-- `v2/` — experimentos B1–B5 de `reports/protocolo-v2.md`, **somente instâncias dev**: `B1` (escala), `B2`
+- `v2/`: experimentos B1–B5 de `reports/protocolo-v2.md`, **somente instâncias dev**: `B1` (escala), `B2`
   (custo fixo), `B3` (redução de frota v2), `B4` (4 processos), `B5_windows` e `B5_early` (partida a quente
   entre níveis). Comandos: `scripts/run_v2_solver_grid.py`, `scripts/select_v2.py`,
   `scripts/run_v2_layerb_warm.py`. Cada bloco com `decision.json` (quando aplicável) e `run_metadata.json`.
 
-## Fase C — robustez e cenários operacionais (2026-11-18)
+## Fase C: robustez e cenários operacionais (2026-11-18)
 
-- `phase_c/` — `reports/protocolo-fase-c.md`. `C1/` (robustez dos planos da avaliação v1 sob choques,
+- `phase_c/`: `reports/protocolo-fase-c.md`. `C1/` (robustez dos planos da avaliação v1 sob choques,
   `scripts/run_robustness.py`; usa as 42 instâncias de avaliação de forma descritiva); `C2/` (capacidade,
   frota limitada com prioridade, janelas flexíveis; `scripts/run_phase_c_solver.py`; somente dev); `C3/`
   (reotimização após remoção/inserção de 10% dos clientes; `scripts/run_reoptimisation.py`; somente dev).
 
-## Fase D — reavaliação v2 pós-hoc (2026-11-18)
+## Fase D: reavaliação v2 pós-hoc (2026-11-18)
 
-- `evaluation_v2/` — `scripts/run_evaluation.py --version v2 --confirm-eval --post-hoc` (42 instâncias de
+- `evaluation_v2/`: `scripts/run_evaluation.py --version v2 --confirm-eval --post-hoc` (42 instâncias de
   avaliação, já vistas na v1; configuração v2, escala 10 000; 120 s × 5 réplicas; baselines reutilizadas da v1),
-  `scripts/compare_eval_versions.py` e `scripts/derive_eval_time_metrics.py`. **Rótulo: "v2, pós-hoc"** — não
+  `scripts/compare_eval_versions.py` e `scripts/derive_eval_time_metrics.py`. **Rótulo: "v2, pós-hoc"**, que não
   substitui `evaluation/`.
 
 ## Correções de 2026-11-19 (sem executar solver; arquivos novos ao lado dos originais)

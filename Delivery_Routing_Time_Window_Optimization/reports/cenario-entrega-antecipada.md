@@ -1,4 +1,4 @@
-# Cenário de entrega antecipada — ganho de tempo e realocação de entregas
+# Cenário de entrega antecipada: ganho de tempo e realocação de entregas
 
 Data: 2026-11-17 · Camada B (cenário de negócio; **sem comparação com o SINTEF**) · 14 instâncias de
 desenvolvimento · configuração congelada, 30 s · 3 réplicas por célula · máquina sem outra carga ·
@@ -75,7 +75,7 @@ contra o ganho.
    ociosa). Em rodadas anteriores, execuções idênticas variaram ±1 veículo em R/RC
    (`reports/sensibilidade-tempo-e-janelas.md`); o patamar real pode não ser zero.
 2. **Não monotonicidade heurística**: relaxar janelas nunca piora o ótimo, mas a heurística às vezes
-   piora — C106 “full” com 11 veículos contra 10; R202 “full” com 4 contra 3 a 50%. Reflete a busca com
+   piora: C106 “full” com 11 veículos contra 10; R202 “full” com 4 contra 3 a 50%. Reflete a busca com
    tempo limitado, não o problema.
 3. A realocação usa casamento guloso de rotas por maior sobreposição; outras métricas de casamento podem
    dar valores um pouco diferentes.

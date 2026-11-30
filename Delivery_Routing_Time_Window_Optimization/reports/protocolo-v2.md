@@ -1,4 +1,4 @@
-# Protocolo pré-registrado v2 — diagnósticos do solver (Fase B)
+# Protocolo pré-registrado v2: diagnósticos do solver (Fase B)
 
 Registrado em 2026-11-18, **antes** de implementar ou executar qualquer experimento desta fase.
 Origem: `reports/plano-sanidade-auditoria.md` (achados 4, 5, 6 e 8 da auditoria externa). A v1
@@ -20,7 +20,7 @@ Origem: `reports/plano-sanidade-auditoria.md` (achados 4, 5, 6 e 8 da auditoria 
 
 ## Experimentos e regra de decisão
 
-### B1 — Escala inteira (achado 5)
+### B1. Escala inteira (achado 5)
 
 - Níveis: `scale` ∈ {100, 10 000}. Custo fixo por veículo **proporcional à escala** (ver B2), para que só
   a escala mude: nível de dominância 10× (equivale ao 10^7 da v1 com escala 100).
@@ -28,7 +28,7 @@ Origem: `reports/plano-sanidade-auditoria.md` (achados 4, 5, 6 e 8 da auditoria 
   double sem podar rotas válidas, demonstrado para R106/R110).
 - Verificação adicional registrada: R110 reduz frota com escala 10 000?
 
-### B2 — Custo fixo por veículo (achado 8)
+### B2. Custo fixo por veículo (achado 8)
 
 - Definição independente da escala: `vehicle_fixed_cost = k × scale × D_ub`, com
   `D_ub = Σ_i 2·d(0, i)` (limite superior simples da distância total). Níveis k ∈ {1, 10, 100}
@@ -36,7 +36,7 @@ Origem: `reports/plano-sanidade-auditoria.md` (achados 4, 5, 6 e 8 da auditoria 
 - Escala: a escolhida em B1.
 - Decisão: menor posição média; **empate → manter k = 10** (padrão v1).
 
-### B3 — Redução de frota corrigida (achado 4)
+### B3. Redução de frota corrigida (achado 4)
 
 - `minimize_fleet` v2: primeira resolução com 1/3 do orçamento; depois, a cada passo, **partida a quente**
   a partir do melhor plano, esvaziando a rota com menos clientes, com `AddDisjunction` de penalidade muito
@@ -47,18 +47,18 @@ Origem: `reports/plano-sanidade-auditoria.md` (achados 4, 5, 6 e 8 da auditoria 
 - Comparação: `reduce_fleet` v2 × `fixed_cost`, ambos com a escala de B1 e o k de B2, 120 s.
 - Decisão: `reduce_fleet` v2 só substitui `fixed_cost` se tiver posição média **estritamente** melhor.
 
-### B4 — Carga da máquina / *throttling* (achado 8)
+### B4. Carga da máquina / *throttling* (achado 8)
 
 - Configuração escolhida após B1–B3, executada com `workers` = 4; comparada com a mesma configuração com
   `workers` = 8 (reutilizada de B1/B2/B3, conforme o caso).
 - Pergunta descritiva: muda frota ou distância? Sem decisão automática; se a frota mudar em alguma
   instância, a avaliação v2 usará 4 processos.
 
-### B5 — Partida a quente entre níveis da Camada B (achado 6)
+### B5. Partida a quente entre níveis da Camada B (achado 6)
 
 - Repetir os cenários de janelas alargadas (fatores 1,0/1,25/1,5/2,0) e de entrega antecipada
   (0/25%/50%/100%/livre; 3 réplicas) com **30 s** (o mesmo orçamento da v1), cada nível partindo da solução
-  do nível anterior (que é factível no nível mais permissivo por construção), com a configuração v1 —
+  do nível anterior (que é factível no nível mais permissivo por construção), com a configuração v1,
   para isolar o efeito da partida a quente.
 - Medida: número de células lexicograficamente não monótonas (v1: 6 + 14), veículos economizados e
   variação de duração/distância por classe de frota.
@@ -113,15 +113,15 @@ Todos os blocos em sequência, máquina sem outra carga; todas as soluções fac
 | B4 processos | frota idêntica em 42/42 células; distância difere em 9 células (C203, R111, RC106) | **8 processos** (frota não mudou) |
 
 - **B1:** com escala 10 000, Δ veículos médio vs SINTEF 0,57 (contra 0,64) e mediana do gap em frota igual
-  1,22% (contra 1,53%). **R110 cai de 12 para 11 veículos** nas 3 réplicas — confirma o achado 5.
+  1,22% (contra 1,53%). **R110 cai de 12 para 11 veículos** nas 3 réplicas, o que confirma o achado 5.
 - **B2:** a frota é a mesma nos três níveis de k; k = 1 só piora a distância. A hipótese de que o custo
   fixo alto prejudica a redução de frota (achado 8) **não se confirmou**.
 - **B3:** `reduce_fleet` v2 iguala a frota do SINTEF em **R202 (4 → 3)**, levando a 8/14 instâncias com
   frota igual e Δ médio 0,50; mas, gastando tempo em tentativas de redução, piora a distância em outras
   (ex.: RC203 +12%, R207 +4%) sem ganhar veículos, e perde na posição média. R1 e RC1 continuam com +1 a +2
   veículos em ambas.
-- **B4:** sem efeito na frota; pequenas diferenças de distância (ex.: C203 591,17 com 4 processos — igual
-  ao SINTEF — contra 594,85 com 8). A carga afeta a distância marginalmente, não a frota.
+- **B4:** sem efeito na frota; pequenas diferenças de distância (ex.: C203 591,17 com 4 processos, igual
+  ao SINTEF, contra 594,85 com 8). A carga afeta a distância marginalmente, não a frota.
 - **B5:** a partida a quente **elimina a não monotonicidade**: janelas 6 → 0, entrega antecipada 14 → 0
   (lexicográfica). Veículos economizados com antecipação livre: 0,71 (v2) contra 0,50 (v1); janelas ×2:
   0,86 contra 0,79.

@@ -1,4 +1,4 @@
-# Protocolo pré-registrado — Fase D: reavaliação v2 (pós-hoc)
+# Protocolo pré-registrado, Fase D: reavaliação v2 (pós-hoc)
 
 Registrado em 2026-11-18, antes de qualquer execução da v2 nas instâncias de avaliação.
 
@@ -42,10 +42,10 @@ instâncias (amplitude máxima de distância 3,0%). Dados em `outputs/frozen/eva
 | C1 / C2 | 0,00 → 0,00 | 13 → 13 | 0,00% → 0,00% |
 | R1 | 0,89 → 0,89 | 1 → 1 | 0,52% → 0,52% |
 | R2 | 0,25 → 0,25 | 6 → 6 | 5,02% → 4,95% |
-| RC1 | 1,50 → 1,50 | 0 → 0 | — |
+| RC1 | 1,50 → 1,50 | 0 → 0 | - |
 | RC2 | 0,33 → **0,17** | 4 → **5** | 4,63% → 6,29% |
 
-- **Frota:** muda em uma única instância — **RC207, 4 → 3**, igualando o SINTEF. A expectativa registrada
+- **Frota:** muda em uma única instância (**RC207, 4 → 3**), igualando o SINTEF. A expectativa registrada
   (ganho em R106) **não se confirmou**: R106 fica com 13 veículos nas duas versões.
 - **Distância (frota igual nas duas versões, 41 instâncias):** 18 dentro de ±0,5%; das 23 restantes, 11
   melhoram e 12 pioram (de −4,3% a +2,1%). Não há efeito sistemático da escala sobre a distância. A queda da

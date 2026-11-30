@@ -1,4 +1,4 @@
-# Protocolo pré-registrado — avaliação final
+# Protocolo pré-registrado: avaliação final
 
 Registrado em 2026-11-17, **antes** de qualquer execução sobre as instâncias de avaliação. Decisão do
 orçamento tomada pelo usuário com base em `reports/sensibilidade-tempo-e-janelas.md` (curva de tempo nas
@@ -8,8 +8,8 @@ instâncias de desenvolvimento: ganho até ~120 s, estável depois; variabilidad
 
 - Instâncias: as **42** com `set = eval` em `data/reference/split.csv`. Nenhuma foi usada antes para
   escolher configuração, orçamento ou parâmetro.
-- Configuração: a congelada em `outputs/frozen/selected_config.json` — `fixed_cost` + `SAVINGS` +
-  `GUIDED_LOCAL_SEARCH`, sem nenhuma alteração.
+- Configuração: a congelada em `outputs/frozen/selected_config.json` (`fixed_cost` + `SAVINGS` +
+  `GUIDED_LOCAL_SEARCH`), sem nenhuma alteração.
 - **Orçamento: 120 s** por execução (o torneio usou 30 s; a mudança é declarada e foi decidida nas
   instâncias de desenvolvimento).
 - **Réplicas: 5** por instância (variabilidade por relógio). 42 × 5 = 210 execuções do OR-Tools, 8 processos,
@@ -43,7 +43,7 @@ instâncias de desenvolvimento: ganho até ~120 s, estável depois; variabilidad
 
 ## Resultados (executado em 2026-11-17, após o registro acima)
 
-Execução: `scripts/run_evaluation.py --confirm-eval --workers 8 --out outputs/evaluation` — 294 células
+Execução: `scripts/run_evaluation.py --confirm-eval --workers 8 --out outputs/evaluation`, com 294 células
 (210 OR-Tools + 84 baselines), **294/294 factíveis** no verificador em double, 54 min, tempo médio por
 execução do OR-Tools 120,0 s. Nenhuma reexecução, nenhuma alteração de configuração. Artefatos congelados
 em `outputs/frozen/evaluation/`.
@@ -61,7 +61,7 @@ instância (ver abaixo), o que indica que essa atividade não afetou o resultado
 | C2 | 6 | 0,00 | 6 | 0,00% | 0 |
 | R1 | 9 | 0,89 | 1 | 0,52% | 0 |
 | R2 | 8 | 0,25 | 6 | 5,02% | 0 |
-| RC1 | 6 | 1,50 | 0 | — | 0 |
+| RC1 | 6 | 1,50 | 0 | - | 0 |
 | RC2 | 6 | 0,33 | 4 | 4,63% | 0 |
 
 - Distribuição de Δ veículos: 0 em 24 instâncias, +1 em 15, +2 em 3 (RC101, RC102, RC105); nunca abaixo
@@ -80,7 +80,7 @@ Idêntico à mediana em frota (Δ médio 0,50; 24 com frota igual); mediana do g
 
 ### Variabilidade entre réplicas
 
-- **Frota: amplitude 0 em todas as 42 instâncias** — com 120 s e a máquina sem outra carga, o número de
+- **Frota: amplitude 0 em todas as 42 instâncias:** com 120 s e a máquina sem outra carga, o número de
   veículos foi estável.
 - Distância: amplitude mediana 0,00%; máxima 3,21% (R203); variação em 6 de 42 instâncias (R203, R206, R209, R211, RC204, RC205).
 

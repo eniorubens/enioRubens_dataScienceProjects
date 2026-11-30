@@ -1,4 +1,4 @@
-# Protocolo pré-registrado — grade de desenvolvimento
+# Protocolo pré-registrado: grade de desenvolvimento
 
 Registrado em 2026-11-17, **antes** de qualquer execução da grade. Só usa as 14 instâncias com
 `set = dev` em `data/reference/split.csv`. As instâncias de avaliação não são lidas.
@@ -44,7 +44,7 @@ regra aplicada sem alteração. Artefatos: `outputs/dev_grid/results.csv`, `outp
 
 ### Configuração congelada
 
-**`fixed_cost` + `SAVINGS` + `GUIDED_LOCAL_SEARCH`, 30 s** — posição média 5,61 de 18
+**`fixed_cost` + `SAVINGS` + `GUIDED_LOCAL_SEARCH`, 30 s:** posição média 5,61 de 18
 (2ª: `fixed_cost`/`SAVINGS`/`TABU_SEARCH`, 5,89; 3ª: `fixed_cost`/`PARALLEL_CHEAPEST_INSERTION`/GLS, 6,39).
 
 | Instância | Família | SINTEF (veíc. / dist.) | Congelada (veíc. / dist.) | Melhor das 18 (veíc. / dist.) |
@@ -68,7 +68,7 @@ regra aplicada sem alteração. Artefatos: `outputs/dev_grid/results.csv`, `outp
 
 - A configuração congelada iguala a frota do SINTEF em **5/14** (todas as C e R201); C106 e C206
   reproduzem a distância de referência. Nas famílias R e RC fica em geral **+1 veículo** (+2 em R110, +3 em RC106).
-  Distâncias menores que a referência (R110, R202, R207, RC203) vêm sempre com **mais veículos** — não
+  Distâncias menores que a referência (R110, R202, R207, RC203) vêm sempre com **mais veículos**, e não
   são ganhos na convenção hierárquica.
 - A busca local é decisiva: sem metaheurística, a melhor construção (SAVINGS) fica +2,8 veículos em
   média; com GLS, +0,86. As baselines ficam em +1,5 (NN-TW) e +4,9 (gulosa).
