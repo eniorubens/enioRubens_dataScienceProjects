@@ -2,7 +2,7 @@
 
 Language: English | [Português (Brasil)](README.pt-BR.md)
 
-[![CI](https://github.com/eniorubens/consumer-complaint-intelligence/actions/workflows/cci-ci.yml/badge.svg)](https://github.com/eniorubens/consumer-complaint-intelligence/actions/workflows/cci-ci.yml)
+[![Tests](https://github.com/eniorubens/enioRubens_dataScienceProjects/actions/workflows/tests.yml/badge.svg)](https://github.com/eniorubens/enioRubens_dataScienceProjects/actions/workflows/tests.yml)
 
 This project routes free-text consumer complaints from the CFPB Consumer
 Complaint Database into nine product families and studies what it takes to
