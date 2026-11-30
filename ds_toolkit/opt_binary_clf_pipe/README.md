@@ -7,7 +7,7 @@ pipeline optimisation, threshold tuning, and metric persistence.
 
 ---
 
-## 💡 Library philosophy and scope
+## Library philosophy and scope
 
 **Governance layer:** this is the reusable library behind portfolio workflows; it does not have a separate executive report because it is not an end-to-end business project.
 

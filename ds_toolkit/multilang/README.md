@@ -35,7 +35,7 @@ ax.set_ylabel(labels["ylabel"])
 
 ## Cache
 
-Translations are persisted in `multilang/cache/{source}_{target}.json`. Only texts **absent** from the cache are sent to the API — repeated calls are instant.
+Translations are persisted in `multilang/cache/{source}_{target}.json`. Only texts **absent** from the cache are sent to the API, so repeated calls are instant.
 
 ```python
 # Inspect the current cache
