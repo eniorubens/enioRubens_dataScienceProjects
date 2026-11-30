@@ -129,3 +129,9 @@ Cameron, A. C., & Trivedi, P. K. (2013). *Regression Analysis of Count Data* (2n
 Dutang, C., & Charpentier, A. (2026). *CASdatasets: Insurance datasets* (R package version 1.2-1). https://doi.org/10.57745/P0KHAG
 
 The full references of each notebook, including those on the zeros, are at its end.
+
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.

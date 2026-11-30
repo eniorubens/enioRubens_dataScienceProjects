@@ -146,6 +146,12 @@ Na Fase C, o experimento C2.3 de janelas flexíveis resolveu apenas 3 de 14 inst
 
 A pasta `reports/` reúne a pré-análise de viabilidade, a avaliação da proposta, os protocolos pré-registrados (grade, avaliação, v2, fase C e fase D) com seus resultados, o plano de sanidade da auditoria, o relatório de robustez, o estudo de sensibilidade ao tempo e às janelas e o cenário de entrega antecipada. O arquivo `docs/Solomon-html descriptions.pdf` guarda a página salva do SINTEF com a tabela de referência.
 
+## Autoria e responsabilidade
+
+Autor: Enio Rubens, Ciência de Dados e Analytics.
+
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
+
 ## Referências
 
 As obras citadas neste documento e nos notebooks, no formato autor-ano, constam na lista curada em [`docs/referencias.md`](docs/referencias.md), além da seção de referências ao fim de cada notebook. As obras citadas neste documento são as seguintes.

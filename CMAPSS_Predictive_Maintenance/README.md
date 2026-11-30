@@ -85,3 +85,9 @@ The report is available in [Portuguese](site/index.html) and [English](site/en.h
 Website files are isolated in `site/`; personal references in `docs/` are excluded from the public repository. The project lives under `CMAPSS_Predictive_Maintenance/` in the portfolio repository. The root workflow, `Publicar portfólio FD001`, publishes only the static report and entry page, without training models. [Publication guide](site/PUBLISHING_GITHUB_PAGES.en.md)
 
 [Published report (English)](https://eniorubens.github.io/enioRubens_dataScienceProjects/CMAPSS_Predictive_Maintenance/en.html) · [Português online](https://eniorubens.github.io/enioRubens_dataScienceProjects/CMAPSS_Predictive_Maintenance/)
+
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.

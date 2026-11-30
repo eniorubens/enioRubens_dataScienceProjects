@@ -257,6 +257,12 @@ Models are serialised via `idata.to_netcdf()` / `az.from_netcdf()` (ArviZ).
 
 ---
 
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
+
 ## References
 
 1. Fader, P. S., Hardie, B. G., & Lee, K. L. (2005). "Counting your customers" the easy

@@ -216,28 +216,11 @@ Planned next steps include regime-conditional calibration, joint freezing and
 versioning of E0, the E4 scale, and the U4b state for online inference, and
 incorporation of a new public temporal window.
 
-## Author & Methodology Notes
+## Author and responsibility
 
-**Author:** Enio Rubens<br>
-**Role:** Data Science & Analytics<br>
+Author: Enio Rubens, Data Science and Analytics.
 
-### Development Approach
-
-This project demonstrates effective collaboration between human expertise and
-AI-assisted tools, including OpenAI Codex and other generative AI coding
-assistants:
-
-- **AI-Assisted:** Code review and optimization, modularization, test
-  scaffolding, documentation structuring, hypothesis exploration, and
-  analytical validation support
-- **Human-Driven:** Business problem framing, predictive objective definition,
-  methodological decisions, temporal validation design, regime-change
-  treatment, result interpretation, and strategic recommendations
-
-All AI-assisted contributions were reviewed, tested, and integrated by the
-author. The reported metrics were produced by executing the versioned notebooks
-and modules. Final responsibility for the analytical decisions, conclusions,
-and published content remains entirely with the author.
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
 
 ---
 

@@ -327,13 +327,11 @@ Os notebooks importam o toolkit de otimização pela fronteira local `churn_proj
 
 ---
 
-## Autor e notas da metodologia
+## Autoria e responsabilidade
 
-Autor: Enio Rubens
+Autor: Enio Rubens, Ciência de Dados e Analytics.
 
-Função: Data Science & Analytics
-
-Ferramentas assistidas por IA foram usadas na otimização de código, na estruturação da documentação e na validação analítica. O enquadramento do problema de negócio, as decisões metodológicas, as escolhas de modelagem, os procedimentos de validação, a interpretação dos resultados e as recomendações foram conduzidos e revisados pelo autor.
+Este portfólio foi desenvolvido com apoio de ferramentas de IA generativa: Claude e Claude Code (Anthropic), Codex e ChatGPT (OpenAI), Google Antigravity, GitHub Copilot e Llama (Meta). As decisões metodológicas, a interpretação dos resultados e a aprovação final couberam ao autor, que responde por todas as afirmações publicadas.
 
 ---
 

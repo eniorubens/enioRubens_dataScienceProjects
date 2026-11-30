@@ -327,13 +327,11 @@ The notebooks import the optimization toolkit through the local `churn_project.m
 
 ---
 
-## Author and methodology notes
+## Author and responsibility
 
-Author: Enio Rubens
+Author: Enio Rubens, Data Science and Analytics.
 
-Role: Data Science & Analytics
-
-AI-assisted tools were used for code optimization, documentation structuring and analytical validation. The business problem framing, methodological decisions, modeling choices, validation procedures, result interpretation and recommendations were conducted and reviewed by the author.
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
 
 ---
 

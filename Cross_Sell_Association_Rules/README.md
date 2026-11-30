@@ -103,3 +103,9 @@ By combining statistical metrics such as support, confidence, and lift, it is po
 ## Reproducibility note
 
 Both notebooks use the same dataset path relative to the `notebooks/` directory and the same analytical thresholds. Their saved outputs were checked for numerical consistency; a fresh execution still requires a working environment with NumPy, pandas, mlxtend, SciPy, Matplotlib and Seaborn. The notebooks import `cross_sell_rules` (install it with `pip install -e .` from the project folder; without installing, they fall back to `../src`). The order of the rules is deterministic: mlxtend returns them in an order that changes between runs, so the package sorts them by antecedent and consequent.
+
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.

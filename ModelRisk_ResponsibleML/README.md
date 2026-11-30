@@ -77,3 +77,9 @@ Para reproduzir os dados, faça o download do UCI Adult a partir da fonte oficia
 ## Status de publicação
 
 O projeto está publicado em [eniorubens/enioRubens_dataScienceProjects](https://github.com/eniorubens/enioRubens_dataScienceProjects), sob licença [MIT](LICENSE). O relatório executivo está preparado para publicação via GitHub Pages a partir da pasta `site/`.
+
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
