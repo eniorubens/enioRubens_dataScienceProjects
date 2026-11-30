@@ -146,6 +146,12 @@ In Phase C, C2.3 (soft windows) failed in 7 of 10 capacity-feasible instances du
 
 The `reports/` folder contains the feasibility pre-analysis, the proposal assessment, the pre-registered protocols (grid, evaluation, v2, phase C and phase D) with results, the audit sanity plan, the robustness report, the time and window sensitivity study and the early-delivery scenario. The file `docs/Solomon-html descriptions.pdf` preserves the SINTEF reference web page.
 
+## Author and responsibility
+
+Author: Enio Rubens, Data Science and Analytics.
+
+This portfolio was developed with the support of generative AI tools: Claude and Claude Code (Anthropic), Codex and ChatGPT (OpenAI), Google Antigravity, GitHub Copilot and Llama (Meta). Methodological decisions, result interpretation and final approval remained with the author, who is responsible for every published claim.
+
 ## References
 
 Works cited in this README and the notebooks follow author-year format and are compiled in [`docs/referencias.md`](docs/referencias.md), alongside the closing References section in each notebook. The works cited in this README are listed below.
