@@ -6,14 +6,14 @@ numéricos devem permanecer alinhados entre os idiomas.
 
 | Etapa | PT-BR | EN-US |
 |---|---|---|
-| 01 — EDA 2015–2024 | [PT-BR](pt-BR/01_Seoul_Bike_2015-2024_EDA.ipynb) | [EN-US](en-US/01_Seoul_Bike_2015-2024_EDA.ipynb) |
-| 02 — Análise multivariada | [PT-BR](pt-BR/02_Seoul_Bike_Multivariate_Analysis.ipynb) | [EN-US](en-US/02_Seoul_Bike_Multivariate_Analysis.ipynb) |
-| 03 — Engenharia de atributos | [PT-BR](pt-BR/03_Feature_Engineering_EDA.ipynb) | [EN-US](en-US/03_Feature_Engineering_EDA.ipynb) |
-| 04 — Seleção de modelos | [PT-BR](pt-BR/04_Seoul_Bike_Model_Selection.ipynb) | [EN-US](en-US/04_Seoul_Bike_Model_Selection.ipynb) |
-| 05 — Validação final | [PT-BR](pt-BR/05_Seoul_Bike_Final_Validation.ipynb) | [EN-US](en-US/05_Seoul_Bike_Final_Validation.ipynb) |
-| 06 — Resíduos e incerteza | [PT-BR](pt-BR/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | [EN-US](en-US/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) |
-| 07 — Calibração conformal | [PT-BR](pt-BR/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | [EN-US](en-US/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) |
-| 08 — Demonstração operacional | [PT-BR](pt-BR/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | [EN-US](en-US/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) |
+| 01. EDA 2015–2024 | [PT-BR](pt-BR/01_Seoul_Bike_2015-2024_EDA.ipynb) | [EN-US](en-US/01_Seoul_Bike_2015-2024_EDA.ipynb) |
+| 02. Análise multivariada | [PT-BR](pt-BR/02_Seoul_Bike_Multivariate_Analysis.ipynb) | [EN-US](en-US/02_Seoul_Bike_Multivariate_Analysis.ipynb) |
+| 03. Engenharia de atributos | [PT-BR](pt-BR/03_Feature_Engineering_EDA.ipynb) | [EN-US](en-US/03_Feature_Engineering_EDA.ipynb) |
+| 04. Seleção de modelos | [PT-BR](pt-BR/04_Seoul_Bike_Model_Selection.ipynb) | [EN-US](en-US/04_Seoul_Bike_Model_Selection.ipynb) |
+| 05. Validação final | [PT-BR](pt-BR/05_Seoul_Bike_Final_Validation.ipynb) | [EN-US](en-US/05_Seoul_Bike_Final_Validation.ipynb) |
+| 06. Resíduos e incerteza | [PT-BR](pt-BR/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | [EN-US](en-US/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) |
+| 07. Calibração conformal | [PT-BR](pt-BR/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | [EN-US](en-US/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) |
+| 08. Demonstração operacional | [PT-BR](pt-BR/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | [EN-US](en-US/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) |
 
 ## Contrato de equivalência
 

@@ -14,7 +14,7 @@ permanecem em inglês e os textos exibidos são localizados pela camada
 `multilang`. A edição EN-US foi concluída após tradução editorial, revisão
 técnica e validação de execução dos oito notebooks.
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** previsão horária de demanda sob validação temporal e intervalos conformais exploratórios.
 
@@ -54,14 +54,14 @@ O projeto é composto por oito notebooks:
 
 | Notebook | PT-BR | EN-US | Natureza |
 |---|---|---|---|
-| 01 — EDA 2015–2024 | [PT-BR](notebooks/pt-BR/01_Seoul_Bike_2015-2024_EDA.ipynb) | [EN-US](notebooks/en-US/01_Seoul_Bike_2015-2024_EDA.ipynb) | Descritiva |
-| 02 — Análise multivariada | [PT-BR](notebooks/pt-BR/02_Seoul_Bike_Multivariate_Analysis.ipynb) | [EN-US](notebooks/en-US/02_Seoul_Bike_Multivariate_Analysis.ipynb) | Descritiva |
-| 03 — Engenharia de atributos | [PT-BR](notebooks/pt-BR/03_Feature_Engineering_EDA.ipynb) | [EN-US](notebooks/en-US/03_Feature_Engineering_EDA.ipynb) | Descritiva |
-| 04 — Seleção de modelos | [PT-BR](notebooks/pt-BR/04_Seoul_Bike_Model_Selection.ipynb) | [EN-US](notebooks/en-US/04_Seoul_Bike_Model_Selection.ipynb) | Seleção |
-| 05 — Validação final | [PT-BR](notebooks/pt-BR/05_Seoul_Bike_Final_Validation.ipynb) | [EN-US](notebooks/en-US/05_Seoul_Bike_Final_Validation.ipynb) | Confirmatória |
-| 06 — Resíduos e incerteza | [PT-BR](notebooks/pt-BR/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | [EN-US](notebooks/en-US/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | Experimental |
-| 07 — Calibração conformal | [PT-BR](notebooks/pt-BR/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | [EN-US](notebooks/en-US/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | Experimental |
-| 08 — Demonstração operacional | [PT-BR](notebooks/pt-BR/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | [EN-US](notebooks/en-US/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | Demonstração |
+| 01. EDA 2015–2024 | [PT-BR](notebooks/pt-BR/01_Seoul_Bike_2015-2024_EDA.ipynb) | [EN-US](notebooks/en-US/01_Seoul_Bike_2015-2024_EDA.ipynb) | Descritiva |
+| 02. Análise multivariada | [PT-BR](notebooks/pt-BR/02_Seoul_Bike_Multivariate_Analysis.ipynb) | [EN-US](notebooks/en-US/02_Seoul_Bike_Multivariate_Analysis.ipynb) | Descritiva |
+| 03. Engenharia de atributos | [PT-BR](notebooks/pt-BR/03_Feature_Engineering_EDA.ipynb) | [EN-US](notebooks/en-US/03_Feature_Engineering_EDA.ipynb) | Descritiva |
+| 04. Seleção de modelos | [PT-BR](notebooks/pt-BR/04_Seoul_Bike_Model_Selection.ipynb) | [EN-US](notebooks/en-US/04_Seoul_Bike_Model_Selection.ipynb) | Seleção |
+| 05. Validação final | [PT-BR](notebooks/pt-BR/05_Seoul_Bike_Final_Validation.ipynb) | [EN-US](notebooks/en-US/05_Seoul_Bike_Final_Validation.ipynb) | Confirmatória |
+| 06. Resíduos e incerteza | [PT-BR](notebooks/pt-BR/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | [EN-US](notebooks/en-US/06_Seoul_Bike_Residual_and_Uncertainty_Experiments.ipynb) | Experimental |
+| 07. Calibração conformal | [PT-BR](notebooks/pt-BR/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | [EN-US](notebooks/en-US/07_Seoul_Bike_Temporal_Conformal_Calibration.ipynb) | Experimental |
+| 08. Demonstração operacional | [PT-BR](notebooks/pt-BR/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | [EN-US](notebooks/en-US/08_Seoul_Bike_Operational_Forecast_Demo.ipynb) | Demonstração |
 
 Os Notebooks 06 e 07 não constituem uma segunda validação final. O holdout não
 foi reaberto, nenhum candidato pontual foi reajustado e o Champion confirmado
@@ -210,7 +210,7 @@ Os próximos passos previstos são a calibração condicional por regimes, o
 congelamento conjunto do E0, da escala E4 e do estado U4b para inferência online
 e a incorporação de uma nova janela temporal pública.
 
-## 👨‍💼 Author & Methodology Notes
+## Author & Methodology Notes
 
 **Author:** Enio Rubens<br>
 **Role:** Data Science & Analytics<br>
@@ -235,7 +235,7 @@ and published content remains entirely with the author.
 
 ---
 
-## 📝 Citation Format
+## Citation Format
 
 ```bibtex
 @misc{rubens2026seoulbike,
@@ -249,7 +249,7 @@ and published content remains entirely with the author.
 
 ---
 
-## 📄 License & Acknowledgments
+## License & Acknowledgments
 
 **Code:** Distributed under the [MIT License](LICENSE).
 
@@ -271,7 +271,7 @@ Prokhorenkova et al.; Gneiting & Raftery; Gibbs & Candès; and Barber et al.
 ---
 
 **Last Updated:** August 2026<br>
-**Project Status:** ✅ Complete & Portfolio-Ready<br>
+**Project Status:** Complete & Portfolio-Ready<br>
 **Model Performance:** MAE 1,118.1 bikes/hour | R² 0.839 | WAPE 23.1% |
 90.146% conformal coverage
 
