@@ -9,7 +9,7 @@
 
 **Read:** [Relatório executivo · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer_Segmentation_and_Next_Best_Action/) · [English report](https://eniorubens.github.io/enioRubens_dataScienceProjects/Customer_Segmentation_and_Next_Best_Action/en.html)
 
-## 🎯 Scope and evidence
+## Scope and evidence
 
 **Can support:** RFM/K-Means segmentation, exploratory repurchase scoring and assumption-based action simulations.
 
@@ -199,12 +199,12 @@ Marketing Analytics · Decision Science · Temporal Validation · Modular ML Eng
 
 ## Future Improvements
 
-- **Uplift Modeling** — replace heuristic uplifts with a two-model or meta-learner approach
-- **Causal Inference** — apply DID or PSM when A/B test data is available
-- **A/B Testing Framework** — validate Next Best Action recommendations experimentally
-- **MLflow** — track experiments and register models
-- **Dynamic Budget Optimisation** — integer programming formulation (PuLP / OR-Tools)
-- **Real-time Scoring** — FastAPI endpoint consuming the fitted pipeline
+- **Uplift Modeling:** replace heuristic uplifts with a two-model or meta-learner approach
+- **Causal Inference:** apply DID or PSM when A/B test data is available
+- **A/B Testing Framework:** validate Next Best Action recommendations experimentally
+- **MLflow:** track experiments and register models
+- **Dynamic Budget Optimisation:** integer programming formulation (PuLP / OR-Tools)
+- **Real-time Scoring:** FastAPI endpoint consuming the fitted pipeline
 
 ---
 
@@ -215,6 +215,6 @@ Marketing Analytics · Decision Science · Temporal Validation · Modular ML Eng
 
 ---
 
-**Author:** Enio Rubens — Data Science & Analytics
+**Author:** Enio Rubens, Data Science & Analytics
 
 > Parts of this project were developed with the assistance of AI-based coding and writing tools for code refinement, structuring, documentation, and analytical brainstorming. All analytical decisions, business interpretations, modelling choices, validation procedures, and final project integration were conducted and reviewed by the author.
