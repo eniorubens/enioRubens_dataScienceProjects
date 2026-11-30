@@ -1,4 +1,4 @@
-# Decisão final e análise de erros — FD001
+# Decisão final e análise de erros: FD001
 
 ## Decisão metodológica
 

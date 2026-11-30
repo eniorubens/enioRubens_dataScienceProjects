@@ -203,7 +203,7 @@ def main() -> None:
     cycle_validation.to_csv(cycle_path, index=False)
 
     report_path = REPORT_DIR / "validacao-associacoes-diagnosticas-extra-trees-fd001.md"
-    report = f"""# Validação das associações diagnósticas — Extra Trees — FD001
+    report = f"""# Validação das associações diagnósticas do Extra Trees (FD001)
 
 ## Protocolo
 

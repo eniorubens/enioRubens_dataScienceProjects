@@ -1,4 +1,4 @@
-# Importância dos atributos — Extra Trees final — FD001
+# Importância dos atributos do Extra Trees final (FD001)
 
 ## Protocolo
 
@@ -91,5 +91,5 @@ Arquivos detalhados:
 
 - [Importância nativa](extra-trees-importancia-nativa-fd001.csv)
 - [Importância por permutação](extra-trees-importancia-permutacao-fd001.csv)
-- [Famílias — importância nativa](extra-trees-importancia-familias-nativa-fd001.csv)
-- [Famílias — importância por permutação](extra-trees-importancia-familias-permutacao-fd001.csv)
+- [Importância nativa por família](extra-trees-importancia-familias-nativa-fd001.csv)
+- [Importância por permutação por família](extra-trees-importancia-familias-permutacao-fd001.csv)

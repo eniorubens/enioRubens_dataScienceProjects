@@ -143,7 +143,7 @@ def main() -> None:
     family_permutation.to_csv(family_permutation_path, index=False)
 
     report_path = REPORT_DIR / "importancia-features-extra-trees-fd001.md"
-    report = f"""# Importância dos atributos — Extra Trees final — FD001
+    report = f"""# Importância dos atributos do Extra Trees final (FD001)
 
 ## Protocolo
 
@@ -184,8 +184,8 @@ Arquivos detalhados:
 
 - [Importância nativa](extra-trees-importancia-nativa-fd001.csv)
 - [Importância por permutação](extra-trees-importancia-permutacao-fd001.csv)
-- [Famílias — importância nativa](extra-trees-importancia-familias-nativa-fd001.csv)
-- [Famílias — importância por permutação](extra-trees-importancia-familias-permutacao-fd001.csv)
+- [Importância nativa por família](extra-trees-importancia-familias-nativa-fd001.csv)
+- [Importância por permutação por família](extra-trees-importancia-familias-permutacao-fd001.csv)
 """
     report_path.write_text(report, encoding="utf-8")
 

@@ -148,7 +148,7 @@ def main() -> None:
     best = motor_profile.head(10)
     worst = motor_profile.head(1).iloc[0]
     report_path = REPORT_DIR / "decisao-final-extra-trees-fd001.md"
-    report = f"""# Decisão final e análise de erros — FD001
+    report = f"""# Decisão final e análise de erros: FD001
 
 ## Decisão metodológica
 

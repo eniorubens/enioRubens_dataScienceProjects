@@ -1,4 +1,4 @@
-# Validação das associações diagnósticas — Extra Trees — FD001
+# Validação das associações diagnósticas do Extra Trees (FD001)
 
 ## Protocolo
 
