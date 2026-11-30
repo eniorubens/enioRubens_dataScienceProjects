@@ -2,7 +2,7 @@
 
 **Leitura:** [Relatório executivo · Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/Cross_Sell_Association_Rules/) · [Relatório em inglês](https://eniorubens.github.io/enioRubens_dataScienceProjects/Cross_Sell_Association_Rules/en.html)
 
-## 🎯 Escopo e evidências
+## Escopo e evidências
 
 **Pode sustentar:** análise exploratória de cesta de compras e hipóteses candidatas de cross-sell.
 
