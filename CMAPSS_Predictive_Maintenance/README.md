@@ -80,7 +80,7 @@ The delivered scope is simulated FD001. Generalization to FD002–FD004 and indu
 
 The report is available in [Portuguese](site/index.html) and [English](site/en.html), with local interactive charts and downloadable summaries. Rebuild it with `python scripts/build_portfolio_pages.py`. No model is fitted by this command.
 
-Website files are isolated in `site/`; personal references in `docs/` are excluded from the public repository. The project lives under `CMAPSS_Predictive_Maintenance/` in the portfolio repository. The root workflow, `Publicar portfólio FD001`, publishes only the static report and entry page, without training models. [Publication guide](site/PUBLISHING_GITHUB_PAGES.en.md)
+Website files are isolated in `site/`; personal references in `docs/` are excluded from the public repository. The project lives under `CMAPSS_Predictive_Maintenance/` in the portfolio repository. The root workflow, `Publicar portfólio`, publishes only the static report and entry page, without training models. [Publication guide](site/PUBLISHING_GITHUB_PAGES.en.md)
 
 [Published report (English)](https://eniorubens.github.io/enioRubens_dataScienceProjects/CMAPSS_Predictive_Maintenance/en.html) · [Português online](https://eniorubens.github.io/enioRubens_dataScienceProjects/CMAPSS_Predictive_Maintenance/)
 

@@ -12,7 +12,7 @@ Para conferir localmente, execute `python -m http.server 8765 --directory site -
 
 ## Publicar
 
-No repositório do portfólio, o fluxo ativo fica em `.github/workflows/pages.yml`, na raiz, e usa `CMAPSS_Predictive_Maintenance/site/` e uma página de entrada em `pages-publicacao/`. Em Settings → Pages, selecione GitHub Actions como origem. Na aba Actions, abra Publicar portfólio FD001 e execute Run workflow. O fluxo não copia referências pessoais nem treina modelos. O fluxo dentro da pasta do projeto é apenas um modelo para publicação independente; o GitHub não executa workflows aninhados.
+No repositório do portfólio, o fluxo ativo fica em `.github/workflows/pages.yml`, na raiz, e usa `CMAPSS_Predictive_Maintenance/site/` e uma página de entrada em `pages-publicacao/`. Em Settings → Pages, selecione GitHub Actions como origem. Na aba Actions, abra Publicar portfólio e execute Run workflow. O fluxo não copia referências pessoais nem treina modelos. O fluxo dentro da pasta do projeto é apenas um modelo para publicação independente; o GitHub não executa workflows aninhados.
 
 A publicação preserva os projetos já existentes. Os arquivos de código, notebooks, evidências, estudos Optuna e o modelo final ficam no repositório, mas apenas os arquivos estáticos do relatório são enviados ao GitHub Pages. As referências pessoais, caches e os ZIPs duplicados dos dados não são publicados.
 

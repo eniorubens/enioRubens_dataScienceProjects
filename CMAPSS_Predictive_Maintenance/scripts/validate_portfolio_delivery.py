@@ -57,7 +57,10 @@ def main():
         assert all(v == 1 for v in Counter(page.ids).values()), "Duplicate HTML identifiers"
         for link in page.links:
             if "://" in link:
-                assert link in ["https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/", "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"], link
+                assert link in ["https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/", "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data",
+                                "https://github.com/eniorubens/enioRubens_dataScienceProjects/tree/main/CMAPSS_Predictive_Maintenance",
+                                "https://github.com/eniorubens/enioRubens_dataScienceProjects/tree/main/CMAPSS_Predictive_Maintenance/notebooks",
+                                "https://www.linkedin.com/in/enio-rubens-4a145313", "https://github.com/eniorubens"], link
                 continue
             target, _, anchor = link.partition("#")
             assert not target or (path.parent / target).exists(), link

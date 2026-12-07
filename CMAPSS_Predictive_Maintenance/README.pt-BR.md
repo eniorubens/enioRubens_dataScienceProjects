@@ -84,7 +84,7 @@ O escopo entregue é FD001, em dados simulados. O README, o relatório HTML e o 
 
 O relatório possui versões em [português](site/index.html) e [inglês](site/en.html), com gráficos interativos locais e sínteses para download. Para reconstruí-lo, execute `python scripts/build_portfolio_pages.py`. Nenhum modelo é treinado por esse comando.
 
-O conteúdo da página está isolado em `site/`; `docs/` é reservado a referências pessoais e não integra o repositório público. No portfólio, o projeto ocupa `CMAPSS_Predictive_Maintenance/`. O fluxo `Publicar portfólio FD001`, na raiz do repositório, publica somente o relatório estático e a página de entrada, sem treinar modelos. [Guia de publicação](site/PUBLICACAO_GITHUB_PAGES.md)
+O conteúdo da página está isolado em `site/`; `docs/` é reservado a referências pessoais e não integra o repositório público. No portfólio, o projeto ocupa `CMAPSS_Predictive_Maintenance/`. O fluxo `Publicar portfólio`, na raiz do repositório, publica somente o relatório estático e a página de entrada, sem treinar modelos. [Guia de publicação](site/PUBLICACAO_GITHUB_PAGES.md)
 
 ## Referências
 

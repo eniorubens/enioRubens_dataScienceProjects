@@ -15,6 +15,12 @@ REPORTS = ROOT / "outputs" / "reports"
 ASSETS = SITE / "assets"
 DATASET_REPOSITORY = "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/"
 DATASET_CATALOG = "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
+# Links de projeto e autoria: padrão reutilizável nos relatórios executivos do portfólio.
+PROJECT_REPOSITORY = "https://github.com/eniorubens/enioRubens_dataScienceProjects/tree/main/CMAPSS_Predictive_Maintenance"
+PROJECT_NOTEBOOKS = PROJECT_REPOSITORY + "/notebooks"
+AUTHOR_LINKEDIN = "https://www.linkedin.com/in/enio-rubens-4a145313"
+AUTHOR_GITHUB = "https://github.com/eniorubens"
+EXTERNAL_LINKS = [DATASET_REPOSITORY, DATASET_CATALOG, PROJECT_REPOSITORY, PROJECT_NOTEBOOKS, AUTHOR_LINKEDIN, AUTHOR_GITHUB]
 TEXT = {
     "pt": {
         "lang": "pt-BR", "other": "English", "other_file": "en.html",
@@ -22,6 +28,11 @@ TEXT = {
         "dataset_heading": "De onde vêm os dados?",
         "dataset_origin": "O Turbofan Engine Degradation Simulation Data Set foi disponibilizado pelo Prognostics Center of Excellence (PCoE) do NASA Ames Research Center (Saxena & Goebel, 2008). NASA significa National Aeronautics and Space Administration, a agência espacial e aeronáutica dos Estados Unidos. No título, NASA identifica a origem dos dados; a análise e o modelo são trabalhos autorais de portfólio.",
         "dataset_context": "C-MAPSS significa Commercial Modular Aero-Propulsion System Simulation e simula motores aeronáuticos turbofan comerciais. No FD001, há 100 motores de treino e 100 de teste, uma condição operacional e degradação do compressor de alta pressão (HPC). O treino acompanha os motores até a falha; os históricos de teste terminam antes dela, com RUL final fornecido separadamente. São dados simulados, e não evidência de desempenho em uma frota real.",
+        "links_heading": "Projeto completo",
+        "links_text": "O código, os 27 notebooks da análise, os relatórios de evidência e o modelo final estão publicados no GitHub. Os notebooks preservam a edição canônica em português; o notebook de conclusão também está disponível em inglês.",
+        "links_repo": "Repositório no GitHub", "links_notebooks": "Notebooks da análise",
+        "author_heading": "Autoria",
+        "author_text": "Enio Rubens, Ciência de Dados e Analytics. O portfólio foi desenvolvido com apoio de ferramentas de IA generativa; as decisões metodológicas, a interpretação e a aprovação final couberam ao autor.",
         "repository_label": "Repositório oficial da NASA",
         "catalog_label": "Catálogo oficial do dataset",
         "tag": "NASA C-MAPSS · FD001 · Portfólio de ciência de dados",
@@ -58,6 +69,11 @@ TEXT = {
         "dataset_heading": "Where do the data come from?",
         "dataset_origin": "The Turbofan Engine Degradation Simulation Data Set was provided by the Prognostics Center of Excellence (PCoE) at NASA Ames Research Center (Saxena & Goebel, 2008). NASA stands for National Aeronautics and Space Administration, the United States agency for space and aeronautics. In the title, NASA identifies the data source; the analysis and model are independent portfolio work.",
         "dataset_context": "C-MAPSS stands for Commercial Modular Aero-Propulsion System Simulation and simulates commercial aircraft turbofan engines. FD001 contains 100 training and 100 test engines, one operating condition and high-pressure compressor (HPC) degradation. Training trajectories continue until failure; test histories stop earlier, with the final RUL supplied separately. These are simulated data, not evidence of performance on a real fleet.",
+        "links_heading": "Full project",
+        "links_text": "The code, the 27 analysis notebooks, the evidence reports and the final model are published on GitHub. Notebooks keep the canonical Portuguese edition; the conclusion notebook is also available in English.",
+        "links_repo": "GitHub repository", "links_notebooks": "Analysis notebooks",
+        "author_heading": "Author",
+        "author_text": "Enio Rubens, Data Science and Analytics. The portfolio was developed with the support of generative AI tools; methodological decisions, interpretation and final approval remained with the author.",
         "repository_label": "Official NASA repository",
         "catalog_label": "Official dataset catalog",
         "tag": "NASA C-MAPSS · FD001 · Data science portfolio",
@@ -177,6 +193,13 @@ def main():
             sections.append(f'<section id="{field}"><span class="section-no">0{i+1}</span><h2>{html.escape(t["names"][i])}</h2><p>{html.escape(t[field])}</p>{fragments[i]}{data_table}<p class="insight">{html.escape(t[field+"_note"])}</p></section>')
         navigation = '<a href="#dataset">' + html.escape(t["dataset_heading"]) + '</a> ' + " ".join(f'<a href="#{field}">{html.escape(t["names"][i])}</a>' for i, field in enumerate(fields+["reproduction"]))
         metric = "16,23" if key == "pt" else "16.23"
+        navigation += f' <a href="#project">{html.escape(t["links_heading"])}</a>'
+        project_block = (f'<section id="project" class="project"><h2>{html.escape(t["links_heading"])}</h2>'
+                         f'<p>{html.escape(t["links_text"])}</p>'
+                         f'<div class="downloads"><a href="{PROJECT_REPOSITORY}">{html.escape(t["links_repo"])} ↗</a>'
+                         f'<a href="{PROJECT_NOTEBOOKS}">{html.escape(t["links_notebooks"])} ↗</a></div>'
+                         f'<h3>{html.escape(t["author_heading"])}</h3><p>{html.escape(t["author_text"])}</p>'
+                         f'<p><a href="{AUTHOR_LINKEDIN}">LinkedIn</a> · <a href="{AUTHOR_GITHUB}">GitHub</a></p></section>')
         source_links = " · ".join(f'<a href="assets/{name}">{html.escape(name)}</a>' for name in inputs[:5])
         document = f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -196,6 +219,7 @@ def main():
 <section id="reproduction"><span class="section-no">06</span><h2>{t['names'][5]}</h2><p>{t['reproduction']}</p>
 <pre><code>python scripts/predict_final_extra_trees_fd001.py --input history.csv --output predictions.csv</code></pre>
 <div class="downloads"><a href="assets/{summary_name}" download>{t['download']}</a><a href="assets/README-{key}.md" download>{t['readme']}</a></div><p class="insight">{t['limits']}</p></section>
+{project_block}
 <section class="sources"><h2>{t['evidence']}</h2><p>{t['source']}</p><details><summary>{t['data']}</summary><p class="file-links">{source_links}</p><p><a href="assets/benchmark.csv">benchmark.csv</a> · <a href="assets/build-manifest.json">build-manifest.json</a> · <a href="assets/decisao-final-extra-trees-fd001.md">FD001 benchmark record (.md, PT-BR)</a></p></details></section>
 </main><footer>NASA C-MAPSS · FD001 <a href="#top">{t['back']} ↑</a></footer></body></html>"""
         (SITE / ("index.html" if key == "pt" else "en.html")).write_text(document, encoding="utf-8")
