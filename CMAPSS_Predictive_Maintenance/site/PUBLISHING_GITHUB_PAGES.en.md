@@ -12,7 +12,7 @@ For a local preview, run `python -m http.server 8765 --directory site --bind 127
 
 ## Publish
 
-The active workflow is `.github/workflows/pages.yml` at the portfolio repository root. It packages `CMAPSS_Predictive_Maintenance/site/` and an entry page from `pages-publicacao/`. In Settings → Pages, select GitHub Actions as the source. In Actions, run Publicar portfólio FD001 manually. It excludes personal references and performs no training. The workflow inside the project directory is only a standalone deployment template; GitHub does not execute nested workflows.
+The active workflow is `.github/workflows/pages.yml` at the portfolio repository root. It packages `CMAPSS_Predictive_Maintenance/site/` and an entry page from `pages-publicacao/`. In Settings → Pages, select GitHub Actions as the source. In Actions, run Publicar portfólio manually. It excludes personal references and performs no training. The workflow inside the project directory is only a standalone deployment template; GitHub does not execute nested workflows.
 
 Existing projects are preserved. Source code, notebooks, evidence, Optuna studies and the final model are stored in the repository; only the static report is deployed to Pages. Personal references, caches and duplicate dataset ZIP archives are not published.
 
