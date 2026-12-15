@@ -32,6 +32,7 @@ The analytical projects combine business framing, modular implementation, eviden
 | Claim Frequency per Policy | Insurance / count regression | [View report](https://eniorubens.github.io/enioRubens_dataScienceProjects/Claim_Frequency_per_Policy/en.html) | [Repository](./Claim_Frequency_per_Policy) |
 | Retail Pricing & Promotion (Multilevel) | Retail / multilevel models | [View report](https://eniorubens.github.io/enioRubens_dataScienceProjects/Dunnhumby_Breakfast-at-the-Frat/en.html) | [Repository](./Dunnhumby_Breakfast-at-the-Frat) |
 | Customer Churn Prediction | Retention / classification | [View report](https://eniorubens.github.io/enioRubens_dataScienceProjects/customer-churn-prediction/) | [Repository](./customer-churn-prediction) |
+| KolektorSDD2 | Computer vision / industrial inspection | [View report](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/en.html) | [Repository](./KolektorSDD2) |
 | ds_toolkit | Reusable ML library | [Library README](./ds_toolkit) | [Code](./ds_toolkit) |
 
 ---
@@ -220,6 +221,18 @@ Executive report: [Português](https://eniorubens.github.io/enioRubens_dataScien
 Methods: Imbalanced classification · BalancedRandomForestClassifier · Threshold optimization · PhiK correlation · EDA
 
 Technologies: scikit-learn · imbalanced-learn · Optuna · MLflow · FastAPI · pytest · category_encoders · PhiK
+
+---
+
+### 16. [KolektorSDD2](KolektorSDD2/README.en.md)
+
+Five classifiers were compared for visual inspection of surface defects. On the frozen official test set, the reference CNN detected 84 of 110 defects and raised 28 false alarms across 894 defect-free images. The project reports recall by defect area, CPU latency, and error analysis.
+
+Executive report · [Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/) · [English](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/en.html)
+
+Methods · Compact CNNs · MobileNetV3Small · Texture baseline · Threshold selection by false alarm rate
+
+Technologies · TensorFlow · Keras · scikit-learn · Pillow · pytest
 
 ---
 

@@ -32,6 +32,7 @@ Os projetos analíticos combinam enquadramento de negócio, implementação modu
 | Claim Frequency per Policy | Seguros / regressão de contagem | [Ver relatório](https://eniorubens.github.io/enioRubens_dataScienceProjects/Claim_Frequency_per_Policy/) | [Repositório](./Claim_Frequency_per_Policy) |
 | Retail Pricing & Promotion (Multilevel) | Varejo / modelos multinível | [Ver relatório](https://eniorubens.github.io/enioRubens_dataScienceProjects/Dunnhumby_Breakfast-at-the-Frat/) | [Repositório](./Dunnhumby_Breakfast-at-the-Frat) |
 | Customer Churn Prediction | Retenção / classificação | [Ver relatório](https://eniorubens.github.io/enioRubens_dataScienceProjects/customer-churn-prediction/) | [Repositório](./customer-churn-prediction) |
+| KolektorSDD2 | Visão computacional / inspeção industrial | [Ver relatório](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/) | [Repositório](./KolektorSDD2) |
 | ds_toolkit | Biblioteca reutilizável de ML | [README da biblioteca](./ds_toolkit) | [Código](./ds_toolkit) |
 
 ---
@@ -220,6 +221,18 @@ Relatório executivo: [Português](https://eniorubens.github.io/enioRubens_dataS
 Métodos: Classificação desbalanceada · BalancedRandomForestClassifier · Otimização de threshold · Correlação PhiK · EDA
 
 Tecnologias: scikit-learn · imbalanced-learn · Optuna · MLflow · FastAPI · pytest · category_encoders · PhiK
+
+---
+
+### 16. [KolektorSDD2](KolektorSDD2/README.md)
+
+Cinco classificadores foram comparados na inspeção visual de defeitos de superfície. No teste oficial congelado, a CNN de referência detectou 84 dos 110 defeitos, com 28 falsos alarmes entre 894 imagens sem defeito. O projeto apresenta recall por faixa de área, latência em CPU e análise de erros.
+
+Relatório executivo · [Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/) · [English](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/en.html)
+
+Métodos · CNNs compactas · MobileNetV3Small · Baseline de textura · Limiar por taxa de falsos alarmes
+
+Tecnologias · TensorFlow · Keras · scikit-learn · Pillow · pytest
 
 ---
 
