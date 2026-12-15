@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "official_test_evaluated": false,
+  "development_split_sha256": "c0dc3ac12a84ed8dccb61c1ce9374be33a4f7d3efa27832f2ecae9debad8192b",
+  "development_split_files": [
+    {
+      "path": "outputs/divisao/divisao.json",
+      "sha256": "3e3cc21bda71a8258f4a034b1f1abd7f0c2d13b344ad87039d1a58122ed6ec89"
+    },
+    {
+      "path": "outputs/divisao/ajuste.csv",
+      "sha256": "7c6d9333f70ba99536a29942bffbae0e924f3f2060a8066f8c9a555a7ce8927b"
+    },
+    {
+      "path": "outputs/divisao/validacao.csv",
+      "sha256": "8eb3f1250095edc9ec8b9d0e8bc02353454e1697d62d955b1044c0faf213ab89"
+    }
+  ],
+  "area_source": "positive mask pixels at original resolution",
+  "area_terciles_from_fit": {
+    "c1": 1187.0,
+    "c2": 3671.0,
+    "positive_count": 184,
+    "min_area": 23,
+    "max_area": 43011,
+    "intervals": [
+      {
+        "band": "tercil_1",
+        "rule": "<= c1",
+        "min_exclusive": null,
+        "max_inclusive": 1187.0
+      },
+      {
+        "band": "tercil_2",
+        "rule": "> c1 e <= c2",
+        "min_exclusive": 1187.0,
+        "max_inclusive": 3671.0
+      },
+      {
+        "band": "tercil_3",
+        "rule": "> c2",
+        "min_exclusive": 3671.0,
+        "max_inclusive": null
+      }
+    ]
+  },
+  "area_bands": [
+    "area <= 1187",
+    "1187 < area <= 3671",
+    "area > 3671"
+  ],
+  "models": [
+    {
+      "run_id": "baseline_textura",
+      "epoch": null,
+      "kind": "texture",
+      "image_width_height": [
+        160,
+        448
+      ],
+      "score": "positive_class_probability",
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": 0.7171385729435953,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "strip_geometry": {},
+      "files": [
+        {
+          "path": "outputs/experimentos/baseline_textura/modelo.joblib",
+          "sha256": "47e1395d101032009b6b107ffeac594d54f6f3a9df34c6a9649843dfb4a66d01"
+        },
+        {
+          "path": "outputs/experimentos/baseline_textura/limiar.json",
+          "sha256": "093f506d61b11d7f8a01f3ec11fae93f8689279339d8fcdc9884edfab5ae71e7"
+        },
+        {
+          "path": "outputs/experimentos/baseline_textura/metricas.json",
+          "sha256": "868a43d933d293252c3872da78613cf655002a87c076199a753e3d5bf7580f71"
+        },
+        {
+          "path": "outputs/experimentos/baseline_textura/parametros.json",
+          "sha256": "7dd6fee461623dfc10cf5474e698a081cfc5d5717147775d737a56ad8db6e851"
+        },
+        {
+          "path": "outputs/experimentos/baseline_textura/escores_validacao.csv",
+          "sha256": "5590b5d1357098d5de80c9df59d38ad45aa1715367e011504dba3f0d922ba477"
+        }
+      ]
+    },
+    {
+      "run_id": "cnn_100e_96x256",
+      "epoch": 100,
+      "kind": "whole_image",
+      "image_width_height": [
+        96,
+        256
+      ],
+      "score": "image_logit",
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -1.8263816833496094,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "strip_geometry": {},
+      "files": [
+        {
+          "path": "outputs/experimentos/cnn_100e_96x256/modelo.keras",
+          "sha256": "f8a7d6ba40a57e59efe71d308e4864cb6b066e3172dce4c722f374f9f9f48ba2"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_96x256/limiar.json",
+          "sha256": "dc1eb4844e3aa274ab1f17194b2671f8b1259aa46d81848f519dfba6a2b0ce2e"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_96x256/metricas.json",
+          "sha256": "d91b5ed2d37778c73fb27f9c7613367df19b48167ce1274d033ffb0ab31a8b6d"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_96x256/parametros.json",
+          "sha256": "1324f54ddba2d44e72f818ec93fdd58334effe39fcdb8699c4e79a4e9622a3b9"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_96x256/escores_validacao.csv",
+          "sha256": "609baf2747a117936ad562f4699f661610113f8f312c528e097f25e8155a6a09"
+        }
+      ]
+    },
+    {
+      "run_id": "cnn_100e_160x448",
+      "epoch": 100,
+      "kind": "whole_image",
+      "image_width_height": [
+        160,
+        448
+      ],
+      "score": "image_logit",
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -2.7406740188598633,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "strip_geometry": {},
+      "files": [
+        {
+          "path": "outputs/experimentos/cnn_100e_160x448/modelo.keras",
+          "sha256": "54101e253715983858c79a6ee69b0b93ba810961f35c45bab80a66b5bf04e476"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_160x448/limiar.json",
+          "sha256": "15ef7eeaa5b9e03e2861de474e7dbcc38c93167e2207e624ebca76a8df9ba753"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_160x448/metricas.json",
+          "sha256": "a2a2061e5552768ee4fda0352dd3fdae72dc9df8bafa98a7ecd092d0eaa101c5"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_160x448/parametros.json",
+          "sha256": "ad092efb63a023dc3047d56c42f72be103d4f3c8e8ed89a7b53044aa725ef1cb"
+        },
+        {
+          "path": "outputs/experimentos/cnn_100e_160x448/escores_validacao.csv",
+          "sha256": "b165544929f34b1a1cfb99acb7ee3de006658146d97d34a0ab425aaa8ff097a6"
+        }
+      ]
+    },
+    {
+      "run_id": "mobilenet_100e_160x448",
+      "epoch": 100,
+      "kind": "whole_image",
+      "image_width_height": [
+        160,
+        448
+      ],
+      "score": "image_logit",
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": 0.0009423717856407166,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "strip_geometry": {},
+      "files": [
+        {
+          "path": "outputs/experimentos/mobilenet_100e_160x448/modelo.keras",
+          "sha256": "4c4db67c3e98c50eab0a0bc86880a8e103bb7349ab929099d01a56992aba3964"
+        },
+        {
+          "path": "outputs/experimentos/mobilenet_100e_160x448/limiar.json",
+          "sha256": "87f38808a36460be0c91e0dcd9aa6832d8521ae0a6f29615fb384b5945d2ff99"
+        },
+        {
+          "path": "outputs/experimentos/mobilenet_100e_160x448/metricas.json",
+          "sha256": "c81522accc6ab0805a4035dfac33f12049ed8ecf533c0010f889d6570e03a26c"
+        },
+        {
+          "path": "outputs/experimentos/mobilenet_100e_160x448/parametros.json",
+          "sha256": "b60cd66c8ed08066e1e6a7caaf8b88178878e85583652bf4766bf70bf5dbdd84"
+        },
+        {
+          "path": "outputs/experimentos/mobilenet_100e_160x448/escores_validacao.csv",
+          "sha256": "ffdec3703fb89a99675328f93919163e1c9ecafe91f3b3f89178e5b89008d428"
+        }
+      ]
+    },
+    {
+      "run_id": "cnn_faixas_100e_224x624_h256_o72",
+      "epoch": 100,
+      "kind": "strips",
+      "image_width_height": [
+        224,
+        624
+      ],
+      "score": "image_logit",
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -3.83233904838562,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "strip_geometry": {
+        "strip_width_height": [
+          224,
+          256
+        ],
+        "strip_tops": [
+          0,
+          184,
+          368
+        ],
+        "overlap_pixels": 72,
+        "aggregation": "maximum of shared strip logits"
+      },
+      "files": [
+        {
+          "path": "outputs/experimentos/cnn_faixas_100e_224x624_h256_o72/modelo.keras",
+          "sha256": "c180d6f1da4da1891638945538c2baeb3db24c3c9add573d732dfead112ea97d"
+        },
+        {
+          "path": "outputs/experimentos/cnn_faixas_100e_224x624_h256_o72/limiar.json",
+          "sha256": "117114fd9475f6fbf8546a22a9fa28be48e56a2ed926035768525031149b0860"
+        },
+        {
+          "path": "outputs/experimentos/cnn_faixas_100e_224x624_h256_o72/metricas.json",
+          "sha256": "88a1bb8775d3dee36749031b3fd7ea71850120cac69391ce353e9e95d3a2693e"
+        },
+        {
+          "path": "outputs/experimentos/cnn_faixas_100e_224x624_h256_o72/parametros.json",
+          "sha256": "9f8bd147c34d88fb560601e728906a662e276034d5e4403ae5a23522318125e6"
+        },
+        {
+          "path": "outputs/experimentos/cnn_faixas_100e_224x624_h256_o72/escores_validacao.csv",
+          "sha256": "7a3c38faebb83773155bcda64f0395787ef0a33864c73d6ab102d6a18cf827ce"
+        }
+      ]
+    }
+  ]
+}

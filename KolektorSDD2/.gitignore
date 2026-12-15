@@ -1,0 +1,8 @@
+/.venv/
+/run_cache/
+/data/
+/docs/agentes/
+/outputs/pre_analise/*.png
+/outputs/divisao/
+__pycache__/
+*.egg-info/

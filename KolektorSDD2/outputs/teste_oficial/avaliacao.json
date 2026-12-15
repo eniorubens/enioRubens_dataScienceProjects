@@ -1,0 +1,326 @@
+{
+  "partition": "official_test",
+  "freeze_manifest": "outputs/congelamento/manifesto_teste_oficial_v1.json",
+  "freeze_manifest_sha256": "b4c45282ca4ab05f1f0fdd9fa7f083b0aefdf829193e003459988ef6ad0885ce",
+  "neural_scoring_batch_size": 16,
+  "latency": {
+    "device": "CPU",
+    "batch_size": 1,
+    "warmup_images": 20,
+    "scope": "decoded image to scalar score, including preprocessing",
+    "tensorflow_intra_op_threads": 6,
+    "tensorflow_inter_op_threads": 2,
+    "native_threadpool_limit": 6,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "tensorflow": "2.20.0",
+    "keras": "3.16.0"
+  },
+  "models": [
+    {
+      "run_id": "baseline_textura",
+      "average_precision": 0.15868352564999286,
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": 0.7171385729435953,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "confusion": {
+        "tp": 8,
+        "fp": 30,
+        "tn": 864,
+        "fn": 102,
+        "positives": 110,
+        "negatives": 894,
+        "total": 1004,
+        "alerts": 38,
+        "recall": 0.07272727272727272,
+        "fpr": 0.03355704697986577
+      },
+      "area_cuts": {
+        "c1": 1187.0,
+        "c2": 3671.0
+      },
+      "recall_by_area_band": [
+        {
+          "band": "tercil_1",
+          "rule": "<= c1",
+          "min_exclusive": null,
+          "max_inclusive": 1187.0,
+          "support": 27,
+          "hits": 1,
+          "recall": 0.037037037037037035
+        },
+        {
+          "band": "tercil_2",
+          "rule": "> c1 e <= c2",
+          "min_exclusive": 1187.0,
+          "max_inclusive": 3671.0,
+          "support": 42,
+          "hits": 4,
+          "recall": 0.09523809523809523
+        },
+        {
+          "band": "tercil_3",
+          "rule": "> c2",
+          "min_exclusive": 3671.0,
+          "max_inclusive": null,
+          "support": 41,
+          "hits": 3,
+          "recall": 0.07317073170731707
+        }
+      ],
+      "latency": {
+        "images": 1004,
+        "median_ms": 4.519349999999999,
+        "p95_ms": 5.879334999999999
+      }
+    },
+    {
+      "run_id": "cnn_100e_96x256",
+      "average_precision": 0.814239998363404,
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -1.8263816833496094,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "confusion": {
+        "tp": 81,
+        "fp": 45,
+        "tn": 849,
+        "fn": 29,
+        "positives": 110,
+        "negatives": 894,
+        "total": 1004,
+        "alerts": 126,
+        "recall": 0.7363636363636363,
+        "fpr": 0.050335570469798654
+      },
+      "area_cuts": {
+        "c1": 1187.0,
+        "c2": 3671.0
+      },
+      "recall_by_area_band": [
+        {
+          "band": "tercil_1",
+          "rule": "<= c1",
+          "min_exclusive": null,
+          "max_inclusive": 1187.0,
+          "support": 27,
+          "hits": 16,
+          "recall": 0.5925925925925926
+        },
+        {
+          "band": "tercil_2",
+          "rule": "> c1 e <= c2",
+          "min_exclusive": 1187.0,
+          "max_inclusive": 3671.0,
+          "support": 42,
+          "hits": 29,
+          "recall": 0.6904761904761905
+        },
+        {
+          "band": "tercil_3",
+          "rule": "> c2",
+          "min_exclusive": 3671.0,
+          "max_inclusive": null,
+          "support": 41,
+          "hits": 36,
+          "recall": 0.8780487804878049
+        }
+      ],
+      "latency": {
+        "images": 1004,
+        "median_ms": 1.6815,
+        "p95_ms": 2.7661899999999995
+      }
+    },
+    {
+      "run_id": "cnn_100e_160x448",
+      "average_precision": 0.8241477852539502,
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -2.7406740188598633,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "confusion": {
+        "tp": 84,
+        "fp": 28,
+        "tn": 866,
+        "fn": 26,
+        "positives": 110,
+        "negatives": 894,
+        "total": 1004,
+        "alerts": 112,
+        "recall": 0.7636363636363637,
+        "fpr": 0.03131991051454139
+      },
+      "area_cuts": {
+        "c1": 1187.0,
+        "c2": 3671.0
+      },
+      "recall_by_area_band": [
+        {
+          "band": "tercil_1",
+          "rule": "<= c1",
+          "min_exclusive": null,
+          "max_inclusive": 1187.0,
+          "support": 27,
+          "hits": 17,
+          "recall": 0.6296296296296297
+        },
+        {
+          "band": "tercil_2",
+          "rule": "> c1 e <= c2",
+          "min_exclusive": 1187.0,
+          "max_inclusive": 3671.0,
+          "support": 42,
+          "hits": 31,
+          "recall": 0.7380952380952381
+        },
+        {
+          "band": "tercil_3",
+          "rule": "> c2",
+          "min_exclusive": 3671.0,
+          "max_inclusive": null,
+          "support": 41,
+          "hits": 36,
+          "recall": 0.8780487804878049
+        }
+      ],
+      "latency": {
+        "images": 1004,
+        "median_ms": 2.15605,
+        "p95_ms": 3.4552899999999998
+      }
+    },
+    {
+      "run_id": "mobilenet_100e_160x448",
+      "average_precision": 0.827086280388835,
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": 0.0009423717856407166,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "confusion": {
+        "tp": 86,
+        "fp": 52,
+        "tn": 842,
+        "fn": 24,
+        "positives": 110,
+        "negatives": 894,
+        "total": 1004,
+        "alerts": 138,
+        "recall": 0.7818181818181819,
+        "fpr": 0.058165548098434
+      },
+      "area_cuts": {
+        "c1": 1187.0,
+        "c2": 3671.0
+      },
+      "recall_by_area_band": [
+        {
+          "band": "tercil_1",
+          "rule": "<= c1",
+          "min_exclusive": null,
+          "max_inclusive": 1187.0,
+          "support": 27,
+          "hits": 15,
+          "recall": 0.5555555555555556
+        },
+        {
+          "band": "tercil_2",
+          "rule": "> c1 e <= c2",
+          "min_exclusive": 1187.0,
+          "max_inclusive": 3671.0,
+          "support": 42,
+          "hits": 33,
+          "recall": 0.7857142857142857
+        },
+        {
+          "band": "tercil_3",
+          "rule": "> c2",
+          "min_exclusive": 3671.0,
+          "max_inclusive": null,
+          "support": 41,
+          "hits": 38,
+          "recall": 0.926829268292683
+        }
+      ],
+      "latency": {
+        "images": 1004,
+        "median_ms": 10.2355,
+        "p95_ms": 17.71646499999999
+      }
+    },
+    {
+      "run_id": "cnn_faixas_100e_224x624_h256_o72",
+      "average_precision": 0.8178161598931699,
+      "threshold_rule": {
+        "mode": "threshold",
+        "zero_alerts": false,
+        "threshold": -3.83233904838562,
+        "max_fpr": 0.05,
+        "alert_rule": "score >= threshold"
+      },
+      "confusion": {
+        "tp": 82,
+        "fp": 29,
+        "tn": 865,
+        "fn": 28,
+        "positives": 110,
+        "negatives": 894,
+        "total": 1004,
+        "alerts": 111,
+        "recall": 0.7454545454545455,
+        "fpr": 0.03243847874720358
+      },
+      "area_cuts": {
+        "c1": 1187.0,
+        "c2": 3671.0
+      },
+      "recall_by_area_band": [
+        {
+          "band": "tercil_1",
+          "rule": "<= c1",
+          "min_exclusive": null,
+          "max_inclusive": 1187.0,
+          "support": 27,
+          "hits": 18,
+          "recall": 0.6666666666666666
+        },
+        {
+          "band": "tercil_2",
+          "rule": "> c1 e <= c2",
+          "min_exclusive": 1187.0,
+          "max_inclusive": 3671.0,
+          "support": 42,
+          "hits": 29,
+          "recall": 0.6904761904761905
+        },
+        {
+          "band": "tercil_3",
+          "rule": "> c2",
+          "min_exclusive": 3671.0,
+          "max_inclusive": null,
+          "support": 41,
+          "hits": 35,
+          "recall": 0.8536585365853658
+        }
+      ],
+      "latency": {
+        "images": 1004,
+        "median_ms": 4.1068,
+        "p95_ms": 6.721064999999998
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kolektorsdd2"
+version = "0.1.0"
+description = "Local integrity and feasibility study for KolektorSDD2"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.5", "pillow==12.3.0"]
+
+[project.optional-dependencies]
+pilot = ["tensorflow==2.20.0", "keras==3.16.0", "psutil==7.1.0"]
+baseline = ["scikit-learn==1.10.0", "joblib==1.6.0"]
+notebooks = ["ipykernel>=6,<8", "nbclient>=0.10,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
