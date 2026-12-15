@@ -228,7 +228,7 @@ Tecnologias: scikit-learn · imbalanced-learn · Optuna · MLflow · FastAPI · 
 
 Cinco classificadores foram comparados na inspeção visual de defeitos de superfície. No teste oficial congelado, a CNN de referência detectou 84 dos 110 defeitos, com 28 falsos alarmes entre 894 imagens sem defeito. O projeto apresenta recall por faixa de área, latência em CPU e análise de erros.
 
-Relatório executivo · [Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/) · [English](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/en.html)
+Relatório executivo · [Português](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/) · [English](https://eniorubens.github.io/enioRubens_dataScienceProjects/KolektorSDD2/en.html) · README · [Português](KolektorSDD2/README.md) · [English](KolektorSDD2/README.en.md)
 
 Métodos · CNNs compactas · MobileNetV3Small · Baseline de textura · Limiar por taxa de falsos alarmes
 
