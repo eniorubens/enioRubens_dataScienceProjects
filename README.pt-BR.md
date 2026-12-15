@@ -140,6 +140,7 @@ Tecnologias: Python · Polars · DuckDB · scikit-learn · imbalanced-learn · s
 ---
 
 ### 9. [NASA C-MAPSS: manutenção preditiva](CMAPSS_Predictive_Maintenance/README.pt-BR.md) (destaque)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Estima a vida útil restante de motores simulados do FD001 com histórico causal dos sensores. Um pipeline Extra Trees selecionou 93 de 205 atributos e registrou MAE de 16,23 ciclos e RMSE de 23,80 ciclos no benchmark oficial de 100 motores. A escolha final ocorreu após essa comparação; o resultado não é uma avaliação independente adicional após a seleção. Alertas, custos hipotéticos e faixas empíricas de incerteza permanecem exploratórios, sem validação industrial.
 
@@ -152,6 +153,7 @@ Tecnologias: Python · Pandas · scikit-learn · Extra Trees · XGBoost · HistG
 ---
 
 ### 10. [Model Risk & Responsible ML](ModelRisk_ResponsibleML/README.pt-BR.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Audita calibração, fairness, incerteza e isolamento do teste final sobre o conjunto UCI Adult. O portfólio bilíngue documenta uma avaliação congelada com HistGradientBoosting, threshold 0,31 e 18 testes automatizados de contrato. O resultado é explicitamente exploratório e `production_eligible=false`.
 
@@ -164,6 +166,7 @@ Tecnologias: Python · Pandas · scikit-learn · Matplotlib · Jupyter · unitte
 ---
 
 ### 11. [E-commerce Delivery Network & SLA Risk](E-commerce_Delivery_Network_SLA_Risk/README.pt-BR.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Investiga se uma violação do prazo de entrega do Olist pode ser classificada no momento da compra sob deriva temporal, usando validação temporal, features da rede vendedor–destino, distância Haversine e modelos calibrados. A avaliação final oficial foi inconclusiva, a análise pós-hoc é exploratória e `production_eligible=false` permanece explícito.
 
@@ -176,6 +179,7 @@ Tecnologias: Python · Pandas · scikit-learn · CatBoost · XGBoost · LightGBM
 ---
 
 ### 12. [Delivery Routing & Time-Window Optimization](Delivery_Routing_Time_Window_Optimization/README.pt-BR.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Compara o OR-Tools com duas heurísticas construtivas no benchmark Solomon de roteamento de veículos com capacidade e janelas de tempo. Na avaliação principal v1, o OR-Tools igualou a frota de referência do SINTEF em 24 de 42 instâncias, com 3,40% de diferença mediana de distância nesse subconjunto. Simulações de atrasos e de reotimização mostram como os planos respondem a mudanças operacionais. A reavaliação v2 é pós-hoc e o estudo é de benchmark, com `production_eligible = false`.
 
@@ -188,6 +192,7 @@ Tecnologias: Python · OR-Tools · NumPy · pandas · pytest · Jupyter · GitHu
 ---
 
 ### 13. [Claim Frequency per Policy](Claim_Frequency_per_Policy/README.pt-BR.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Estima sinistros de seguro automotivo por 100 apólices-ano no benchmark francês `freMTPL2freq` (678.013 registros). Taxa global, Poisson e NB2 com offset de exposição foram comparados em validação; o Poisson foi congelado e avaliado uma única vez no teste reservado, com portão de integridade e trava de execução. O teste sustenta ganho no desvio médio de Poisson (0,31902 contra 0,33079; diferença pareada −0,01177, IC 95% −0,01317 a −0,01018), mas a calibração por duração mostra forte subestimação nas exposições muito curtas. `production_eligible = false`.
 
@@ -200,6 +205,7 @@ Tecnologias: Python · NumPy · pandas · SciPy · statsmodels · Matplotlib · 
 ---
 
 ### 14. [Retail Pricing & Promotion with Multilevel Models](Dunnhumby_Breakfast-at-the-Frat/README.pt-BR.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Estima como a profundidade do desconto, o encarte, o display e as reduções temporárias de preço se associam às vendas em unidades no painel *Breakfast at the Frat* da dunnhumby (524.926 registros semanais de vendas de 77 lojas e 55 produtos ao longo de 156 semanas), com interceptos aleatórios cruzados de loja, produto e loja × produto. Sob um protocolo pré-registrado, o modelo multinível só com interceptos foi mantido frente às inclinações aleatórias do desconto em duas dobras temporais internas e avaliado uma única vez nas últimas 52 semanas: MAE por par do log das unidades de 0,454, contra 0,917 do OLS agrupado, e próximo do desafiante GPBoost (0,452). Contrastes planejados com Holm mostram que a inclinação do desconto difere entre categorias (−1,08 a −2,42), e os cenários indicam um display com 20% de desconto em cerca de 1,57× as vendas modeladas de uma TPR de 20%, como associações condicionais.
 
@@ -225,6 +231,7 @@ Tecnologias: scikit-learn · imbalanced-learn · Optuna · MLflow · FastAPI · 
 ---
 
 ### 16. [KolektorSDD2](KolektorSDD2/README.md)
+![Status](https://img.shields.io/badge/status-completed-blue)
 
 Cinco classificadores foram comparados na inspeção visual de defeitos de superfície. No teste oficial congelado, a CNN de referência detectou 84 dos 110 defeitos, com 28 falsos alarmes entre 894 imagens sem defeito. O projeto apresenta recall por faixa de área, latência em CPU e análise de erros.
 
