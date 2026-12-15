@@ -80,6 +80,10 @@ jobs:
           sed -i "s#href=\"\.\./#href=\"$source_url/#g" \
             _site/Dunnhumby_Breakfast-at-the-Frat/index.html \
             _site/Dunnhumby_Breakfast-at-the-Frat/en.html
+          mkdir -p _site/KolektorSDD2
+          cp -a KolektorSDD2/site/. _site/KolektorSDD2/
+          source_url="https://github.com/eniorubens/enioRubens_dataScienceProjects/blob/main/KolektorSDD2"
+          sed -i "s#href=\"\.\./#href=\"$source_url/#g" _site/KolektorSDD2/index.html _site/KolektorSDD2/en.html
           cp pages-publicacao/index.html _site/index.html
           touch _site/.nojekyll
       - name: Upload website

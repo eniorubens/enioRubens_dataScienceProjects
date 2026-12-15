@@ -38,6 +38,7 @@
       "install": "pip install -e \".[dev]\"",
       "_note": "The freMTPL2freq ARFF is not versioned; tests use synthetic data and the published aggregates in outputs/ (byte-exact via the folder's .gitattributes)."
     },
+    {"project": "KolektorSDD2", "python": "3.12", "install": "pip install -e \".[pilot,baseline,notebooks]\" pytest"},
     {
       "project": "Dunnhumby_Breakfast-at-the-Frat",
       "python": "3.12",
